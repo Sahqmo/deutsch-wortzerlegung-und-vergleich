@@ -1,0 +1,4 @@
+tree.sqlite
+tree.sqlite-journal
+__pycache__/
+*.pkl
