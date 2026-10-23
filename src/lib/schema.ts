@@ -29,6 +29,10 @@ export const AlignmentGroupSchema = z.object({
   target: z.array(z.number().int()).describe("대응어 morphemes 인덱스. 독일어에만 있는 요소(missing)면 빈 배열"),
   relation: z.enum(["same", "related", "added", "missing"]),
   note: z.string().describe("한국어 한 줄 설명"),
+  basis: z
+    .enum(["evidence", "position"])
+    .optional()
+    .describe("짝의 근거. position=번역 근거 없이 자리(핵심어/수식어)만 보고 짝지은 추정, evidence 또는 없음=번역·사전 증거"),
 });
 
 const TargetBaseSchema = z.object({
@@ -86,12 +90,16 @@ export interface ScoreBreakdown {
   found: boolean;
   structure: number;
   meaning: number;
+  /** 참고 지표(토박이력). 총점에는 들어가지 않는다 */
   origin: number;
+  /** 구조와 의미의 가중합 */
   total: number;
   /** 누락된 요소를 added/missing 으로 채워 넣은, 실제 점수 계산에 쓰인 정렬 */
   groups: AlignmentGroup[];
   /** 구조 점수를 조정한 이유 (예: 파츠 수가 달라서 조금 깎음). 조정이 없으면 빈 배열 */
   structureNotes: string[];
+  /** 의미 점수에서 뺀 짝이 있을 때의 이유 (번역 근거 없이 자리로만 짝지음). 없으면 빈 배열 */
+  meaningNotes: string[];
 }
 
 export interface AnalyzeResponse {

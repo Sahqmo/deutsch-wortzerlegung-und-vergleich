@@ -4,21 +4,25 @@ import type { Lang, ScoreBreakdown } from "@/lib/schema";
 export const LANG_LABEL: Record<Lang, string> = { en: "영어", ko: "한국어", ja: "일본어" };
 export const LANG_CODE: Record<Lang, string> = { en: "EN", ko: "KO", ja: "JA" };
 
-export const STATS: { key: "structure" | "meaning" | "origin"; label: string; hint: string }[] = [
+/** inTotal 이 false 인 지표는 참고용이라 총점에 들어가지 않는다 (점수 공식은 score.ts) */
+export const STATS: { key: "structure" | "meaning" | "origin"; label: string; hint: string; inTotal: boolean }[] = [
   {
     key: "structure",
     label: "구조력",
-    hint: "독일어와 같은 방식으로 쪼개지는 정도예요. 요소의 개수와 순서가 같을수록, 접미사(-er ↔ 사)까지 짝이 맞을수록 높아요.",
+    hint: "독일어와 같은 방식으로 쪼개지는 정도예요. 요소의 개수와 순서가 같을수록, 접미사(-er ↔ 사)까지 짝이 맞을수록 높아요. 총점의 절반이에요.",
+    inTotal: true,
   },
   {
     key: "meaning",
     label: "의미력",
-    hint: "쪼갠 요소끼리 뜻이 얼마나 짝지어지는지예요. 뜻이 같으면 1점, 비슷하면 절반, 한쪽에만 있는 요소는 0점으로 평균을 내요.",
+    hint: "쪼갠 요소끼리 뜻이 얼마나 짝지어지는지예요. 뜻이 같으면 1점, 비슷하면 절반, 한쪽에만 있는 요소는 0점으로 평균을 내요. 번역 근거 없이 자리만 보고 짝지은 것도 0점이에요. 총점의 절반이에요.",
+    inTotal: true,
   },
   {
     key: "origin",
     label: "토박이력",
-    hint: "외래어를 빌리지 않고 그 언어 자체의 재료로 만든 말인지예요. 고유어는 높고, 한자어는 조금 낮고, 외래어(볼펜)는 많이 낮아요.",
+    hint: "외래어를 빌리지 않고 그 언어 자체의 재료로 만든 말인지예요. 짜임이 닮았는지와는 별개라서 총점에는 넣지 않고 참고로만 보여줘요.",
+    inTotal: false,
   },
 ];
 

@@ -154,8 +154,11 @@ def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, 
         if len(d.indices) == 1:
             senses.setdefault(d.indices[0], []).extend(_shared_senses(d, t))
 
-    def add(de_idx: list[int], t_idx: list[int], relation: str, note: str) -> None:
-        groups.append({"de": de_idx, "target": t_idx, "relation": relation, "note": note})
+    def add(de_idx: list[int], t_idx: list[int], relation: str, note: str, basis: str | None = None) -> None:
+        group = {"de": de_idx, "target": t_idx, "relation": relation, "note": note}
+        if basis:  # 번역 근거 없이 자리로만 짝지었으면 "position". 근거가 있는 짝은 생략한다
+            group["basis"] = basis
+        groups.append(group)
 
     # 1) 요소 단위 매칭
     pairs = sorted(
@@ -232,7 +235,7 @@ def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, 
                     left_de.remove(di)
                     t = left_t.pop(tj)
                     d = de_items[di]
-                    add(d.indices, t.indices, "related", f"{d.text} ~ {t.text} ({label} 자리 기준 추정, 어원·뜻은 다를 수 있음)")
+                    add(d.indices, t.indices, "related", f"{d.text} ~ {t.text} ({label} 자리 기준 추정, 어원·뜻은 다를 수 있음)", basis="position")
 
     for i in left_de:
         add(de_items[i].indices, [], "missing", f"'{de_items[i].text}'에 해당하는 요소가 없음")
@@ -282,10 +285,11 @@ def _refine_parallel_derivations(groups, de_items, t_items, flat_de, flat_t, lan
             sc = _score(d, t, lang)
             root_relation = {2: "same", 1: "related"}.get(sc, "related")
             root_note = f"{dm.lemma} ≈ {tm.surface}" if sc == 2 else f"{dm.lemma} ~ {tm.surface} (뜻이 연관됨)" if sc == 1 else None
-        new_groups = [
-            {"de": d_root, "target": t_root, "relation": root_relation,
-             "note": root_note or f"{'·'.join(flat_de[i].surface for i in d_root)} ~ {'·'.join(flat_t[i].surface for i in t_root)} (어근 자리 기준 추정, 뜻은 다를 수 있음)"}
-        ]
+        root_group = {"de": d_root, "target": t_root, "relation": root_relation,
+                      "note": root_note or f"{'·'.join(flat_de[i].surface for i in d_root)} ~ {'·'.join(flat_t[i].surface for i in t_root)} (어근 자리 기준 추정, 뜻은 다를 수 있음)"}
+        if root_note is None:  # 번역 증거 없이 자리로만 짝지은 어근
+            root_group["basis"] = "position"
+        new_groups = [root_group]
         # 접미사: 바깥쪽(끝)부터 짝짓는다
         for di, ti in zip(reversed(d_suf), reversed(t_suf)):
             dg, tg = SUFFIX_GLOSS.get(flat_de[di].lemma), SUFFIX_GLOSS.get(flat_t[ti].lemma)

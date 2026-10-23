@@ -132,6 +132,7 @@ body {
 .rel-same { color: var(--high); border-color: var(--high); }
 .rel-related { color: var(--mid); border-color: var(--mid); }
 .rel-added, .rel-missing { color: var(--low); border-color: var(--low); }
+.rel-guess { border-style: dashed; }
 
 .comment { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.92rem; }
 .legend { margin: 14px 0 0; font-size: 0.8rem; color: var(--muted); }

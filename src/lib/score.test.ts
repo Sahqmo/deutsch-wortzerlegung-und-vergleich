@@ -1,26 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_ANALYSES, findDemo } from "./demo";
-import { normalizeAlignment, scoreAnalysis, scoreTarget } from "./score";
+import { isGuess, normalizeAlignment, scoreAnalysis, scoreTarget } from "./score";
 import { AnalysisSchema, type TargetResult } from "./schema";
 
 const kugel = findDemo("Kugelschreiber")!;
 const byLang = (a = kugel) => Object.fromEntries(scoreAnalysis(a).map((s) => [s.lang, s]));
 
 describe("scoring (설계.md 검산 예시)", () => {
-  it("Kugelschreiber ↔ 볼펜 = 74% (요소 수는 같지만 외래어, -er 에 해당하는 접미사가 없어 구조 -5)", () => {
+  it("Kugelschreiber ↔ 볼펜 = 85% (구조 95, 의미 75의 평균. 외래어라 토박이력 30은 참고만 하고 총점에는 안 들어간다)", () => {
     const ko = byLang().ko;
     expect(ko.structure).toBe(95);
     expect(ko.meaning).toBe(75);
     expect(ko.origin).toBe(30);
-    expect(ko.total).toBe(74);
+    expect(ko.total).toBe(85);
   });
 
-  it("Kugelschreiber ↔ ballpoint pen = 69% (point 가 추가됨, 접미사 없음 -5)", () => {
+  it("Kugelschreiber ↔ ballpoint pen = 61% (point 가 추가됨, 접미사 없음 -5)", () => {
     const en = byLang().en;
     expect(en.structure).toBeCloseTo(71.7, 1);
     expect(en.meaning).toBe(50);
     expect(en.origin).toBe(100);
-    expect(en.total).toBe(69);
+    expect(en.total).toBe(61);
   });
 
   it("볼펜이 ballpoint pen 보다 높다", () => {
@@ -171,7 +171,7 @@ describe("독일어에만 있는 파생 접미사 (뜻이 같아도 짜임은 �
     const s = scoreTarget(de, health);
     expect(s.meaning).toBe(100);
     expect(s.structure).toBe(90);
-    expect(s.total).toBe(96);
+    expect(s.total).toBe(95);
   });
 
   it("감점에는 이유가 붙는다 (파츠 수가 달라서 조금 깎음)", () => {
@@ -213,5 +213,87 @@ describe("독일어에만 있는 파생 접미사 (뜻이 같아도 짜임은 �
     ];
     t.alignment = [{ de: [0], target: [0, 1], relation: "same", note: "" }];
     expect(scoreTarget(de2, t).structure).toBe(100);
+  });
+});
+
+describe("총점 구성 · 번역 근거 없는 추정 (탐색 지표 표시 정책)", () => {
+  const de = {
+    word: "Handschuh",
+    kind: "compound" as const,
+    linking: [],
+    morphemes: [
+      { surface: "Hand", lemma: "Hand", gloss: "hand", role: "root" as const, origin: "native" as const },
+      { surface: "Schuh", lemma: "Schuh", gloss: "shoe", role: "root" as const, origin: "native" as const },
+    ],
+  };
+  const mk = (origin: "native" | "loan", basis?: "evidence" | "position"): TargetResult => ({
+    lang: "ko",
+    found: true,
+    confidence: "high",
+    comment: "",
+    decomposition: {
+      word: "xy",
+      kind: "compound",
+      linking: [],
+      morphemes: [
+        { surface: "x", lemma: "x", gloss: "", role: "root", origin },
+        { surface: "y", lemma: "y", gloss: "", role: "root", origin },
+      ],
+    },
+    alignment: [
+      { de: [0], target: [0], relation: "same", note: "" },
+      { de: [1], target: [1], relation: "related", note: "", ...(basis ? { basis } : {}) },
+    ],
+  });
+
+  it("토박이력은 계산하지만 총점에는 들어가지 않는다", () => {
+    const native = scoreTarget(de, mk("native"));
+    const loan = scoreTarget(de, mk("loan"));
+    expect(native.origin).toBe(100);
+    expect(loan.origin).toBe(30);
+    expect(loan.total).toBe(native.total);
+  });
+
+  it("총점은 구조와 의미의 평균이다", () => {
+    const s = scoreTarget(de, mk("native"));
+    expect(s.total).toBe(Math.round((s.structure + s.meaning) / 2));
+  });
+
+  it("번역 근거 없이 자리로만 짝지은 그룹은 의미 점수 0으로 센다 (근거 있는 related 는 0.5)", () => {
+    const evidence = scoreTarget(de, mk("native", "evidence"));
+    const guessed = scoreTarget(de, mk("native", "position"));
+    expect(evidence.meaning).toBe(75); // (1 + 0.5) / 2
+    expect(guessed.meaning).toBe(50); // (1 + 0) / 2
+    expect(guessed.structure).toBe(evidence.structure); // 구조 점수는 자리 기준 짝도 그대로 반영
+    expect(guessed.total).toBeLessThan(evidence.total);
+  });
+
+  it("basis 가 없으면 근거 있는 짝으로 본다 (이전 데이터와 호환)", () => {
+    expect(scoreTarget(de, mk("native")).meaning).toBe(75);
+  });
+
+  it("의미 점수에서 뺐으면 이유가 붙고, 아니면 붙지 않는다", () => {
+    const guessed = scoreTarget(de, mk("native", "position"));
+    expect(guessed.meaningNotes).toHaveLength(1);
+    expect(guessed.meaningNotes[0]).toContain("Schuh");
+    expect(guessed.meaningNotes[0]).toContain("의미 점수에 넣지 않았어요");
+    expect(scoreTarget(de, mk("native")).meaningNotes).toEqual([]);
+    expect(scoreTarget(de, { ...mk("native"), found: false }).meaningNotes).toEqual([]);
+  });
+
+  it("짝이 없는 그룹(added/missing)에 붙은 basis 는 무시한다", () => {
+    const t = mk("native", "position");
+    t.alignment = [
+      { de: [0], target: [0], relation: "same", note: "" },
+      { de: [1], target: [], relation: "missing", note: "", basis: "position" },
+    ];
+    const groups = normalizeAlignment(de, t);
+    expect(groups.every((g) => g.basis === undefined)).toBe(true);
+    expect(scoreTarget(de, t).meaningNotes).toEqual([]);
+  });
+
+  it("정렬 정리를 거쳐도 basis 가 유지된다", () => {
+    const groups = normalizeAlignment(de, mk("native", "position"));
+    expect(groups.filter((g) => isGuess(g))).toHaveLength(1);
   });
 });

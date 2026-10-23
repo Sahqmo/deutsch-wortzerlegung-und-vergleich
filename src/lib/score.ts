@@ -16,8 +16,15 @@ const ORIGIN_SCORE: Record<Origin, number> = {
   loan: 0.3,
 };
 
-const WEIGHTS = { structure: 0.4, meaning: 0.4, origin: 0.2 };
+/**
+ * 총점은 구조와 의미만 합친다. 토박이력(origin)은 유사도가 아니라 대응어가 외래어인지를 나타내는 속성이라
+ * 계산해서 보여주되 총점에는 넣지 않는다. 가중치는 아직 평가 데이터로 검증하지 않은 값이다.
+ */
+const WEIGHTS = { structure: 0.5, meaning: 0.5 };
 const RELATION_SCORE = { same: 1, related: 0.5, added: 0, missing: 0 } as const;
+
+/** 번역 근거 없이 자리(핵심어/수식어)만 보고 짝지은 그룹인가. 의미가 닮았다는 증거가 없으므로 의미 점수에 넣지 않는다 */
+export const isGuess = (g: AlignmentGroup) => g.basis === "position" && g.de.length > 0 && g.target.length > 0;
 
 /** 짝지어진 파생 접미사(-er ↔ 사)가 있을 때 구조 점수에 얹는 가산점 최대치 */
 const PARALLEL_SUFFIX_BONUS = 10;
@@ -64,7 +71,7 @@ export function normalizeAlignment(
     // 관계 표기가 실제 인덱스와 어긋나면 인덱스를 따른다.
     const relation =
       d.length === 0 ? "added" : t.length === 0 ? "missing" : g.relation === "added" || g.relation === "missing" ? "related" : g.relation;
-    groups.push({ de: d, target: t, relation, note: g.note });
+    groups.push({ de: d, target: t, relation, note: g.note, ...(g.basis === "position" && d.length > 0 && t.length > 0 ? { basis: g.basis } : {}) });
   }
 
   for (let i = 0; i < nDe; i++) {
@@ -109,6 +116,7 @@ export function scoreTarget(de: Decomposition, target: TargetResult): ScoreBreak
     total: 0,
     groups,
     structureNotes: [],
+    meaningNotes: [],
   };
   if (!target.found || groups.length === 0) return empty;
 
@@ -141,6 +149,7 @@ export function scoreTarget(de: Decomposition, target: TargetResult): ScoreBreak
   const structure = clamp(withoutPenalty - SUFFIX_MISMATCH_PENALTY * suffixOnlyInDe);
 
   // 감점 설명: 가산점으로 상한(100)에 걸려 실제로 덜 깎였으면 그만큼만 말한다
+  const names = (ms: Morpheme[], idx: number[]) => idx.map((i) => ms[i]?.surface ?? "").join(" + ");
   const structureNotes: string[] = [];
   const effective = clamp(withoutPenalty) - structure;
   const nominal = SUFFIX_MISMATCH_PENALTY * suffixOnlyInDe;
@@ -148,18 +157,25 @@ export function scoreTarget(de: Decomposition, target: TargetResult): ScoreBreak
     const perGroup = (SUFFIX_MISMATCH_PENALTY / pairedGroups.length) * (effective / nominal);
     const points = Number(perGroup.toFixed(1));
     for (const g of pairedGroups.filter((g) => hasSuffix(de.morphemes, g.de) && !hasSuffix(tm, g.target))) {
-      const names = (ms: Morpheme[], idx: number[]) => idx.map((i) => ms[i]?.surface ?? "").join(" + ");
       structureNotes.push(
         `독일어 「${names(de.morphemes, g.de)}」(${g.de.length}파츠)는 ${LANG_NAME[target.lang]} 「${names(tm, g.target)}」(${g.target.length}파츠)보다 파츠가 많아서, 구조 점수를 ${points}점 정도 깎았어요. (뜻이 같은 건 의미 점수에 따로 반영돼요)`,
       );
     }
   }
 
-  // 의미: same 1, related 0.5, added/missing 0 의 평균
+  // 의미: same 1, related 0.5, added/missing 0 의 평균. 번역 근거 없이 자리로만 짝지은 그룹은 0 (근거가 확인된 짝만 센다)
+  const guessed = groups.filter(isGuess);
   const meaning =
-    (100 * groups.reduce((sum, g) => sum + RELATION_SCORE[g.relation], 0)) / groups.length;
+    (100 * groups.reduce((sum, g) => sum + (isGuess(g) ? 0 : RELATION_SCORE[g.relation]), 0)) / groups.length;
+  const meaningNotes: string[] = [];
+  if (guessed.length > 0) {
+    const pairs = guessed.map((g) => `「${names(de.morphemes, g.de)}」↔「${names(tm, g.target)}」`).join(", ");
+    meaningNotes.push(
+      `번역 근거 없이 자리만 보고 짝지은 ${guessed.length}개(${pairs})는 의미 점수에 넣지 않았어요. (구조 점수에는 반영돼요)`,
+    );
+  }
 
-  // 고유도: 정렬된 대응어 요소들의 origin 평균
+  // 토박이력(참고 지표, 총점에 들어가지 않음): 정렬된 대응어 요소들의 origin 평균
   const alignedT = new Set<number>();
   for (const g of groups) {
     if (g.de.length > 0) g.target.forEach((i) => alignedT.add(i));
@@ -169,8 +185,7 @@ export function scoreTarget(de: Decomposition, target: TargetResult): ScoreBreak
       ? 0
       : (100 * [...alignedT].reduce((s, i) => s + ORIGIN_SCORE[tm[i].origin], 0)) / alignedT.size;
 
-  const total =
-    WEIGHTS.structure * structure + WEIGHTS.meaning * meaning + WEIGHTS.origin * origin;
+  const total = WEIGHTS.structure * structure + WEIGHTS.meaning * meaning;
 
   return {
     lang: target.lang,
@@ -181,6 +196,7 @@ export function scoreTarget(de: Decomposition, target: TargetResult): ScoreBreak
     total: Math.round(total),
     groups,
     structureNotes,
+    meaningNotes,
   };
 }
 

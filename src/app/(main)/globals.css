@@ -642,9 +642,9 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
   inset: auto 0 22px 0;
   text-align: center;
   font-family: var(--font-din);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.14em;
   color: var(--muted);
 }
 
@@ -725,6 +725,10 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .stat-track { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
 .stat-fill { display: block; height: 100%; background: var(--tone); border-radius: 999px; }
 .stat-num { text-align: right; font-family: var(--font-din); font-size: 1.05rem; font-weight: 700; }
+/* 참고 지표(토박이력): 총점에 들어가지 않으므로 한 칸 떼어 놓고 옅게 보여준다 */
+.stats-ref-note { margin: 4px 0 -2px; padding-top: 10px; font-size: 0.72rem; font-weight: 600; color: var(--muted); border-top: 1px dashed var(--line-strong); }
+.stat-ref { opacity: 0.7; }
+.stat-ref .stat-fill { background: color-mix(in srgb, var(--tone) 55%, var(--line)); }
 
 .board-title { margin: 6px 0 -8px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
 
@@ -792,6 +796,8 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .lane-same .sticker { background: color-mix(in srgb, var(--t-mint) 20%, var(--paper)); border-color: color-mix(in srgb, var(--t-mint) 55%, var(--line)); }
 .lane-related .sticker { background: color-mix(in srgb, var(--gold) 24%, var(--paper)); border-color: color-mix(in srgb, var(--gold) 60%, var(--line)); }
 .lane-added .sticker, .lane-missing .sticker { background: color-mix(in srgb, var(--red) 14%, var(--paper)); border-color: color-mix(in srgb, var(--red) 45%, var(--line)); }
+/* 번역 근거 없이 자리로만 짝지은 추정: 의미 점수에 들어가지 않으므로 점선으로 구분 */
+.lane-guess .sticker { color: var(--muted); background: transparent; border-style: dashed; }
 
 .bubble {
   margin: 0;
@@ -805,6 +811,9 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .why summary { cursor: pointer; font-weight: 600; font-size: 0.84rem; color: var(--muted); }
 .why ul { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 0.85rem; color: color-mix(in srgb, var(--ink) 85%, transparent); }
 .why li { padding-left: 10px; border-left: 3px solid var(--lane, var(--c0)); }
+.why-tag { margin-left: 8px; padding: 0 7px; font-size: 0.68rem; font-weight: 600; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 999px; white-space: nowrap; }
+.why-sub { margin: 14px 0 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.why-sub + ul { margin-top: 6px; }
 
 /* ───────── 하단 ───────── */
 

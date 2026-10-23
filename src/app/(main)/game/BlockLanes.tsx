@@ -1,3 +1,4 @@
+import { isGuess } from "@/lib/score";
 import type { Decomposition, Morpheme, ScoreBreakdown } from "@/lib/schema";
 import { RELATION } from "./grades";
 
@@ -22,13 +23,16 @@ export function BlockLanes({ de, target, score }: { de: Decomposition; target: D
     <div className="lanes" role="list" aria-label="요소 짝 맞추기">
       {score.groups.map((g, i) => {
         const rel = RELATION[g.relation];
+        // 번역 근거 없이 자리로만 짝지은 추정은 '비슷' 이 아니라 '추정' 으로 보여준다 (의미 점수에 들어가지 않음)
+        const guess = isGuess(g);
+        const label = guess ? "자리로 추정" : rel.label;
         const top = g.de.map((idx) => de.morphemes[idx]).filter(Boolean);
         const bottom = g.target.map((idx) => target.morphemes[idx]).filter(Boolean);
         return (
           <div
             key={i}
             role="listitem"
-            className={`lane lane-${g.relation}`}
+            className={`lane lane-${g.relation}${guess ? " lane-guess" : ""}`}
             style={{ ["--lane" as string]: `var(--c${i % 6})`, animationDelay: `${i * 90}ms` }}
           >
             <div className="lane-row">
@@ -36,8 +40,8 @@ export function BlockLanes({ de, target, score }: { de: Decomposition; target: D
             </div>
             <div className="lane-link" title={g.note}>
               <span className="lane-line" aria-hidden="true" />
-              <span className="sticker" aria-label={rel.label}>
-                {rel.sign} {rel.label}
+              <span className="sticker" aria-label={label}>
+                {rel.sign} {label}
               </span>
               <span className="lane-line" aria-hidden="true" />
             </div>

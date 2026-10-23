@@ -1,3 +1,4 @@
+import { isGuess } from "@/lib/score";
 import type { Analysis, Decomposition, Morpheme, ScoreBreakdown, TargetResult } from "@/lib/schema";
 
 const LANG_LABEL = { en: "영어", ko: "한국어", ja: "일본어" } as const;
@@ -108,9 +109,9 @@ export function ResultCard({
               <span className="score-pct">%</span>
             </div>
             <div className="bars">
-              <Bar label="구조" value={score.structure} hint="요소 개수·순서가 독일어와 얼마나 같은가" />
-              <Bar label="의미" value={score.meaning} hint="요소끼리 뜻이 얼마나 대응하는가" />
-              <Bar label="고유도" value={score.origin} hint="외래어가 아니라 그 언어 자체의 조합으로 만들어졌는가" />
+              <Bar label="구조" value={score.structure} hint="요소 개수·순서가 독일어와 얼마나 같은가 (총점의 50%)" />
+              <Bar label="의미" value={score.meaning} hint="요소끼리 뜻이 얼마나 대응하는가. 번역 근거 없이 자리로만 짝지은 요소는 0점 (총점의 50%)" />
+              <Bar label="고유도 (참고)" value={score.origin} hint="외래어가 아니라 그 언어 자체의 조합으로 만들어졌는가. 짜임의 유사도가 아니라서 총점에는 넣지 않음" />
             </div>
           </div>
 
@@ -123,7 +124,7 @@ export function ResultCard({
               const style = aligned ? ({ "--g": `var(--c${i % 6})` } as React.CSSProperties) : undefined;
               return (
                 <li key={i} style={style} className={aligned ? "" : "lone"}>
-                  <span className={`rel rel-${g.relation}`}>{RELATION_LABEL[g.relation]}</span>
+                  <span className={`rel rel-${isGuess(g) ? "guess" : g.relation}`}>{isGuess(g) ? "자리로 추정" : RELATION_LABEL[g.relation]}</span>
                   <span>{g.note}</span>
                 </li>
               );
@@ -132,10 +133,10 @@ export function ResultCard({
         </>
       )}
 
-      {(target.comment || score.structureNotes.length > 0) && (
+      {(target.comment || score.structureNotes.length > 0 || score.meaningNotes.length > 0) && (
         <p className="comment">
           {target.comment && <>💬 {target.comment}</>}
-          {score.structureNotes.map((n, i) => (
+          {[...score.structureNotes, ...score.meaningNotes].map((n, i) => (
             <span key={i} style={{ display: "block", marginTop: 6, fontSize: "0.9em", opacity: 0.85 }}>
               ▽ {n}
             </span>

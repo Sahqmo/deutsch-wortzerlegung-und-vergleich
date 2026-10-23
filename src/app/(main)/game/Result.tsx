@@ -17,7 +17,7 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
 
   async function copy() {
     const lines = [
-      `독일어 합성어 상성 진단소`,
+      `독일어 합성어 상성 진단소 · 재미용 탐색 지표`,
       `「${analysis.de.word}」 (${analysis.de.morphemes.map((m) => m.lemma).join(" + ")})`,
       ...winners.map((w) => `${w.tied ? "공동 " : ""}${w.place}위 ${LANG_LABEL[w.lang]} ${w.decomposition.word} — ${w.score.total}% ${gradeOf(w.score.total).title}`),
       `${location.origin}/?w=${encodeURIComponent(analysis.de.word)}`,
@@ -107,7 +107,7 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
       <p className="fineprint">
         <span className="de-tag">Hinweis</span>{" "}
         {source === "demo" ? "미리 준비된 예시 결과예요. " : ""}
-        번역기와 사전 라이브러리로 자동 분석한 재미용 추정치예요. 어원과 분해는 틀릴 수 있어요. 점수는 구조 40% · 의미 40% · 토박이력 20% 가중합입니다.
+        번역기와 사전 라이브러리로 자동 분석한 재미용 추정치예요. 분해와 대응어는 틀릴 수 있고, 점수는 아직 검증하지 않은 탐색 지표예요. 점수는 구조 50% · 의미 50%의 가중합이에요(가중치도 정해 둔 값이에요). 번역 근거 없이 자리만 보고 짝지은 요소는 의미 점수에 넣지 않았고, 토박이력은 참고용이라 총점에 넣지 않았어요. 한자어는 쪼개는 방법이 여럿이라, 후보 중 점수가 가장 높은 분석을 골라 보여줘요.
       </p>
     </section>
   );

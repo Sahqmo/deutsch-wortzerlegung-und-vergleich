@@ -510,6 +510,29 @@ class AlignmentTests(unittest.TestCase):
         g2, _, _ = align(de, en2, "en", NoSignal(), "Mehrheit")
         self.assertEqual(g2[1]["relation"], "related")
 
+    def test_position_guesses_are_marked(self):
+        # 번역 근거 없이 자리(핵심어/수식어)로만 짝지은 그룹에는 basis="position" 이 붙는다 (점수 쪽에서 의미 점수에 넣지 않는다)
+        from align import align
+        from units import Morpheme, Unit
+
+        class NoSignal:
+            def lookup(self, *a, **k):
+                return []
+
+            lookup_pos = lookup
+
+        de = [Unit("Hand", [Morpheme("Hand", "Hand", role="root")]), Unit("Schuh", [Morpheme("Schuh", "Schuh", role="root")])]
+        en = [Unit("x", [Morpheme("x", "x", role="root", lang="en")]), Unit("y", [Morpheme("y", "y", role="root", lang="en")])]
+        groups, fallback, _ = align(de, en, "en", NoSignal(), "Handschuh")
+        self.assertTrue(fallback)
+        self.assertEqual([g.get("basis") for g in groups], ["position", "position"])
+
+        # 파생어 단위 안에서는 증거 없는 어근만 추정이고, 접미사 짝은 뜻풀이 표로 정해서 추정이 아니다
+        de2 = [Unit("Mehrheit", [Morpheme("Mehr", "mehr", role="root"), Morpheme("-heit", "-heit", role="suffix")])]
+        en2 = [Unit("majority", [Morpheme("major", "major", role="root", lang="en"), Morpheme("-ity", "-ity", role="suffix", lang="en")])]
+        groups2, _, _ = align(de2, en2, "en", NoSignal(), "Mehrheit")
+        self.assertEqual([g.get("basis") for g in groups2], ["position", None])
+
     def test_single_sino_word_vs_compound_is_merged_like_hospital(self):
         # hospital 은 한 단어라서 krank+Haus 와 한 그룹이 된다. 한국어 병원·일본어 病院 은 한자 한 글자씩(병|원, 病|院)이라 krank = 病, Haus = 院 으로 짝지어진다
         en = self.target("Krankenhaus", "en")
