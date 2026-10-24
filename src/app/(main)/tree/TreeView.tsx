@@ -1,54 +1,66 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, type WheelEvent } from "react";
 import { alsoKeys } from "@/lib/tree-fetch";
 import type { TreeElement, TreeResponse, TreeSide } from "@/lib/tree-schema";
 import { capitalizeFirst, linkChip, sideCaption } from "@/lib/tree-view";
 import { BranchColumn } from "./TreeBranches";
+import { useFitWidth } from "./useFitWidth";
 
 const SIDE_INFO: Record<TreeSide, { dir: "left" | "right"; empty: string }> = {
   head: { dir: "right", empty: "이 단어로 시작하는 합성어를 찾지 못했어요." },
   tail: { dir: "left", empty: "이 단어로 끝나는 합성어를 찾지 못했어요." },
 };
 
-/** 요소 하나의 좌우 트리. 가운데가 요소 카드, 오른쪽은 이 요소가 앞에 오는 말, 왼쪽은 뒤에 오는 말 */
-function TreePanel({ element, tone }: { element: TreeElement; tone: number }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const centerRef = useRef<HTMLDivElement>(null);
-  const label = capitalizeFirst(element.text);
+/** 세로로 스크롤할 게 없고 가로로만 넘칠 때는 휠(세로)로 가로 스크롤한다. 스크롤바를 숨겨서 가로로 갈 방법이 마땅치 않기 때문이다 */
+function wheelSideways(e: WheelEvent<HTMLDivElement>) {
+  const box = e.currentTarget;
+  if (e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || box.scrollHeight > box.clientHeight + 1 || box.scrollWidth <= box.clientWidth + 1) return;
+  box.scrollLeft += e.deltaY;
+}
 
-  // 처음엔 가운데 카드가 가로 스크롤 영역의 한가운데에 오게 한다
-  useEffect(() => {
-    const box = scrollRef.current;
-    const center = centerRef.current;
-    if (box && center) box.scrollLeft = center.offsetLeft - (box.clientWidth - center.offsetWidth) / 2;
-  }, []);
+/**
+ * 가운데 카드 한쪽의 가지들. 이 영역만 따로 스크롤된다(스크롤바는 숨김).
+ * 왼쪽은 direction: rtl 로 스크롤 시작점을 가운데 쪽(오른쪽)에 둔다 — 왼쪽으로 뻗는 가지가 영역 밖(음수 좌표)으로 잘려서 못 가는 일이 없게.
+ */
+function Side({ element, side, label }: { element: TreeElement; side: TreeSide; label: string }) {
+  const list = element[side];
+  const info = SIDE_INFO[side];
+  const sideRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+  const innerRef = useRef<HTMLDivElement>(null);
+  // 가지가 영역 폭을 넘치면 이 쪽 가지 전체를 폭에 맞게 줄여서 좌우 끝이 잘리지 않게 한다
+  useFitWidth(sideRef, boxRef, innerRef);
 
-  const side = (s: TreeSide) => {
-    const list = element[s];
-    const info = SIDE_INFO[s];
-    return (
-      <div className={`tree-side tree-side-${info.dir}`}>
-        <p className="tree-caption">
-          {sideCaption(s, label)} <b>{list.total}</b>
-        </p>
-        {list.total > 0 ? <BranchColumn parentKey={element.key} also={alsoKeys(element)} side={s} initial={list} /> : <p className="tree-empty">{info.empty}</p>}
-      </div>
-    );
-  };
-
+  // 목록이 영역보다 짧으면 세로 가운데에 놓이고, 길면 맨 위(가장 흔한 말)부터 보인다.
+  // 가운데 카드에서 뻗는 가지선(tree-side::after)은 스크롤과 상관없이 늘 가운데 높이에 고정이다.
   return (
-    <div className="tree-scroll" ref={scrollRef}>
-      <div className="tree-panel" data-i={tone % 6}>
-        {side("tail")}
-        <div className="tree-center" ref={centerRef}>
-          <div className="tree-center-card" data-known={element.known}>
-            {label}
-          </div>
-          <p className="tree-center-meta">{element.known ? `빈도 지수 ${element.zipf.toFixed(1)}` : "사전·말뭉치에 없는 단어"}</p>
+    <div ref={sideRef} className={`tree-side tree-side-${info.dir}${list.total > 0 ? "" : " tree-side-empty"}`}>
+      <p className="tree-caption">
+        {sideCaption(side, label)} <b>{list.total}</b>
+      </p>
+      <div className="tree-scroll" ref={boxRef} onWheel={wheelSideways}>
+        <div className="tree-scroll-inner" ref={innerRef}>
+          {list.total > 0 ? <BranchColumn parentKey={element.key} also={alsoKeys(element)} side={side} initial={list} /> : <p className="tree-empty">{info.empty}</p>}
         </div>
-        {side("head")}
       </div>
+    </div>
+  );
+}
+
+/** 요소 하나의 좌우 트리. 가운데 요소 카드는 화면 가운데에 고정, 왼쪽은 이 요소가 뒤에 오는 말, 오른쪽은 앞에 오는 말 */
+function TreePanel({ element, tone }: { element: TreeElement; tone: number }) {
+  const label = capitalizeFirst(element.text);
+  return (
+    <div className="tree-panel" data-i={tone % 6}>
+      <Side element={element} side="tail" label={label} />
+      <div className="tree-center">
+        <div className="tree-center-card" data-known={element.known}>
+          {label}
+        </div>
+        <p className="tree-center-meta">{element.known ? `빈도 지수 ${element.zipf.toFixed(1)}` : "사전·말뭉치에 없는 단어"}</p>
+      </div>
+      <Side element={element} side="head" label={label} />
     </div>
   );
 }
@@ -64,33 +76,32 @@ export function TreeView({ data, onAgain, onSearch }: { data: TreeResponse; onAg
     <section className="screen tree-view" aria-label={`${data.word}의 가지치기 트리`}>
       <div className="tree-head">
         <p className="eyebrow">WORTBAUM · 단어 가지치기 트리</p>
+        <form
+          className="tree-search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            onSearch(word);
+          }}
+        >
+          <input
+            value={word}
+            onChange={(e) => setWord(e.target.value)}
+            placeholder={`다른 단어 (지금: ${data.word})`}
+            aria-label="다른 단어 찾기"
+            autoComplete="off"
+            autoCapitalize="off"
+            autoCorrect="off"
+            spellCheck={false}
+            maxLength={50}
+          />
+          <button type="submit" className="btn" disabled={!word.trim()}>
+            찾기
+          </button>
+        </form>
         <button type="button" className="link-btn" onClick={onAgain}>
           ← 처음으로
         </button>
       </div>
-
-      <form
-        className="tree-search"
-        onSubmit={(e) => {
-          e.preventDefault();
-          onSearch(word);
-        }}
-      >
-        <input
-          value={word}
-          onChange={(e) => setWord(e.target.value)}
-          placeholder={`다른 단어 (지금: ${data.word})`}
-          aria-label="다른 단어 찾기"
-          autoComplete="off"
-          autoCapitalize="off"
-          autoCorrect="off"
-          spellCheck={false}
-          maxLength={50}
-        />
-        <button type="submit" className="btn" disabled={!word.trim()}>
-          찾기
-        </button>
-      </form>
 
       {multi ? (
         <>
@@ -128,6 +139,7 @@ export function TreeView({ data, onAgain, onSearch }: { data: TreeResponse; onAg
         <li>흐린 카드는 아주 드문 말이에요</li>
         <li>점선 카드는 사전에는 없고 말뭉치에서만 나온 말이에요</li>
         <li>모서리 숫자는 눌러서 더 뻗을 수 있는 가지 수예요</li>
+        <li>양쪽 가지는 따로 스크롤돼요</li>
       </ul>
     </section>
   );
