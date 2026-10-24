@@ -1,0 +1,66 @@
+"""단어 가지치기 트리 조회 서비스. `python -m uvicorn tree_server:app --port 8001` (tree 폴더에서) 로 실행. run-tree-service.bat 참고.
+
+  GET /tree?word=Regenschirm        입력을 요소로 나누고 요소마다 좌우 첫 가지
+  GET /branches?key=regen&side=head  카드 하나의 한 쪽 아래 단계(더 보기·펼치기)
+  GET /health
+"""
+
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Query
+
+import tree_lookup as lookup
+
+Limit = Query(30, ge=1, le=100, description="한 쪽에 돌려줄 가지 수 (빈도 높은 순)")
+MinZipf = Query(0.0, ge=0, le=8, description="이보다 드문 합성어는 뺀다. 0 이면 모두")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:  # 분석기·사전을 미리 불러 첫 요청이 느리지 않게 한다
+        lookup.tree("Regenschirm", limit=1)
+    except lookup.IndexMissing:
+        pass  # /health 가 알려 준다
+    yield
+
+
+app = FastAPI(title="Word tree lookup", lifespan=lifespan)
+
+
+def _guard(call):
+    try:
+        return call()
+    except lookup.InputError as e:
+        raise HTTPException(status_code=422, detail=str(e)) from e
+    except lookup.IndexMissing as e:
+        raise HTTPException(status_code=503, detail=str(e)) from e
+
+
+@app.get("/health")
+def health() -> dict:
+    return lookup.health()
+
+
+@app.get("/tree")
+def tree(
+    word: str = Query(..., max_length=100),
+    limit: int = Limit,
+    noun: bool = Query(True, description="명사 합성어만"),
+    min_zipf: float = MinZipf,
+) -> dict:
+    return _guard(lambda: lookup.tree(word, limit=limit, noun_only=noun, min_zipf=min_zipf))
+
+
+@app.get("/branches")
+def branches(
+    key: str = Query(..., max_length=100, description="/tree 가 준 카드의 key"),
+    side: Literal["head", "tail"] = Query(..., description="head = 이 단어가 앞에 오는 합성어(오른쪽 가지), tail = 뒤에 오는 합성어(왼쪽 가지)"),
+    limit: int = Limit,
+    offset: int = Query(0, ge=0),
+    noun: bool = Query(True, description="명사 합성어만"),
+    min_zipf: float = MinZipf,
+) -> dict:
+    return _guard(lambda: lookup.branches_of(key, side, limit=limit, offset=offset, noun_only=noun, min_zipf=min_zipf))
