@@ -192,15 +192,24 @@ def tree(raw: str, *, limit: int = 30, noun_only: bool = True, min_zipf: float =
     return out
 
 
-def branches_of(key: str, side: str, *, limit: int = 30, offset: int = 0, noun_only: bool = True, min_zipf: float = 0.0) -> dict:
-    """카드 하나(인덱스 키)의 한 쪽 가지. 키는 /tree 가 준 key(소문자 기본형)."""
+MAX_ALSO = 3
+
+
+def branches_of(
+    key: str, side: str, *, also: tuple[str, ...] = (), limit: int = 30, offset: int = 0, noun_only: bool = True, min_zipf: float = 0.0
+) -> dict:
+    """카드 하나(인덱스 키)의 한 쪽 가지. 키는 /tree 가 준 key(소문자 기본형).
+    also: 같은 요소의 다른 키들(/tree 응답의 keys[1:]). 요소가 기본형·표면형 키를 여럿 가지면(kranke, krank) /tree 의 첫 쪽이 그 키들을 합쳐서 만든 것이라,
+    '더 보기' 가 같은 목록의 다음 쪽이 되려면 같은 키들로 조회해야 한다."""
     if side not in SIDES:
         raise InputError("side 는 head 또는 tail 이어야 해요.")
-    k = key.strip().lower()
-    if not LETTERS.fullmatch(k):
+    keys = list(dict.fromkeys(k.strip().lower() for k in (key, *also)))
+    if len(keys) > 1 + MAX_ALSO:
+        raise InputError(f"also 는 {MAX_ALSO}개까지만 받아요.")
+    if not all(LETTERS.fullmatch(k) for k in keys):
         raise InputError("키는 글자만으로 된 단어여야 해요.")
     with connect() as con:
-        return {"key": k, "side": side, **branches(con, [k], side, limit=limit, offset=offset, noun_only=noun_only, min_zipf=min_zipf)}
+        return {"key": keys[0], "side": side, **branches(con, keys, side, limit=limit, offset=offset, noun_only=noun_only, min_zipf=min_zipf)}
 
 
 def health() -> dict:

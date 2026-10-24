@@ -47,7 +47,16 @@ describe("/api/tree 질의", () => {
 
 describe("/api/tree/branches 질의", () => {
   it("key·side 가 필수이고 나머지는 기본값이다", () => {
-    expect(BranchesQuerySchema.parse({ key: "regen", side: "head" })).toEqual({ key: "regen", side: "head", limit: 30, offset: 0, noun: true, minZipf: 0 });
+    expect(BranchesQuerySchema.parse({ key: "regen", side: "head" })).toEqual({ key: "regen", side: "head", also: [], limit: 30, offset: 0, noun: true, minZipf: 0 });
+  });
+
+  it("also 는 같은 요소의 다른 키들(쉼표로 구분, 3개까지)", () => {
+    expect(BranchesQuerySchema.parse({ key: "krank", side: "head", also: "kranke" }).also).toEqual(["kranke"]);
+    expect(BranchesQuerySchema.parse({ key: "kind", side: "head", also: " kinder , ,kindes " }).also).toEqual(["kinder", "kindes"]);
+    expect(BranchesQuerySchema.parse({ key: "kind", side: "head", also: "" }).also).toEqual([]);
+    expect(message(BranchesQuerySchema.safeParse({ key: "kind", side: "head", also: "kinder,k nd" }))).toContain("also");
+    expect(message(BranchesQuerySchema.safeParse({ key: "kind", side: "head", also: "a1,b2" }))).toContain("also");
+    expect(message(BranchesQuerySchema.safeParse({ key: "kind", side: "head", also: "aa,bb,cc,dd" }))).toContain("also");
   });
 
   it("side 는 head 또는 tail 만", () => {

@@ -59,7 +59,9 @@ export function fetchTree(q: TreeQuery): Promise<TreeResponse> {
 }
 
 export function fetchBranches(q: BranchesQuery): Promise<BranchesResponse> {
-  return getJson("/branches", { key: q.key, side: q.side, offset: q.offset, ...common(q) }, BranchesResponseSchema);
+  const params: Params = { key: q.key, side: q.side, offset: q.offset, ...common(q) };
+  if (q.also.length > 0) params.also = q.also.join(",");
+  return getJson("/branches", params, BranchesResponseSchema);
 }
 
 /** 서비스가 떠 있는지, 인덱스가 준비됐는지 (입력 화면의 안내용) */
@@ -78,7 +80,7 @@ export function treeErrorResponse(err: unknown): Response {
   const fail = (error: string, status: number, reason: string) => Response.json({ error, reason }, { status });
   if (err instanceof TreeInputError) return fail(err.message, 400, "input");
   if (err instanceof TreeUnavailableError) {
-    return fail("단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. tree\\run-tree-service.bat 을 실행해 주세요.", 503, "unavailable");
+    return fail("단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. run-tree.bat 으로 실행해 주세요. (서비스만 켜려면 tree\\run-tree-service.bat)", 503, "unavailable");
   }
   if (err instanceof TreeFailedError) {
     return err.status === 503 ? fail(err.message, 503, "no-index") : fail(err.message, 502, "failed");

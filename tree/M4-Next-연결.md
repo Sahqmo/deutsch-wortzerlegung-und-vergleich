@@ -20,8 +20,9 @@
 ### `GET /api/tree?word=Regenschirm[&limit=30][&noun=true][&minZipf=0]`
 입력을 요소로 나누고 요소마다 좌우 첫 가지를 준다. 응답 모양은 `TreeResponse` (`tree-schema.ts`, 서비스 명세는 `M3-조회-서비스.md`).
 
-### `GET /api/tree/branches?key=regen&side=head|tail[&limit=30][&offset=0][&noun=true][&minZipf=0]`
+### `GET /api/tree/branches?key=regen&side=head|tail[&also=kranke][&limit=30][&offset=0][&noun=true][&minZipf=0]`
 카드 하나의 한 쪽 한 단계(펼치기·더 보기). `key` 는 가지의 `key`(`/api/tree` 가 준 값). 응답 `BranchesResponse`.
+`also`(M5 에서 추가)는 요소 카드의 나머지 키들(`/api/tree` 응답의 `keys[1:]`)을 쉼표로 이은 것이다. 요소 카드의 "더 보기"가 첫 쪽과 같은 목록에서 이어지게 한다. 글자만의 키 3개까지이고, 없으면 서비스로도 보내지 않는다.
 
 ### `GET /api/tree/health`
 `{ alive, index }` — 조회 서비스가 떠 있는가, 트리 인덱스가 준비됐는가. 입력 화면에서 "서비스가 꺼져 있어요" 안내를 미리 보여줄 때 쓴다. 서비스가 꺼져 있어도 200 이다(상태가 곧 답이라서).
@@ -38,7 +39,7 @@
 | 상황 | 상태 | `reason` |
 |---|---|---|
 | 질의가 규칙에 안 맞음 / 서비스가 입력을 거절(422) | **400** | `input` |
-| 서비스에 연결 못 함(꺼져 있음) 또는 10초 안에 응답이 없음 | **503** | `unavailable` — "단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. tree\run-tree-service.bat 을 실행해 주세요." |
+| 서비스에 연결 못 함(꺼져 있음) 또는 10초 안에 응답이 없음 | **503** | `unavailable` — "단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. run-tree.bat 으로 실행해 주세요. (서비스만 켜려면 tree\run-tree-service.bat)" |
 | 서비스는 떠 있는데 인덱스가 없음(서비스의 503) | **503** | `no-index` — 서비스의 안내문을 그대로 전달 |
 | 서비스 내부 오류(5xx 등 위에 없는 비정상 응답), **응답이 스키마에 안 맞음** | **502** | `failed` |
 | 그 밖의 예기치 못한 오류 | 500 | `unknown` |
@@ -58,5 +59,5 @@
 
 ## M5 로 넘기는 것
 - 화면에서 쓸 타입은 `@/lib/tree-schema` 에서 가져온다: `TreeResponse`, `TreeElement`, `Branch`, `BranchesResponse`, `TreeSide`, `TreeServiceStatus`.
-- 서비스가 꺼져 있다는 안내문에 `tree\run-tree-service.bat` 이 적혀 있다. M5 에서 서비스·Next·브라우저를 함께 띄우는 루트 `run-tree.bat` 을 만들면 `tree-client.ts` 의 이 문장도 그쪽으로 바꾼다(새 파일이라 고쳐도 된다).
+- (M5 에서 처리함) 서비스가 꺼져 있다는 안내문은 루트 `run-tree.bat` 을 가리키도록 바꿨다.
 - 화면이 정할 값: 한 쪽에 몇 개를 보일지(`limit`), 흐리게 할 빈도 기준, `source: "corpus"`·`via: "surface"` 의 구분 표시, 소문자 요소(`arbeit`)의 대문자 표기.

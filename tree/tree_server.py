@@ -62,5 +62,7 @@ def branches(
     offset: int = Query(0, ge=0),
     noun: bool = Query(True, description="명사 합성어만"),
     min_zipf: float = MinZipf,
+    also: str = Query("", max_length=200, description="같은 요소의 다른 키들(쉼표로 구분). /tree 응답의 keys[1:] — 첫 쪽과 같은 목록의 다음 쪽을 얻으려고"),
 ) -> dict:
-    return _guard(lambda: lookup.branches_of(key, side, limit=limit, offset=offset, noun_only=noun, min_zipf=min_zipf))
+    extra = tuple(k for k in also.split(",") if k.strip())
+    return _guard(lambda: lookup.branches_of(key, side, also=extra, limit=limit, offset=offset, noun_only=noun, min_zipf=min_zipf))

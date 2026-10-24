@@ -218,6 +218,22 @@ class TreeTests(unittest.TestCase):
             L.branches_of("regen", "left")
         with self.assertRaises(L.InputError):
             L.branches_of("re gen", "head")
+        with self.assertRaises(L.InputError):
+            L.branches_of("kind", "head", also=("kinder", "re gen"))
+        with self.assertRaises(L.InputError):
+            L.branches_of("kind", "head", also=("a", "b", "c", "d"))
+
+    def test_also_continues_the_same_list_as_the_first_page(self):
+        # Krankenhaus 의 Krank 는 키가 둘(kranke, krank)이라 /tree 의 첫 쪽은 둘을 합친 목록이다. '더 보기'도 같은 키들로 불러야 이어진다
+        krank = L.tree("Krankenhaus", limit=5)["elements"][0]
+        self.assertEqual(krank["keys"], ["kranke", "krank"])
+        first = krank["head"]
+        rest = L.branches_of(krank["key"], "head", also=tuple(krank["keys"][1:]), limit=100, offset=5)
+        self.assertEqual(rest["total"], first["total"])  # 같은 목록
+        whole = L.branches_of(krank["key"], "head", also=tuple(krank["keys"][1:]), limit=100)
+        self.assertEqual([i["key"] for i in first["items"] + rest["items"]], [i["key"] for i in whole["items"]])
+        alone = L.branches_of(krank["key"], "head", limit=100)  # 첫 키만으로는 다른 목록이 된다
+        self.assertNotEqual(alone["total"], first["total"])
 
     def test_health(self):
         h = L.health()
@@ -233,8 +249,15 @@ class ServerTests(unittest.TestCase):
             tree_server.tree("Regen Schirm", 30, True, 0.0)
         self.assertEqual(cm.exception.status_code, 422)
         with self.assertRaises(HTTPException) as cm:
-            tree_server.branches("re gen", "head", 30, 0, True, 0.0)
+            tree_server.branches("re gen", "head", 30, 0, True, 0.0, "")
         self.assertEqual(cm.exception.status_code, 422)
+        with self.assertRaises(HTTPException) as cm:
+            tree_server.branches("kind", "head", 30, 0, True, 0.0, "kinder,k nd")
+        self.assertEqual(cm.exception.status_code, 422)
+
+    def test_branches_route_passes_also_through(self):
+        r = tree_server.branches("krank", "head", 5, 0, True, 0.0, "kranke")
+        self.assertEqual(r["total"], L.tree("Krankenhaus", limit=1)["elements"][0]["head"]["total"])
 
     def test_missing_index_is_503_with_instructions(self):
         with mock.patch.object(L, "DB", HERE / "gibt-es-nicht.sqlite"):

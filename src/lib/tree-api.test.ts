@@ -61,7 +61,7 @@ describe("GET /api/tree", () => {
     expect(res.status).toBe(503);
     const body = await res.json();
     expect(body.reason).toBe("unavailable");
-    expect(body.error).toContain("run-tree-service.bat");
+    expect(body.error).toContain("run-tree.bat");
   });
 
   it("인덱스가 없다고 서비스가 알려 오면(503) 그 안내를 전한다", async () => {
@@ -99,6 +99,18 @@ describe("GET /api/tree/branches", () => {
     const url = calledUrl();
     expect(url.pathname).toBe("/branches");
     expect(Object.fromEntries(url.searchParams)).toEqual({ key: "Regen", side: "head", offset: "30", limit: "30", noun: "true", min_zipf: "1" });
+  });
+
+  it("also 가 있으면 서비스로 쉼표로 이어서 넘긴다", async () => {
+    fetchMock.mockResolvedValue(json(body));
+    await branchesRoute(get("/api/tree/branches?key=kind&side=tail&also=kinder,kindes"));
+    expect(Object.fromEntries(calledUrl().searchParams)).toMatchObject({ key: "kind", side: "tail", also: "kinder,kindes" });
+  });
+
+  it("also 가 없으면 서비스 쿼리에도 넣지 않는다", async () => {
+    fetchMock.mockResolvedValue(json(body));
+    await branchesRoute(get("/api/tree/branches?key=regen&side=head"));
+    expect(calledUrl().searchParams.has("also")).toBe(false);
   });
 
   it("side 가 잘못되면 400", async () => {

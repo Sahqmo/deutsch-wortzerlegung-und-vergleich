@@ -45,10 +45,26 @@ export const TreeQuerySchema = z.object({
   minZipf,
 });
 
-/** GET /api/tree/branches?key=regen&side=head[&limit=30][&offset=0][&noun=true][&minZipf=0] */
+/** 요소가 가진 다른 키의 최대 개수 (/tree 응답의 keys[1:]) */
+export const TREE_MAX_ALSO = 3;
+const ALSO_MESSAGE = `also 는 쉼표로 구분한 글자만의 키여야 해요. (${TREE_MAX_ALSO}개까지)`;
+
+const also = z
+  .string({ error: ALSO_MESSAGE })
+  .default("")
+  .transform((s) =>
+    s
+      .split(",")
+      .map((k) => k.trim().normalize("NFC"))
+      .filter(Boolean),
+  )
+  .pipe(z.array(z.string().regex(TREE_WORD_RE, ALSO_MESSAGE)).max(TREE_MAX_ALSO, ALSO_MESSAGE));
+
+/** GET /api/tree/branches?key=regen&side=head[&also=regenn][&limit=30][&offset=0][&noun=true][&minZipf=0] */
 export const BranchesQuerySchema = z.object({
   key: letters("key 는 글자만으로 된 단어여야 해요."),
   side: z.enum(TREE_SIDES, { error: "side 는 head 또는 tail 이어야 해요." }),
+  also,
   limit,
   offset: z.coerce
     .number({ error: "offset 은 숫자여야 해요." })
