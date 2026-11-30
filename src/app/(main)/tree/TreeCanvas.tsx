@@ -1,15 +1,16 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import { ROOT, isBright, listId, ownerOf, type GraphNode, type Note } from "@/lib/tree-graph";
+import { ROOT, isBright, isShrunk, listId, openTip, ownerOf, type GraphNode, type Note } from "@/lib/tree-graph";
 import type { TreeElement } from "@/lib/tree-schema";
-import { branchText, branchTitle, capitalizeFirst, cardFontSize, formatMore, isFaint, linkChip, sideCaption } from "@/lib/tree-view";
+import { branchText, branchTitle, capitalizeFirst, cardFontSize, formatMore, isFaint, linkChip, shownFontSize, sideCaption } from "@/lib/tree-view";
 import { TreeEngine } from "./treeEngine";
 import { useTreeGraph } from "./useTreeGraph";
 
 /**
  * 가지치기 트리 캔버스. 가운데에 입력 단어, 오른쪽으로는 그 단어가 앞에 오는 합성어, 왼쪽으로는 뒤에 오는 합성어가 신경망처럼 뻗는다.
- * 휠로 확대·축소하고, 휠 클릭(또는 빈 곳) 드래그로 이동한다. 카드를 누르면 그 카드에서 가지가 더 뻗고, 나머지 카드는 반투명해진다.
+ * 휠로 확대·축소하고, 휠 클릭(또는 빈 곳) 드래그로 이동한다. 카드를 누르면 그 카드에서 가지가 더 뻗고, 나머지 카드는 반투명해지며 작아진다(가운데 단어 제외).
+ * 한 번에 한 갈래만 펼친다: 다른 갈래의 카드를 열면 먼저 열린 카드는 접힌다.
  * 카드의 위치와 카메라는 TreeEngine 이 매 프레임 DOM 에 직접 쓴다. 여기서는 카드의 모양과 눌렀을 때의 동작만 그린다.
  */
 export function TreeCanvas({ element, tone, api, capitalize = true }: { element: TreeElement; tone: number; api?: string; capitalize?: boolean }) {
@@ -21,6 +22,8 @@ export function TreeCanvas({ element, tone, api, capitalize = true }: { element:
   const revealList = useRef<string | null>(null);
   const label = capitalize ? capitalizeFirst(element.text) : element.text; // 독일어 명사는 첫 글자 대문자, 영어 형태소(trans-, -ion)는 그대로
   const focus = state.focus;
+  /** 열린 갈래의 끝 카드: 크기는 이것으로 정한다(빈 곳을 눌러 반투명이 풀려도 작은 카드는 작은 채) */
+  const tip = openTip(state.open);
 
   useLayoutEffect(() => {
     const view = viewRef.current;
@@ -119,7 +122,7 @@ export function TreeCanvas({ element, tone, api, capitalize = true }: { element:
                   <button
                     type="button"
                     className="tree-card"
-                    style={{ fontSize: cardFontSize(b.zipf, n.columnTop ?? 0, n.level) }}
+                    style={{ fontSize: shownFontSize(cardFontSize(b.zipf, n.columnTop ?? 0, n.level), isShrunk(n, tip)) }}
                     data-faint={isFaint(b.zipf)}
                     data-source={b.source}
                     data-leaf={!canOpen}

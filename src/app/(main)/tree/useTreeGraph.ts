@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef } from "react";
 import { alsoKeys, loadBranches } from "@/lib/tree-fetch";
-import { deriveGraph, graphReducer, initialState, listId, ownerOf, type Graph, type GraphNode, type GraphState, type Note } from "@/lib/tree-graph";
+import { ROOT, deriveGraph, graphReducer, initialState, listId, ownerOf, type Graph, type GraphNode, type GraphState, type Note } from "@/lib/tree-graph";
 import type { TreeElement, TreeSide } from "@/lib/tree-schema";
 
 const EMPTY_TEXT: Record<TreeSide, string> = {
@@ -63,6 +63,14 @@ export function useTreeGraph(element: TreeElement, api = "/api/tree"): TreeGraph
         });
         dispatch({ type: "close", id: node.id });
       } else {
+        // 다른 갈래는 접히므로(graphReducer 의 open) 거기서 아직 오는 중인 응답도 버린다. 이 카드의 조상 목록은 그대로
+        inflight.current.forEach((c, list) => {
+          const owner = ownerOf(list);
+          if (owner !== ROOT && owner !== node.id && !node.id.startsWith(`${owner}/`)) {
+            c.abort();
+            inflight.current.delete(list);
+          }
+        });
         dispatch({ type: "open", id: node.id, side: node.side });
         load(listId(node.id, node.side), node.branch.key, node.side, 0, []);
       }

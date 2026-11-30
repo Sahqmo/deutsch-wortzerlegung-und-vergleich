@@ -6,6 +6,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from align import align
 from compound import split_word
+from etymology import etym_of
 from german import _tagger, cap, is_plausible_german
 from targets import decompose_en, decompose_ja, decompose_ko, ja_candidates, ko_candidates
 from wordfreq import zipf_frequency
@@ -97,8 +98,12 @@ def _fill_gloss(units: list[Unit], tr: Translator, lang: str) -> None:
     for u in units:
         for m in u.morphemes:
             glossed = _affix_gloss(m)
+            etym = etym_of(m.lemma) if m.lang == "en" and m.role == "root" else None
             if glossed is not None:
                 m.gloss = glossed
+            elif etym:
+                # 영어의 라틴·그리스 어근은 오늘날의 뜻과 원래 뜻이 달라서 원래 뜻을 적는다: major → greater (L. maior)
+                m.gloss = etym.short_gloss()
             elif m.lang != "en":
                 todo.append(m)
 

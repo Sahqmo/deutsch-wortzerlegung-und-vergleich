@@ -17,6 +17,8 @@ type Load = { status: "idle" } | { status: "loading" } | { status: "ok"; data: R
 export interface BlockFreq {
   /** 독일어 형태소 i 를 누를 수 있는가 (합성어의 어근 블록만) */
   canPick: (i: number) => boolean;
+  /** 누를 수 없는 독일어 블록에 마우스를 올렸을 때 보여줄 이유(파생어·단일어). 합성어면 null */
+  blockedHint: string | null;
   /** 지금 펼친 형태소 번호 */
   selected: number | null;
   pick: (i: number) => void;
@@ -51,6 +53,8 @@ export function useBlockFreq(de: Decomposition): BlockFreq {
 
   return {
     canPick: (i) => roots.length >= 2 && roots.includes(i),
+    // 단어 트리는 합성어(단어 + 단어)만 모은 것이라, 어근이 하나뿐인 파생어(Mehr + -heit)는 순위를 낼 수 없다
+    blockedHint: roots.length >= 2 ? null : "파생어라서 합성 빈도를 볼 수 없어요. 합성어(단어 + 단어)의 블록만 눌러 볼 수 있어요.",
     selected,
     pick: (i) => {
       setSelected((cur) => (cur === i ? null : i));

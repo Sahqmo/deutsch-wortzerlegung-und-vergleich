@@ -1,0 +1,263 @@
+# 어원 대응표: 영어 대응어 안의 라틴어·그리스어 어근 → 원래 뜻 (상성 진단소의 정렬 근거, nlp/etymology.py 가 읽는다)
+# 만든 사람: Claude(AI)가 일반적인 어원 지식으로 작성 (2026-11-30). 사전과 대조한 검증은 아직 안 했다 — 사람이나 다른 AI가 검토할 것.
+# 쓰임: 영어 형태소(MorphoLex-en 의 어근 표기)가 root 와 같으면 gloss_en 을 그 형태소의 '영어 뜻'에 더한다.
+#       독일어 요소의 영어 번역과 겹치면 뜻이 대응한다고 본다 (Mehr → more ↔ major → greater, more).
+# 열: root(MorphoLex 어근 표기, 소문자) · lang(la=라틴어, grc=고대 그리스어) · etymon(원래 낱말) · gloss_en(쉼표로 구분, 첫째가 대표 뜻) · gloss_ko · example(이 어근이 든 영어 단어)
+# 일부러 뺀 것: 영어 고유어와 철자가 같아 엉뚱하게 걸릴 수 있는 어근(man = 손 / 사람, leg = 법 / 다리, mill = 천 / 방앗간, cent, mar 등).
+root	lang	etymon	gloss_en	gloss_ko	example
+major	la	maior	greater, bigger, larger, more	더 큰, 더 많은	majority
+minor	la	minor	smaller, less, lesser, fewer	더 작은, 더 적은	minority
+superior	la	superior	higher, upper, above	더 위의	superiority
+inferior	la	inferior	lower, below	더 아래의	inferiority
+prim	la	primus	first	첫째의	primary
+maxim	la	maximus	greatest, biggest, largest, most	가장 큰	maximum
+minim	la	minimus	smallest, least	가장 작은	minimum
+optim	la	optimus	best	가장 좋은	optimal
+plur	la	plus (pluris)	more	더 많은	plural
+ultim	la	ultimus	last, final	마지막의	ultimate
+medi	la	medius	middle, center	가운데의	medium
+fin	la	finis	end, limit, border	끝	final
+fect	la	facere (factus)	make, do	만들다, 하다	effect
+fact	la	factum	make, do, deed	만든 것, 하다	factory
+ject	la	iacere (iactus)	throw	던지다	project
+cept	la	capere (captus)	take, seize, receive	잡다, 받다	accept
+ceive	la	capere	take, receive	받다	receive
+capt	la	captus	take, seize, catch	잡다	capture
+sist	la	sistere	stand, set	서다, 세우다	resist
+stitute	la	statuere	set up, place, establish	세우다	institute
+struct	la	struere (structus)	build, construct	짓다, 쌓다	construction
+pend	la	pendere	hang, weigh	매달리다, 달다	depend
+dict	la	dicere (dictus)	say, speak, tell	말하다	dictionary
+nomin	la	nomen (nominis)	name	이름	nominate
+quire	la	quaerere	seek, ask, search	찾다, 묻다	require
+gress	la	gradi (gressus)	step, go, walk	걸어가다	progress
+grad	la	gradus	step, degree	걸음, 단계	gradual
+spect	la	specere (spectus)	look, see, watch	보다	inspect
+vive	la	vivere	live	살다	survive
+rupt	la	rumpere (ruptus)	break, burst	깨다, 터지다	interrupt
+vert	la	vertere	turn	돌리다	convert
+vers	la	vertere (versus)	turn	돌리다	version
+tain	la	tenere	hold, keep	붙잡다, 지니다	contain
+volve	la	volvere	roll, turn	굴리다	involve
+voc	la	vox, vocare	voice, call	목소리, 부르다	vocal
+electr	grc	ēlektron	amber, electricity	호박(전기)	electric
+phon	grc	phōnē	sound, voice	소리	telephone
+jur	la	ius (iuris)	law, right, oath	법, 권리	jury
+gener	la	genus (generis)	kind, birth, race, origin	종류, 태생	general
+spir	la	spirare	breathe, breath	숨쉬다	inspire
+prehend	la	prehendere	grasp, seize	붙잡다	comprehend
+cess	la	cedere (cessus)	go, yield	가다, 물러나다	process
+cede	la	cedere	go, yield	가다, 양보하다	precede
+pater	la	pater	father	아버지	paternal
+litera	la	littera	letter	글자	literature
+clude	la	claudere	close, shut	닫다	include
+hibit	la	habere (habitus)	hold, have	가지다	prohibit
+phys	grc	physis	nature	자연	physics
+trude	la	trudere	thrust, push	밀다	intrude
+ordin	la	ordo (ordinis)	order, row	순서	ordinary
+philo	grc	philos	loving, friend, love	사랑하는, 벗	philosophy
+vacu	la	vacuus	empty	빈	vacuum
+pract	grc	praktikos	doing, practical	행하는	practice
+loqu	la	loqui	speak, talk	말하다	eloquent
+fract	la	frangere (fractus)	break	깨다	fraction
+migr	la	migrare	move, wander	옮겨 가다	migrate
+popul	la	populus	people	사람들, 백성	population
+sume	la	sumere	take	취하다	consume
+rog	la	rogare	ask	묻다	interrogate
+communic	la	communicare	share, impart	나누다, 알리다	communicate
+crimin	la	crimen (criminis)	crime, accusation	죄	criminal
+soph	grc	sophia	wisdom	지혜	philosophy
+posit	la	ponere (positus)	place, put, set	놓다	position
+numer	la	numerus	number	수	numerous
+liber	la	liber	free	자유로운	liberty
+judic	la	iudex (iudicis)	judge	재판관	judicial
+chrono	grc	chronos	time	시간	chronology
+capit	la	caput (capitis)	head	머리	capital
+flect	la	flectere	bend	구부리다	reflect
+termin	la	terminus	end, boundary, limit	끝, 경계	terminal
+sono	la	sonus	sound	소리	sonic
+regul	la	regula	rule	규칙	regulate
+domin	la	dominus	master, lord	주인	dominate
+dom	la	domus	house, home	집	domestic
+oper	la	opus (operis)	work	일	operate
+tempor	la	tempus (temporis)	time	시간	temporary
+grat	la	gratus	pleasing, thankful	고마운, 기쁜	gratitude
+ped	la	pes (pedis)	foot	발	pedal
+memor	la	memor	mindful, remembering	기억하는	memory
+calcul	la	calculus	pebble, count	조약돌(셈)	calculate
+anthropo	grc	anthrōpos	human, man, person	사람	anthropology
+liqu	la	liquere	be fluid, flow	흐르다	liquid
+flate	la	flare	blow	불다	inflate
+propri	la	proprius	own	자기의	property
+militar	la	miles (militis)	soldier	군인	military
+milit	la	miles (militis)	soldier	군인	militant
+junct	la	iungere (iunctus)	join	잇다	junction
+vene	la	venire	come	오다	convene
+cline	la	clinare	lean, bend	기울다	decline
+therap	grc	therapeia	healing, treatment	치료	therapy
+anim	la	anima	breath, soul, life	숨, 영혼	animal
+vide	la	videre	see	보다	provide
+vis	la	videre (visus)	see, sight	보다	vision
+plic	la	plicare	fold	접다	complicate
+thermo	grc	thermos	hot, warm, heat	뜨거운	thermometer
+feder	la	foedus (foederis)	league, treaty	동맹	federal
+separ	la	separare	separate, part	나누다	separate
+crat	grc	kratos	power, rule	힘, 통치	democrat
+simil	la	similis	like, similar	비슷한	similar
+corpor	la	corpus (corporis)	body	몸	corporation
+carn	la	caro (carnis)	flesh, meat	살, 고기	carnivore
+lumin	la	lumen (luminis)	light	빛	illuminate
+lect	la	legere (lectus)	read, choose, gather	읽다, 고르다	lecture
+herit	la	heres (heredis)	heir, inherit	상속인	heritage
+terr	la	terra	earth, land, ground	땅	territory
+semin	la	semen (seminis)	seed	씨앗	seminar
+sanct	la	sanctus	holy	거룩한	sanctuary
+neutr	la	neuter	neither	어느 쪽도 아닌	neutral
+mechan	grc	mēchanē	machine	기계	mechanic
+urb	la	urbs	city	도시	urban
+celer	la	celer	fast, quick, speed	빠른	accelerate
+ortho	grc	orthos	straight, correct, right	곧은, 바른	orthography
+secute	la	sequi (secutus)	follow	따르다	persecute
+sequ	la	sequi	follow	따르다	sequence
+toler	la	tolerare	bear, endure	견디다	tolerate
+econom	grc	oikonomia	household, management, economy	살림	economy
+radic	la	radix (radicis)	root	뿌리	radical
+magn	la	magnus	great, large, big	큰	magnify
+politic	grc	politikos	citizen, city, state	시민, 나라	political
+veri	la	verus	true	참된	verify
+theor	grc	theōria	looking, view, contemplation	바라봄	theory
+rect	la	regere (rectus)	straight, right, rule	곧은, 다스리다	correct
+reg	la	regere	rule, govern	다스리다	regent
+imit	la	imitari	copy, imitate	본뜨다	imitate
+flor	la	flos (floris)	flower	꽃	floral
+dign	la	dignus	worthy	가치 있는	dignity
+decim	la	decimus	tenth	열째	decimal
+caut	la	cavere (cautus)	beware, care	조심하다	caution
+senti	la	sentire	feel	느끼다	sentiment
+frig	la	frigus	cold	차가움	refrigerator
+cumul	la	cumulus	heap, pile	무더기	accumulate
+cognize	la	cognoscere	know, recognize	알다	recognize
+nym	grc	onyma	name	이름	synonym
+ov	la	ovum	egg	알	oval
+pacif	la	pax (pacis)	peace	평화	pacific
+necess	la	necesse	necessary, unavoidable	필요한	necessity
+fratern	la	frater	brother	형제	fraternity
+foc	la	focus	hearth, fireplace	화로	focal
+confide	la	fidere	trust	믿다	confidence
+fid	la	fides	faith, trust	믿음	fidelity
+cens	la	censere	assess, estimate	평가하다	census
+somn	la	somnus	sleep	잠	insomnia
+ethn	grc	ethnos	nation, people	민족	ethnic
+bene	la	bene	well, good	잘, 좋게	benefit
+merse	la	mergere	dip, sink	담그다	immerse
+neg	la	negare	deny	부정하다	negative
+fict	la	fingere (fictus)	shape, invent	지어내다	fiction
+felic	la	felix (felicis)	happy, lucky	행복한	felicity
+lingu	la	lingua	tongue, language	혀, 언어	linguistic
+ident	la	idem	same	같은	identity
+cred	la	credere	believe, trust	믿다	credit
+vibr	la	vibrare	shake, vibrate	흔들다	vibrate
+util	la	uti	use	쓰다	utility
+quant	la	quantus	how much, amount	얼마나	quantity
+proxim	la	proximus	nearest, near	가장 가까운	proximity
+plen	la	plenus	full	가득한	plenty
+derm	grc	derma	skin	피부	dermatology
+veget	la	vegetare	enliven, grow	자라게 하다	vegetable
+mand	la	mandare	order, entrust, command	맡기다, 명하다	command
+nutri	la	nutrire	feed, nourish	먹이다	nutrition
+insul	la	insula	island	섬	insulate
+agri	la	ager (agri)	field	밭	agriculture
+volunt	la	voluntas	will	의지	voluntary
+sculpt	la	sculpere	carve	새기다	sculpture
+lexic	grc	lexis	word	말	lexicon
+hetero	grc	heteros	other, different	다른	heterogeneous
+lith	grc	lithos	stone	돌	monolith
+femin	la	femina	woman	여자	feminine
+mascul	la	masculus	male, man	남성	masculine
+lun	la	luna	moon	달	lunar
+stell	la	stella	star	별	stellar
+botan	grc	botanē	plant	식물	botany
+relig	la	religio	religion, bond	신앙	religion
+cultiv	la	colere (cultus)	till, care, grow	가꾸다	cultivate
+culp	la	culpa	blame, fault, guilt	탓, 잘못	culprit
+bio	grc	bios	life	삶, 생명	biology
+log	grc	logos	word, study, speech, reason	말, 학문	biology
+tele	grc	tēle	far, distant	멀리	telephone
+script	la	scribere (scriptus)	write, writing	쓰다	manuscript
+scribe	la	scribere	write	쓰다	describe
+mani	la	manus	hand	손	manuscript
+manu	la	manus	hand	손	manual
+port	la	portare; portus	carry, harbor, port	나르다; 항구	transport
+equi	la	aequus	equal, even, same	같은	equivalent
+patho	grc	pathos	suffering, disease, feeling	고통, 병	pathology
+geo	grc	gē	earth, land	땅	geography
+graph	grc	graphein	write, draw, writing	쓰다, 그리다	geography
+photo	grc	phōs (phōtos)	light	빛	photograph
+auto	grc	autos	self	스스로	automobile
+mobil	la	mobilis	movable, moving	움직이는	mobile
+micro	grc	mikros	small	작은	microscope
+scope	grc	skopein	look, see, watch	보다	telescope
+toxico	grc	toxikon	poison	독	toxicology
+hydr	grc	hydōr	water	물	hydraulic
+aqu	la	aqua	water	물	aquarium
+astro	grc	astron	star	별	astronomy
+astr	grc	astron	star	별	astral
+nom	grc	nomos	law, custom, rule	법, 규칙	astronomy
+demo	grc	dēmos	people	민중	democracy
+mono	grc	monos	one, alone, single	하나	monopoly
+poly	grc	polys	many	많은	polygon
+cycl	grc	kyklos	circle, wheel	원, 바퀴	bicycle
+metr	grc	metron	measure	재다	symmetry
+meter	grc	metron	measure, meter	재다	thermometer
+psych	grc	psychē	soul, mind	마음	psychology
+chrom	grc	chrōma	color	색	chromatic
+morph	grc	morphē	form, shape	모양	morphology
+aud	la	audire	hear	듣다	audio
+duc	la	ducere	lead	이끌다	produce
+duct	la	ducere (ductus)	lead	이끌다	conduct
+mit	la	mittere	send	보내다	transmit
+miss	la	mittere (missus)	send	보내다	mission
+fer	la	ferre	carry, bear	나르다	transfer
+tract	la	trahere (tractus)	pull, draw	끌다	tractor
+pel	la	pellere	push, drive	밀다	propel
+puls	la	pellere (pulsus)	push, drive	밀다	impulse
+press	la	premere (pressus)	press, push	누르다	pressure
+mort	la	mors (mortis)	death	죽음	mortal
+nat	la	nasci (natus)	born, birth	태어나다	native
+cur	la	currere	run	달리다	occur
+curr	la	currere	run	달리다	current
+mater	la	mater	mother	어머니	maternal
+matr	la	mater (matris)	mother	어머니	matrimony
+fil	la	filius	son	아들	filial
+hom	la	homo	human, man	사람	homicide
+dent	la	dens (dentis)	tooth	이	dental
+cord	la	cor (cordis)	heart	심장	cordial
+sol	la	sol	sun	해	solar
+ign	la	ignis	fire	불	ignite
+ann	la	annus	year	해(년)	annual
+nov	la	novus	new	새로운	novel
+sen	la	senex	old	늙은	senior
+juven	la	iuvenis	young	젊은	juvenile
+bell	la	bellum	war	전쟁	belligerent
+civ	la	civis	citizen	시민	civil
+alter	la	alter	other	다른	alternative
+uni	la	unus	one	하나	unite
+du	la	duo	two	둘	dual
+tri	la	tres	three	셋	triangle
+mov	la	movere	move	움직이다	movement
+mot	la	movere (motus)	move	움직이다	motion
+loc	la	locus	place	장소	location
+grav	la	gravis	heavy	무거운	gravity
+lev	la	levare; levis	lift, light	들다, 가벼운	elevate
+centr	la	centrum	center	중심	central
+circ	la	circus	circle, ring	원	circle
+tact	la	tangere (tactus)	touch	만지다	contact
+tang	la	tangere	touch	만지다	tangible
+clar	la	clarus	clear, bright	밝은, 맑은	clarify
+dur	la	durus; durare	hard, lasting, last	단단한, 오래가는	durable
+nav	la	navis	ship	배	navy
+vit	la	vita	life	삶	vital
+vol	la	volare	fly	날다	volatile
+aer	grc	aēr	air	공기	aerial
+pyr	grc	pyr	fire	불	pyrotechnics
+gon	grc	gōnia	angle, corner	각, 모서리	polygon

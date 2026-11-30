@@ -59,6 +59,12 @@ export const cardFontSize = (zipf: number, columnTop: number, level = 1) =>
 
 export const isFaint = (zipf: number) => zipf < FAINT_BELOW;
 
+/** 가지를 펼쳤을 때 나머지 카드(열린 갈래의 끝 카드·그 자식·가운데 카드가 아닌 것, tree-graph 의 isShrunk)의 크기 비율. 접으면 원래 크기 */
+export const DIM_SCALE = 0.72;
+
+/** 카드 글자 크기(cardFontSize)에 작게 보일지를 반영한다. 여백이 em 이라 카드 전체가 같은 비율로 줄어든다 */
+export const shownFontSize = (fontSize: string, shrunk: boolean) => (shrunk ? `calc(${fontSize} * ${DIM_SCALE})` : fontSize);
+
 export const capitalizeFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** 가지선 위에 끼우는 연결요소 카드의 글자. 없으면 null */

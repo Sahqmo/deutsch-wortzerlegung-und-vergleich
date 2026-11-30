@@ -5,7 +5,7 @@ import { RELATION } from "./grades";
 
 const ORIGIN_LABEL = { native: "토박이", sino: "한자어", loan: "외래어", calque: "번역차용", unknown: "불명" } as const;
 
-function Block({ m, pressed, onPick }: { m: Morpheme; pressed?: boolean; onPick?: () => void }) {
+function Block({ m, pressed, onPick, hint }: { m: Morpheme; pressed?: boolean; onPick?: () => void; hint?: string }) {
   const affix = m.role !== "root";
   const inner = (
     <>
@@ -24,7 +24,12 @@ function Block({ m, pressed, onPick }: { m: Morpheme; pressed?: boolean; onPick?
       </button>
     );
   }
-  return <span className={`blk${affix ? " blk-affix" : ""}`}>{inner}</span>;
+  // hint: 누를 수 없는 이유(파생어 등). 마우스를 올리면 작은 말풍선(title)으로 보인다
+  return (
+    <span className={`blk${affix ? " blk-affix" : ""}`} title={hint}>
+      {inner}
+    </span>
+  );
 }
 
 /** 정렬 그룹마다 한 줄기(lane): 위에 독일어 블록, 아래에 대응어 블록, 가운데에 관계 스티커. */
@@ -51,7 +56,7 @@ export function BlockLanes({ de, target, score, freq }: { de: Decomposition; tar
                   freq?.canPick(idx) ? (
                     <Block key={idx} m={m} pressed={freq.selected === idx} onPick={() => freq.pick(idx)} />
                   ) : (
-                    <Block key={idx} m={m} />
+                    <Block key={idx} m={m} hint={freq?.blockedHint ?? undefined} />
                   ),
                 )
               ) : (

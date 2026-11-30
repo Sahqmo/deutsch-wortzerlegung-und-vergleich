@@ -58,10 +58,14 @@ export type GraphAction =
 export function graphReducer(state: GraphState, action: GraphAction): GraphState {
   switch (action.type) {
     case "open": {
+      // 한 번에 한 갈래만 펼친다: 새로 여는 카드의 조상(가운데에서 이 카드까지의 길)만 열어 두고, 다른 갈래에서 열려 있던 카드는 그 아래 가지째 접는다
+      const keep = (owner: string) => owner === ROOT || isUnder(action.id, owner);
+      const open = Object.fromEntries(Object.entries(state.open).filter(([id]) => keep(id))) as Record<string, true>;
+      const lists = Object.fromEntries(Object.entries(state.lists).filter(([l]) => keep(ownerOf(l))));
       const list = listId(action.id, action.side);
       return {
-        lists: { ...state.lists, [list]: state.lists[list] ?? { items: [], total: 0, busy: true, error: null } },
-        open: { ...state.open, [action.id]: true },
+        lists: { ...lists, [list]: lists[list] ?? { items: [], total: 0, busy: true, error: null } },
+        open: { ...open, [action.id]: true },
         focus: action.id,
       };
     }
@@ -191,6 +195,22 @@ export function deriveGraph(state: GraphState, root: GraphRoot): Graph {
   walk(ROOT, root.key, root.also, "head", 1);
   walk(ROOT, root.key, root.also, "tail", 1);
   return { nodes, edges };
+}
+
+/** 지금 펼쳐진 갈래의 끝 카드(가장 깊이 열린 카드). 한 번에 한 갈래만 열리므로 열린 카드들은 가운데에서 이어진 한 줄이다. 없으면 null */
+export function openTip(open: Record<string, true>): string | null {
+  let tip: string | null = null;
+  for (const id of Object.keys(open)) if (tip === null || id.length > tip.length) tip = id;
+  return tip;
+}
+
+/**
+ * 작게 보일 카드: 열린 카드가 있으면, 가운데 카드와 열린 갈래의 끝 카드(tip)·그 자식을 뺀 나머지.
+ * 반투명(isBright, focus)과 달리 빈 곳을 눌러도 풀리지 않고, 카드를 접어야 원래 크기로 돌아온다.
+ */
+export function isShrunk(node: Pick<GraphNode, "id" | "kind" | "parent">, tip: string | null): boolean {
+  if (node.kind === "root" || tip === null) return false;
+  return node.id !== tip && node.parent !== tip;
 }
 
 /**

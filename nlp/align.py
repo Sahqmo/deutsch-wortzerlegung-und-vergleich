@@ -1,4 +1,5 @@
-"""독일어 요소 ↔ 대응어 요소 정렬. 번역기 후보(직접 번역·역번역·영어 피벗)로 뜻 일치를 판정한다."""
+"""독일어 요소 ↔ 대응어 요소 정렬. 번역기 후보(직접 번역·역번역·영어 피벗)로 뜻 일치를 판정한다.
+영어 대응어의 라틴어·그리스어 어근은 어원 대응표(etymology.py)의 원래 뜻도 영어 피벗 후보에 더한다(major → greater, more)."""
 
 from __future__ import annotations
 
@@ -7,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
 from affixes import SUFFIX_GLOSS
+from etymology import Etym, etym_of
 from translator import Translator
 from units import Morpheme, Unit
 
@@ -34,6 +36,7 @@ class Item:
     direct: list[str] = field(default_factory=list)  # 대상 언어 쪽 후보
     en: list[str] = field(default_factory=list)  # 영어 피벗 후보
     head: bool = False  # 합성어의 핵심어(마지막 요소) 자리인가
+    etym: Etym | None = None  # 영어 라틴·그리스 어근이면 어원 대응표의 항목
 
 
 def _unit_item(unit: Unit, base: int, lang: str) -> Item:
@@ -63,6 +66,10 @@ def _fetch_signals(tr: Translator, de_items: list[Item], t_items: list[Item], la
         jobs.append((it, "direct", it.ref or it.text, src, "de"))
         if src == "en":
             it.en = [it.ref or it.text]
+            # 라틴·그리스 어근은 오늘날의 뜻만으로는 독일어와 이어지지 않으므로 원래 뜻을 더한다 (major → greater, more)
+            it.etym = etym_of(it.ref or it.text)
+            if it.etym:
+                it.en += [g for g in it.etym.glosses if norm(g) != norm(it.en[0])]
         else:
             jobs.append((it, "en", it.ref or it.text, src, "en"))
 
@@ -108,6 +115,16 @@ def _score(d: Item, t: Item, lang: str) -> int:
         if len(cand) >= 4 and _common_prefix(d_norm, cand) >= max(4, min(len(d_norm), len(cand)) - 2):
             return 1
     return 0
+
+
+def _etym_note(d: Item, t: Item) -> str:
+    """짝의 근거가 어원 대응표의 뜻일 때 설명에 붙일 말. 직접 번역이나 오늘날의 뜻으로도 이어지면 빈 문자열."""
+    if not t.etym:
+        return ""
+    d_en = {norm(x) for x in d.en}
+    if norm(t.ref or t.text) in d_en or norm(t.text) in {norm(x) for x in d.direct} or norm(d.text) in {norm(x) for x in t.direct}:
+        return ""
+    return f" ({t.etym.note()})" if d_en & {norm(g) for g in t.etym.glosses} else ""
 
 
 def _strength(d: Item, t: Item, lang: str) -> str:
@@ -186,9 +203,9 @@ def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, 
         d, t = de_items[i], t_items[j]
         evidence(d, t)
         if score == 2:
-            add(d.indices, t.indices, "same", f"{d.text} ≈ {t.text}", strength=_strength(d, t, lang))
+            add(d.indices, t.indices, "same", f"{d.text} ≈ {t.text}{_etym_note(d, t)}", strength=_strength(d, t, lang))
         else:
-            add(d.indices, t.indices, "related", f"{d.text} ~ {t.text} (뜻이 연관됨)", strength=_strength(d, t, lang))
+            add(d.indices, t.indices, "related", f"{d.text} ~ {t.text} (뜻이 연관됨){_etym_note(d, t)}", strength=_strength(d, t, lang))
 
     # 2) 남은 한자어 등을 형태소 단위로 매칭
     sub_pairs = sorted(
@@ -209,7 +226,7 @@ def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, 
         used_sub.add((ti, k))
         d, s = de_items[i], sub_items[ti][k]
         evidence(d, s)
-        add(d.indices, s.indices, "same" if score == 2 else "related", f"{d.text} ≈ {s.text}({flat_t[s.indices[0]].lemma})",
+        add(d.indices, s.indices, "same" if score == 2 else "related", f"{d.text} ≈ {s.text}({flat_t[s.indices[0]].lemma}){_etym_note(d, s)}",
             strength=_strength(d, s, lang))
 
     # 3) 남은 항목: 위치(핵심어 자리) 기반 추정
@@ -299,6 +316,8 @@ def _refine_parallel_derivations(groups, de_items, t_items, flat_de, flat_t, lan
             sc = _score(d, t, lang)
             root_relation = {2: "same", 1: "related"}.get(sc, "related")
             root_note = f"{dm.lemma} ≈ {tm.surface}" if sc == 2 else f"{dm.lemma} ~ {tm.surface} (뜻이 연관됨)" if sc == 1 else None
+            if root_note:
+                root_note += _etym_note(d, t)
         root_group = {"de": d_root, "target": t_root, "relation": root_relation,
                       "note": root_note or f"{'·'.join(flat_de[i].surface for i in d_root)} ~ {'·'.join(flat_t[i].surface for i in t_root)} (어근 자리 기준 추정, 뜻은 다를 수 있음)"}
         if root_note is None:  # 번역 증거 없이 자리로만 짝지은 어근

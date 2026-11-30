@@ -227,7 +227,8 @@
   border-radius: 0.65em;
   box-shadow: 0 1px 2px rgba(22, 24, 29, 0.05);
   cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
+  /* font-size: 다른 가지를 펼쳐 반투명해질 때 줄고, 다시 또렷해지면 원래대로 (DIM_SCALE) */
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, opacity 0.15s ease, font-size 0.25s ease;
 }
 /* 왼쪽 가지(앞부분이 붙는 말)는 거울처럼: 글자는 오른쪽 정렬, 색 띠는 오른쪽 */
 .tree-gnode[data-side="tail"] .tree-card {

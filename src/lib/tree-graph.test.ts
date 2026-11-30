@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ROOT, childId, deriveGraph, graphReducer, initialState, isBright, listId, ownerOf, parentOf, type GraphRoot, type GraphState } from "./tree-graph";
+import { ROOT, childId, deriveGraph, graphReducer, initialState, isBright, isShrunk, listId, openTip, ownerOf, parentOf, type GraphRoot, type GraphState } from "./tree-graph";
 import type { Branch, BranchList } from "./tree-schema";
 
 const branch = (key: string, zipf = 3, more = { head: 2, tail: 0 }): Branch => ({
@@ -96,6 +96,23 @@ describe("graphReducer", () => {
     expect(Object.keys(s.lists).sort()).toEqual([listId(ROOT, "head"), listId(ROOT, "tail")]);
   });
 
+  it("다른 갈래의 카드를 열면 먼저 열린 카드는 그 아래 가지째 접히고, 지금 연 카드의 조상은 열린 채 남는다", () => {
+    let s = initialState(list(["schirm", "dach"]), list([]));
+    s = graphReducer(s, { type: "open", id: "head:schirm", side: "head" });
+    s = graphReducer(s, { type: "page", list: listId("head:schirm", "head"), offset: 0, items: [branch("stand"), branch("hut")], total: 2 });
+    s = graphReducer(s, { type: "open", id: "head:schirm/stand", side: "head" });
+    // 자식(stand)을 열면 부모(schirm)는 열린 채
+    expect(s.open).toEqual({ "head:schirm": true, "head:schirm/stand": true });
+    // 형제(hut)를 열면 stand 만 접힌다
+    s = graphReducer(s, { type: "open", id: "head:schirm/hut", side: "head" });
+    expect(s.open).toEqual({ "head:schirm": true, "head:schirm/hut": true });
+    expect(s.lists[listId("head:schirm/stand", "head")]).toBeUndefined();
+    // 다른 갈래(dach)를 열면 schirm 갈래 전체가 접힌다
+    s = graphReducer(s, { type: "open", id: "head:dach", side: "head" });
+    expect(s.open).toEqual({ "head:dach": true });
+    expect(Object.keys(s.lists).sort()).toEqual([listId("head:dach", "head"), listId(ROOT, "head"), listId(ROOT, "tail")].sort());
+  });
+
   it("'wasser' 를 접어도 이름이 비슷한 'wassersport' 아래는 건드리지 않는다", () => {
     let s = initialState(list(["wasser", "wassersport"]), list([]));
     s = graphReducer(s, { type: "open", id: "head:wasser", side: "head" });
@@ -147,5 +164,31 @@ describe("isBright", () => {
     expect(isBright(node("head:wasser", ROOT), focus)).toBe(false);
     expect(isBright(node("tail:acid", ROOT), focus)).toBe(false);
     expect(isBright(node("head:schirm/dach/x", "head:schirm/dach"), focus)).toBe(false);
+  });
+});
+
+describe("openTip · isShrunk", () => {
+  const node = (id: string, parent: string | null, kind: "root" | "branch" | "note" = "branch") => ({ id, parent, kind });
+
+  it("열린 갈래의 끝 카드는 가장 깊이 열린 카드다", () => {
+    expect(openTip({})).toBeNull();
+    expect(openTip({ "head:schirm": true, "head:schirm/stand": true })).toBe("head:schirm/stand");
+  });
+
+  it("열린 카드가 없으면 아무것도 작아지지 않고, 있으면 가운데 카드·끝 카드·그 자식만 원래 크기다", () => {
+    expect(isShrunk(node("head:a", ROOT), null)).toBe(false);
+    const tip = "head:schirm";
+    expect(isShrunk(node(ROOT, null, "root"), tip)).toBe(false);
+    expect(isShrunk(node("head:schirm", ROOT), tip)).toBe(false);
+    expect(isShrunk(node("head:schirm/dach", "head:schirm"), tip)).toBe(false);
+    expect(isShrunk(node("head:wasser", ROOT), tip)).toBe(true);
+    expect(isShrunk(node("tail:acid", ROOT), tip)).toBe(true);
+  });
+
+  it("빈 곳을 눌러 focus 를 비워도 열린 카드는 그대로라 작은 카드는 작은 채다", () => {
+    let s = fresh();
+    s = graphReducer(s, { type: "open", id: "head:schirm", side: "head" });
+    s = graphReducer(s, { type: "focus", id: null });
+    expect(isShrunk(node("head:wasser", ROOT), openTip(s.open))).toBe(true);
   });
 });
