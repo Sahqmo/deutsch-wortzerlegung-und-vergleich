@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { DEMO_WORDS, findDemo } from "@/lib/demo";
-import { isUnsplittable, unsplittableMessage } from "@/lib/guards";
+import { isNotNoun, isUnsplittable, notNounMessage, unsplittableMessage } from "@/lib/guards";
 import { analyzeWord, nlpAlive, NlpFailedError, NlpUnavailableError } from "@/lib/nlp-client";
 import { scoreAnalysis } from "@/lib/score";
 import { selectBestTargets } from "@/lib/select";
@@ -56,6 +56,7 @@ export async function POST(req: Request) {
 
   try {
     const analysis = await analyzeWord(word);
+    if (isNotNoun(analysis)) return fail(notNounMessage(analysis.input), 422, { reason: "not_noun" });
     if (isUnsplittable(analysis)) return fail(unsplittableMessage(analysis.input), 422, { reason: "unsplittable" });
     return respond(analysis, "live");
   } catch (err) {

@@ -1,69 +1,9 @@
 "use client";
 
-import { useRef, useState, type WheelEvent } from "react";
-import { alsoKeys } from "@/lib/tree-fetch";
-import type { TreeElement, TreeResponse, TreeSide } from "@/lib/tree-schema";
-import { capitalizeFirst, linkChip, sideCaption } from "@/lib/tree-view";
-import { BranchColumn } from "./TreeBranches";
-import { useFitWidth } from "./useFitWidth";
-
-const SIDE_INFO: Record<TreeSide, { dir: "left" | "right"; empty: string }> = {
-  head: { dir: "right", empty: "이 단어로 시작하는 합성어를 찾지 못했어요." },
-  tail: { dir: "left", empty: "이 단어로 끝나는 합성어를 찾지 못했어요." },
-};
-
-/** 세로로 스크롤할 게 없고 가로로만 넘칠 때는 휠(세로)로 가로 스크롤한다. 스크롤바를 숨겨서 가로로 갈 방법이 마땅치 않기 때문이다 */
-function wheelSideways(e: WheelEvent<HTMLDivElement>) {
-  const box = e.currentTarget;
-  if (e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY) || box.scrollHeight > box.clientHeight + 1 || box.scrollWidth <= box.clientWidth + 1) return;
-  box.scrollLeft += e.deltaY;
-}
-
-/**
- * 가운데 카드 한쪽의 가지들. 이 영역만 따로 스크롤된다(스크롤바는 숨김).
- * 왼쪽은 direction: rtl 로 스크롤 시작점을 가운데 쪽(오른쪽)에 둔다 — 왼쪽으로 뻗는 가지가 영역 밖(음수 좌표)으로 잘려서 못 가는 일이 없게.
- */
-function Side({ element, side, label }: { element: TreeElement; side: TreeSide; label: string }) {
-  const list = element[side];
-  const info = SIDE_INFO[side];
-  const sideRef = useRef<HTMLDivElement>(null);
-  const boxRef = useRef<HTMLDivElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-  // 가지가 영역 폭을 넘치면 이 쪽 가지 전체를 폭에 맞게 줄여서 좌우 끝이 잘리지 않게 한다
-  useFitWidth(sideRef, boxRef, innerRef);
-
-  // 목록이 영역보다 짧으면 세로 가운데에 놓이고, 길면 맨 위(가장 흔한 말)부터 보인다.
-  // 가운데 카드에서 뻗는 가지선(tree-side::after)은 스크롤과 상관없이 늘 가운데 높이에 고정이다.
-  return (
-    <div ref={sideRef} className={`tree-side tree-side-${info.dir}${list.total > 0 ? "" : " tree-side-empty"}`}>
-      <p className="tree-caption">
-        {sideCaption(side, label)} <b>{list.total}</b>
-      </p>
-      <div className="tree-scroll" ref={boxRef} onWheel={wheelSideways}>
-        <div className="tree-scroll-inner" ref={innerRef}>
-          {list.total > 0 ? <BranchColumn parentKey={element.key} also={alsoKeys(element)} side={side} initial={list} /> : <p className="tree-empty">{info.empty}</p>}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** 요소 하나의 좌우 트리. 가운데 요소 카드는 화면 가운데에 고정, 왼쪽은 이 요소가 뒤에 오는 말, 오른쪽은 앞에 오는 말 */
-function TreePanel({ element, tone }: { element: TreeElement; tone: number }) {
-  const label = capitalizeFirst(element.text);
-  return (
-    <div className="tree-panel" data-i={tone % 6}>
-      <Side element={element} side="tail" label={label} />
-      <div className="tree-center">
-        <div className="tree-center-card" data-known={element.known}>
-          {label}
-        </div>
-        <p className="tree-center-meta">{element.known ? `빈도 지수 ${element.zipf.toFixed(1)}` : "사전·말뭉치에 없는 단어"}</p>
-      </div>
-      <Side element={element} side="head" label={label} />
-    </div>
-  );
-}
+import { useState } from "react";
+import type { TreeResponse } from "@/lib/tree-schema";
+import { capitalizeFirst, linkChip } from "@/lib/tree-view";
+import { TreeCanvas } from "./TreeCanvas";
 
 export function TreeView({ data, onAgain, onSearch }: { data: TreeResponse; onAgain: () => void; onSearch: (word: string) => void }) {
   const [active, setActive] = useState(0);
@@ -132,14 +72,16 @@ export function TreeView({ data, onAgain, onSearch }: { data: TreeResponse; onAg
       )}
       {nothing && <p className="tree-hint">사전과 말뭉치에서 이 단어가 들어간 합성어를 찾지 못했어요. 철자를 확인하거나 다른 단어를 넣어 보세요.</p>}
 
-      <TreePanel key={`${active}-${element.key}`} element={element} tone={active} />
+      {/* 요소를 바꾸면 캔버스를 새로 만든다(펼친 가지·카메라가 요소마다 따로) */}
+      <TreeCanvas key={`${active}-${element.key}`} element={element} tone={active} />
 
       <ul className="tree-legend" aria-label="보는 법">
         <li>카드가 클수록 자주 쓰는 말이에요 (말뭉치 빈도)</li>
         <li>흐린 카드는 아주 드문 말이에요</li>
         <li>점선 카드는 사전에는 없고 말뭉치에서만 나온 말이에요</li>
         <li>모서리 숫자는 눌러서 더 뻗을 수 있는 가지 수예요</li>
-        <li>양쪽 가지는 따로 스크롤돼요</li>
+        <li>카드를 누르면 그 가지만 또렷해지고 나머지는 반투명해져요 (빈 곳을 누르면 풀려요)</li>
+        <li>휠로 확대·축소, 휠 클릭(또는 빈 곳) 드래그로 이동</li>
       </ul>
     </section>
   );

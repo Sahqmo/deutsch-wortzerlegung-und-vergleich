@@ -3,7 +3,7 @@
 import unittest
 
 from german import decompose_de
-from targets import decompose_ja, decompose_en, decompose_ko, hanja_reading_matches, looks_like_transliteration, _split_loan
+from targets import decompose_ja, decompose_en_rules, decompose_ko, hanja_reading_matches, looks_like_transliteration, _split_loan
 from translator import GtxTranslator
 
 
@@ -100,9 +100,9 @@ class EnglishLexiconTests(unittest.TestCase):
             raise unittest.SkipTest("영어 사전 없음")
 
     def parts(self, word):
-        from targets import decompose_en
+        from targets import decompose_en_rules
 
-        return [[m.surface for m in u.morphemes] for u in decompose_en(word)]
+        return [[m.surface for m in u.morphemes] for u in decompose_en_rules(word)]
 
     def test_inner_affixes_found_by_recursion(self):
         # fearfulness = fearful + -ness, fearful = fear + -ful
@@ -219,7 +219,7 @@ class TargetTests(unittest.TestCase):
     def test_static_prefix_table_works_without_lexicon(self):
         # re-, con-/com-, dis- 와 그리스·게르만계 접두사가 사전 파일 없이도 동작한다
         def parts(w):
-            return [m.surface for m in decompose_en(w)[0].morphemes]
+            return [m.surface for m in decompose_en_rules(w)[0].morphemes]
 
         for w, expect in [
             ("reconstruct", ["re", "construct"]), ("condense", ["con", "dense"]), ("disagree", ["dis", "agree"]),
@@ -303,16 +303,16 @@ class TargetTests(unittest.TestCase):
 
     def test_english_latin_prefix(self):
         # 독일어 ab+fahr+t 와 같은 깊이: 접두사 + 어근 + 접미사
-        self.assertEqual([(m.surface, m.role) for m in decompose_en("departure")[0].morphemes],
+        self.assertEqual([(m.surface, m.role) for m in decompose_en_rules("departure")[0].morphemes],
                          [("de", "prefix"), ("part", "root"), ("-ure", "suffix")])
         # 굳어진 흔한 단어·남는 부분이 단어가 아닌 경우는 그대로
         for w in ("report", "carpet", "hospital", "reason", "detail"):
-            self.assertEqual(len(decompose_en(w)[0].morphemes), 1, w)
+            self.assertEqual(len(decompose_en_rules(w)[0].morphemes), 1, w)
 
     def test_english_latin_greek_roots(self):
         # Vergleich = ver+gleich 와 같은 깊이: comparison = com + par(e) + -ison
         def parts(w):
-            return [m.surface for m in decompose_en(w)[0].morphemes]
+            return [m.surface for m in decompose_en_rules(w)[0].morphemes]
 
         self.assertEqual(parts("comparison"), ["com", "par", "-ison"])
         self.assertEqual(parts("compare"), ["com", "pare"])
@@ -322,35 +322,35 @@ class TargetTests(unittest.TestCase):
         self.assertEqual(parts("different"), ["dif", "fer", "-ent"])
         self.assertEqual(parts("telephone"), ["tele", "phone"])
         self.assertEqual(parts("biology"), ["bio", "logy"])
-        self.assertEqual(decompose_en("comparison")[0].morphemes[0].role, "prefix")
+        self.assertEqual(decompose_en_rules("comparison")[0].morphemes[0].role, "prefix")
         # 접두사 구조가 아닌 -ion/-ent 는 접미사로 떼지 않는다
         for w in ("million", "passion", "student", "parent", "company", "problem", "present", "content", "pattern", "moment"):
-            self.assertEqual(len(decompose_en(w)[0].morphemes), 1, w)
+            self.assertEqual(len(decompose_en_rules(w)[0].morphemes), 1, w)
 
     def test_english_suffix_restores_enter(self):
         # entrance = enter + -ance : 접미사를 떼면 e 가 -er 자리에서 밀려난다
-        ms = decompose_en("entrance")[0].morphemes
+        ms = decompose_en_rules("entrance")[0].morphemes
         self.assertEqual([(m.surface, m.lemma, m.role) for m in ms], [("entr", "enter", "root"), ("-ance", "-ance", "suffix")])
-        self.assertIn(decompose_en("central")[0].morphemes[0].lemma, ("center", "centre"))
+        self.assertIn(decompose_en_rules("central")[0].morphemes[0].lemma, ("center", "centre"))
         # 기존 복원은 그대로
-        self.assertEqual([m.lemma for m in decompose_en("importance")[0].morphemes], ["import", "-ance"])
-        self.assertEqual([m.lemma for m in decompose_en("closure")[0].morphemes][0], "close")
+        self.assertEqual([m.lemma for m in decompose_en_rules("importance")[0].morphemes], ["import", "-ance"])
+        self.assertEqual([m.lemma for m in decompose_en_rules("closure")[0].morphemes][0], "close")
         # 모음 뒤의 r 은 건드리지 않는다
-        self.assertEqual(len(decompose_en("general")[0].morphemes), 1)
+        self.assertEqual(len(decompose_en_rules("general")[0].morphemes), 1)
 
     def test_english_adjective_suffixes(self):
         for w, parts in [("harmless", ["harm", "-less"]), ("dangerous", ["danger", "-ous"]), ("careful", ["care", "-ful"])]:
-            self.assertEqual([m.surface for m in decompose_en(w)[0].morphemes], parts, w)
+            self.assertEqual([m.surface for m in decompose_en_rules(w)[0].morphemes], parts, w)
         # happiness = happy + -ness (i → y 복원)
-        ms = decompose_en("happiness")[0].morphemes
+        ms = decompose_en_rules("happiness")[0].morphemes
         self.assertEqual([(m.lemma, m.role) for m in ms], [("happy", "root"), ("-ness", "suffix")])
         # 접미사 단어를 합성어로 쪼개지 않는다: 하나의 단위(unit) 안의 어근+접미사
-        self.assertEqual(len(decompose_en("hopeless")), 1)
+        self.assertEqual(len(decompose_en_rules("hopeless")), 1)
 
     def test_english(self):
-        self.assertEqual([u.text for u in decompose_en("ballpoint pen")], ["ball", "point", "pen"])
-        self.assertEqual([u.text for u in decompose_en("carpet")], ["carpet"])
-        self.assertEqual([m.surface for m in decompose_en("departure")[0].morphemes], ["de", "part", "-ure"])
+        self.assertEqual([u.text for u in decompose_en_rules("ballpoint pen")], ["ball", "point", "pen"])
+        self.assertEqual([u.text for u in decompose_en_rules("carpet")], ["carpet"])
+        self.assertEqual([m.surface for m in decompose_en_rules("departure")[0].morphemes], ["de", "part", "-ure"])
 
 
 if __name__ == "__main__":
@@ -533,11 +533,41 @@ class AlignmentTests(unittest.TestCase):
         groups2, _, _ = align(de2, en2, "en", NoSignal(), "Mehrheit")
         self.assertEqual([g.get("basis") for g in groups2], ["position", None])
 
+    def test_evidence_strength_is_marked(self):
+        # 번역 신호로 짝지은 그룹에는 근거 강도가 붙는다: 직접 번역에 서로가 있으면 direct, 영어 번역만 겹치면 pivot
+        from align import align
+        from units import Morpheme, Unit
+
+        class Table:
+            def __init__(self, rows):
+                self.rows = rows
+
+            def lookup(self, text, src, dst):
+                return self.rows.get((text, src, dst), [])
+
+            def lookup_pos(self, *a, **k):
+                return {}
+
+        de = [Unit("Hand", [Morpheme("Hand", "Hand", role="root")])]
+        en = [Unit("hand", [Morpheme("hand", "hand", role="root", lang="en")])]
+        direct = Table({("Hand", "de", "en"): ["hand"], ("hand", "en", "de"): ["Hand"]})
+        groups, _, _ = align(de, en, "en", direct, "Handzz")
+        self.assertEqual([(g["relation"], g.get("strength")) for g in groups], [("same", "direct")])
+
+        ko = [Unit("손", [Morpheme("손", "손", role="root", lang="ko")])]
+        pivot = Table({("Hand", "de", "ko"): ["팔"], ("Hand", "de", "en"): ["hand"], ("손", "ko", "de"): ["Arm"], ("손", "ko", "en"): ["hand"]})
+        groups, _, _ = align(de, ko, "ko", pivot, "Handzz")
+        self.assertEqual([(g["relation"], g.get("strength")) for g in groups], [("same", "pivot")])
+
+        # 자리로만 짝지은 그룹에는 근거 강도를 붙이지 않는다
+        none, _, _ = align(de, en, "en", Table({}), "Handzz")
+        self.assertTrue(all("strength" not in g for g in none))
+
     def test_single_sino_word_vs_compound_is_merged_like_hospital(self):
-        # hospital 은 한 단어라서 krank+Haus 와 한 그룹이 된다. 한국어 병원·일본어 病院 은 한자 한 글자씩(병|원, 病|院)이라 krank = 病, Haus = 院 으로 짝지어진다
+        # hospital 은 한 단어라서 krank+Haus 와 한 그룹이 된다. 한국어 병원은 한자 한 글자씩(병|원)이라 krank = 病, Haus = 院 으로 짝지어진다
         en = self.target("Krankenhaus", "en")
         self.assertEqual([g["de"] for g in en["alignment"]], [[0, 1]])
-        for lang in ("ko", "ja"):
+        for lang in ("ko",):  # 일본어(病院)는 결과에서 일단 뺐다
             t = self.target("Krankenhaus", lang)
             self.assertEqual([g["de"] for g in t["alignment"]], [[0], [1]], lang)
             self.assertEqual([g["target"] for g in t["alignment"]], [[0], [1]], lang)
@@ -554,7 +584,7 @@ class AlignmentTests(unittest.TestCase):
 
     def test_head_pairs_with_head(self):
         ko = self.target("Kugelschreiber", "ko")
-        self.assertTrue(any(g["de"] == [1, 2] and g["target"] == [1] for g in ko["alignment"]))  # Schreiber ~ 펜
+        self.assertTrue(any(g["de"] == [1] and g["target"] == [1] for g in ko["alignment"]))  # Schreiber ~ 펜 (접사를 떼지 않아 Schreiber 가 한 요소)
 
 
 class GlossTests(unittest.TestCase):
@@ -572,7 +602,7 @@ class GlossTests(unittest.TestCase):
     def test_picks_common_sense_not_first_translator_hit(self):
         g = self.glosses("Kugelschreiber")
         self.assertEqual(g["Kugel"], "ball")  # 번역기 단독 조회는 bullet
-        self.assertEqual(g["schreiben"], "write")
+        self.assertTrue(g["Schreiber"])  # 접사를 떼지 않아 요소가 Schreiber(예전엔 schreiben + -er)
 
     def test_noun_part(self):
         self.assertEqual(self.glosses("Staubsauger")["Staub"], "dust")
@@ -584,8 +614,8 @@ class GlossTests(unittest.TestCase):
 
     def test_glosses_are_english_except_grammar_suffixes(self):
         a = self.analyze("Kugelschreiber", self.tr)
-        suffix = next(m for m in a["de"]["morphemes"] if m["role"] == "suffix")
-        self.assertEqual(suffix["gloss"], "~하는 것·사람")
+        for m in a["de"]["morphemes"]:
+            self.assertFalse(any("가" <= ch <= "힣" for ch in m["gloss"]) and m["role"] != "suffix", m)
         for t in a["targets"]:
             for m in t["decomposition"]["morphemes"]:
                 self.assertFalse(any("가" <= ch <= "힣" for ch in m["gloss"]) and m["role"] != "suffix", (t["lang"], m))
@@ -673,3 +703,91 @@ class UnsplittableWordTests(unittest.TestCase):
         # Gesundheit = gesund + -heit : 쪼갤 수 있으므로 계속 진행(→ 번역기 호출을 시도한다)
         with self.assertRaises(AssertionError):
             self.run_word("Gesundheit")
+
+
+class WordSplitTests(unittest.TestCase):
+    """단어 분리 규칙(compound.py): 합성어 경계에서만 나누고 경계는 철자로 확인한다. 번역기 호출 없음."""
+
+    def split(self, word):
+        from compound import split_word
+
+        return split_word(word)
+
+    def test_compound_is_split_only_at_compound_boundaries(self):
+        # 접사를 떼지 않는다: Schreiber 는 schreib + -er 가 아니라 한 요소
+        s = self.split("Kugelschreiber")
+        self.assertEqual((s.status, [u.text for u in s.units], s.links), ("compound", ["Kugel", "Schreiber"], []))
+        self.assertTrue(all(len(u.morphemes) == 1 and u.morphemes[0].role == "root" for u in s.units))
+
+    def test_links_come_from_the_spelling(self):
+        s = self.split("Abfahrtszeit")
+        self.assertEqual(([u.text for u in s.units], s.links), (["Abfahrt", "Zeit"], ["s"]))
+
+    def test_part_text_comes_from_the_spelling_not_the_analyzer_name(self):
+        # decompose_de 는 접두사를 붙여 'VerTeiler' 로 부르지만 요소의 글자는 입력 철자
+        self.assertEqual([u.text for u in self.split("Hauptverteiler").units], ["Haupt", "Verteiler"])
+
+    def test_single_root_part_keeps_the_analyzer_lemma(self):
+        s = self.split("Krankenhaus")
+        self.assertEqual(len(s.units), 2)
+        self.assertEqual(s.units[0].morphemes[0].lemma.lower(), "krank")
+
+    def test_derived_word_keeps_its_affixes(self):
+        # 합성어 경계가 없는 파생어는 건드리지 않는다 (접사를 그대로 떼어 비교한다)
+        s = self.split("Gesundheit")
+        self.assertEqual(s.status, "single")
+        self.assertTrue(any(m.role == "suffix" for u in s.units for m in u.morphemes))
+
+    def test_simplex_is_one_block(self):
+        s = self.split("Haus")
+        self.assertEqual((s.status, len(s.units), len(s.units[0].morphemes)), ("single", 1, 1))
+
+    def test_misaligned_analyzer_output_is_not_trusted(self):
+        # 분해기가 'Schreibe' 로 잘못 자르면 쪼개지 않고, 원래 요소는 analyzer_units 로 남긴다
+        s = self.split("Liebesbriefschreiber")
+        self.assertEqual((s.status, [u.text for u in s.units], s.links), ("unverified", ["Liebesbriefschreiber"], []))
+        self.assertEqual([u.text for u in s.analyzer_units], ["Liebe", "Brief", "Schreibe"])
+
+    def test_unverified_word_stops_before_the_translator(self):
+        from pipeline import analyze
+
+        class Exploding:
+            def lookup(self, *a, **k):
+                raise AssertionError("번역기를 부르면 안 된다")
+
+            lookup_pos = lookup
+
+        a = analyze("Liebesbriefschreiber", Exploding())
+        self.assertTrue(a["isGermanWord"])
+        self.assertEqual(len(a["de"]["morphemes"]), 1)
+        self.assertEqual([t["lang"] for t in a["targets"]], ["en", "ko"])  # 일본어는 결과에서 뺐다
+
+
+class MorphoLexEnglishTests(unittest.TestCase):
+    """상성 분석기의 영어 분해(MorphoLex-en 우선). 인덱스(tree_en/tree_en.sqlite)가 없으면 건너뛴다."""
+
+    @classmethod
+    def setUpClass(cls):
+        from morpholex import segm_of
+
+        if segm_of("transportation") is None:
+            raise unittest.SkipTest("tree_en/tree_en.sqlite 없음 (python tree_en/build_en_index.py)")
+
+    def parts(self, text):
+        from targets import decompose_en
+
+        return [[(m.surface, m.role) for m in u.morphemes] for u in decompose_en(text)]
+
+    def test_latin_roots_come_from_morpholex(self):
+        self.assertEqual(self.parts("transportation"), [[("trans", "prefix"), ("port", "root"), ("-ion", "suffix")]])
+        self.assertEqual(self.parts("import"), [[("in", "prefix"), ("port", "root")]])  # 원형으로 맞춘 어근
+
+    def test_compound_braces_become_separate_units(self):
+        self.assertEqual([[s for s, _ in u] for u in self.parts("rainbow")], [["rain"], ["bow"]])
+
+    def test_simplex_stays_whole_and_unknown_words_use_rules(self):
+        self.assertEqual(self.parts("hospital"), [[("hospital", "root")]])
+        from targets import decompose_en, decompose_en_rules
+
+        w = "zzyzxword"
+        self.assertEqual([u.text for u in decompose_en(w)], [u.text for u in decompose_en_rules(w)])

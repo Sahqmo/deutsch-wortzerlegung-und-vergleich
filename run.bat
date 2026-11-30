@@ -3,6 +3,11 @@ setlocal
 chcp 65001 >nul
 title German Compound Clinic - dev server
 
+rem One launcher, one window: NLP service (8000) + German word tree (8001) + web server (3000), all run by dev-all.mjs.
+rem   http://localhost:3000          compound clinic (block click -> compound frequency uses the German word tree)
+rem   http://localhost:3000/tree     German word tree
+rem The English word tree (/tree-en, 8002) is not started. If needed, run tree_en\run-tree-en-service.bat yourself.
+rem Anything that is already running is left alone (no second copy, so no endless restart loop).
 rem Always run from the folder this file lives in (works with non-ASCII paths).
 cd /d "%~dp0"
 
@@ -47,20 +52,22 @@ if not exist "nlp\.venv\Scripts\python.exe" (
   )
 )
 
-rem Start the NLP service (translator + per-language libraries) in its own window.
-start "German NLP service" cmd /c ""%~dp0nlp\run-nlp.bat""
+rem Browser: open now if the web server is already up, otherwise a few seconds after it starts.
+call :listening 3000
+if not errorlevel 1 (
+  start "" http://localhost:3000
+) else (
+  start "" /b cmd /c "timeout /t 8 /nobreak >nul & start "" http://localhost:3000"
+)
 
-rem Open the browser a few seconds after the servers start.
-start "" /b cmd /c "timeout /t 8 /nobreak >nul & start "" http://localhost:3000"
-
-echo Starting web server at http://localhost:3000
+echo All servers run in this one window. Logs are tagged [nlp] [tree] [web].
 echo Code changes (web and Python) are applied instantly - no restart needed.
-echo Press Ctrl+C to stop the web server. Close the "German NLP service" window to stop the analyzer.
+echo Press Ctrl+C or close this window to stop everything.
 echo.
+node "%~dp0dev-all.mjs"
+exit /b 0
 
-:run
-call npm run dev
-echo.
-echo [WARN] The dev server stopped. Restarting in 3 seconds... (close this window to quit)
-timeout /t 3 /nobreak >nul
-goto run
+rem errorlevel 0 = something is listening on the port, 1 = free
+:listening
+netstat -ano -p tcp | findstr /r /c:":%~1 .*LISTENING" >nul
+exit /b %errorlevel%

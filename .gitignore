@@ -11,3 +11,7 @@ __pycache__
 
 nlp/data
 nlp/lexicon.sqlite
+
+# 영어 트리: MorphoLex-en(CC BY-NC-SA 4.0) 원자료와 거기서 만든 인덱스는 올리지 않는다
+tree_en/data/
+tree_en/tree_en.sqlite

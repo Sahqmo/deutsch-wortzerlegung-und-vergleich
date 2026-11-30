@@ -2,6 +2,7 @@
 
   GET /tree?word=Regenschirm        입력을 요소로 나누고 요소마다 좌우 첫 가지
   GET /branches?key=regen&side=head  카드 하나의 한 쪽 아래 단계(더 보기·펼치기)
+  GET /rank?word=Kugelschreiber      합성어가 요소마다의 가지 목록에서 몇 번째로 흔한가(메인 화면 블록 클릭)
   GET /health
 """
 
@@ -52,6 +53,15 @@ def tree(
     min_zipf: float = MinZipf,
 ) -> dict:
     return _guard(lambda: lookup.tree(word, limit=limit, noun_only=noun, min_zipf=min_zipf))
+
+
+@app.get("/rank")
+def rank(
+    word: str = Query(..., max_length=100, description="진단한 합성어 (Kugelschreiber)"),
+    noun: bool = Query(True, description="명사 합성어만 세기"),
+) -> dict:
+    """합성어가 요소마다의 가지 목록에서 몇 번째로 흔한가: Kugel 뒤 목록에서 Kugelschreiber 의 순위, Schreiber 앞 목록에서의 순위."""
+    return _guard(lambda: lookup.rank(word, noun_only=noun))
 
 
 @app.get("/branches")

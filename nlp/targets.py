@@ -11,6 +11,7 @@ from wordfreq import zipf_frequency
 
 from lexicon import english_affixes, lookup_english
 from translator import Translator
+from morpholex import units_of as morpholex_units
 from units import Morpheme, Unit
 
 # ───────────────────────── 일본어 (fugashi + UniDic) ─────────────────────────
@@ -305,6 +306,16 @@ def _en_lexicon_units(word: str, depth: int = 0) -> list[Unit] | None:
 
 
 def decompose_en(text: str) -> list[Unit]:
+    """영어 대응어 분해. MorphoLex-en 에 있는 낱말은 그 분해를 쓰고(morpholex.py: trans + port + -ion, 라틴·그리스 어근까지),
+    없는 낱말만 아래의 기존 규칙(decompose_en_rules: Wiktionary 영어 사전 + 접사 규칙)으로 나눈다."""
+    units: list[Unit] = []
+    for word in re.findall(r"[A-Za-z]+", text):
+        found = morpholex_units(word)
+        units.extend(found if found is not None else decompose_en_rules(word))
+    return units
+
+
+def decompose_en_rules(text: str) -> list[Unit]:
     units: list[Unit] = []
     for word in re.findall(r"[A-Za-z]+", text):
         low = word.lower()

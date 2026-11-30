@@ -110,6 +110,17 @@ def _score(d: Item, t: Item, lang: str) -> int:
     return 0
 
 
+def _strength(d: Item, t: Item, lang: str) -> str:
+    """_score 가 1 이상인 짝의 근거가 얼마나 직접적인가. 점수 쪽(score.ts)이 의미 점수에 곱하는 배율을 고른다.
+    direct = 독일어 ↔ 대응어 직접 번역 후보에 서로가 있음, pivot = 영어 번역 후보가 겹칠 때만, form = 철자가 비슷한 번역 후보만."""
+    d_norm, t_norm = norm(d.text), norm(t.ref if t.ref_lang == lang and t.ref else t.text)
+    if (t_norm and t_norm in {norm(x) for x in d.direct}) or d_norm in {norm(x) for x in t.direct}:
+        return "direct"
+    if {norm(x) for x in d.en} & {norm(x) for x in t.en}:
+        return "pivot"
+    return "form"
+
+
 def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, word: str) -> tuple[list[dict], bool, dict[int, list[str]]]:
     """(정렬 그룹 리스트, 위치 기반 추정을 썼는지, 독일어 형태소 인덱스 → 뜻 증거 단어들)"""
     de_items, base = [], 0
@@ -154,10 +165,12 @@ def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, 
         if len(d.indices) == 1:
             senses.setdefault(d.indices[0], []).extend(_shared_senses(d, t))
 
-    def add(de_idx: list[int], t_idx: list[int], relation: str, note: str, basis: str | None = None) -> None:
+    def add(de_idx: list[int], t_idx: list[int], relation: str, note: str, basis: str | None = None, strength: str | None = None) -> None:
         group = {"de": de_idx, "target": t_idx, "relation": relation, "note": note}
         if basis:  # 번역 근거 없이 자리로만 짝지었으면 "position". 근거가 있는 짝은 생략한다
             group["basis"] = basis
+        if strength:  # 번역 신호로 짝지은 경우에만 근거 강도(direct/pivot/form)를 붙인다
+            group["strength"] = strength
         groups.append(group)
 
     # 1) 요소 단위 매칭
@@ -173,9 +186,9 @@ def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, 
         d, t = de_items[i], t_items[j]
         evidence(d, t)
         if score == 2:
-            add(d.indices, t.indices, "same", f"{d.text} ≈ {t.text}")
+            add(d.indices, t.indices, "same", f"{d.text} ≈ {t.text}", strength=_strength(d, t, lang))
         else:
-            add(d.indices, t.indices, "related", f"{d.text} ~ {t.text} (뜻이 연관됨)")
+            add(d.indices, t.indices, "related", f"{d.text} ~ {t.text} (뜻이 연관됨)", strength=_strength(d, t, lang))
 
     # 2) 남은 한자어 등을 형태소 단위로 매칭
     sub_pairs = sorted(
@@ -196,7 +209,8 @@ def align(de_units: list[Unit], t_units: list[Unit], lang: str, tr: Translator, 
         used_sub.add((ti, k))
         d, s = de_items[i], sub_items[ti][k]
         evidence(d, s)
-        add(d.indices, s.indices, "same" if score == 2 else "related", f"{d.text} ≈ {s.text}({flat_t[s.indices[0]].lemma})")
+        add(d.indices, s.indices, "same" if score == 2 else "related", f"{d.text} ≈ {s.text}({flat_t[s.indices[0]].lemma})",
+            strength=_strength(d, s, lang))
 
     # 3) 남은 항목: 위치(핵심어 자리) 기반 추정
     left_de = [i for i in range(len(de_items)) if i not in used_de]
@@ -289,6 +303,8 @@ def _refine_parallel_derivations(groups, de_items, t_items, flat_de, flat_t, lan
                       "note": root_note or f"{'·'.join(flat_de[i].surface for i in d_root)} ~ {'·'.join(flat_t[i].surface for i in t_root)} (어근 자리 기준 추정, 뜻은 다를 수 있음)"}
         if root_note is None:  # 번역 증거 없이 자리로만 짝지은 어근
             root_group["basis"] = "position"
+        else:
+            root_group["strength"] = _strength(d, t, lang)
         new_groups = [root_group]
         # 접미사: 바깥쪽(끝)부터 짝짓는다
         for di, ti in zip(reversed(d_suf), reversed(t_suf)):

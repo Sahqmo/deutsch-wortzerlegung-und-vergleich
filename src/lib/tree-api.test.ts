@@ -61,7 +61,7 @@ describe("GET /api/tree", () => {
     expect(res.status).toBe(503);
     const body = await res.json();
     expect(body.reason).toBe("unavailable");
-    expect(body.error).toContain("run-tree.bat");
+    expect(body.error).toContain("run.bat");
   });
 
   it("인덱스가 없다고 서비스가 알려 오면(503) 그 안내를 전한다", async () => {

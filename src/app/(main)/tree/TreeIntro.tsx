@@ -112,7 +112,7 @@ export function TreeIntro({
 
       {service && !service.alive && (
         <p className="note-bar">
-          단어 트리 서비스가 꺼져 있어요. <code>run-tree.bat</code>으로 실행하면 돼요. (서비스만 켜려면 <code>tree\run-tree-service.bat</code>)
+          단어 트리 서비스가 꺼져 있어요. <code>run.bat</code>으로 실행하면 돼요. (서비스만 켜려면 <code>tree\run-tree-service.bat</code>)
         </p>
       )}
       {service && service.alive && !service.index && (

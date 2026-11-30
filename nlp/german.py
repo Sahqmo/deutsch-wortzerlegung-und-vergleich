@@ -65,6 +65,18 @@ def is_verb(infinitive: str) -> bool:
         return False
 
 
+@lru_cache(maxsize=4096)
+def _is_infinitive(low: str) -> bool:
+    """소문자 낱말이 그 자체로 (흔한) 동사의 부정형인가: HanTa 가 동사로 보고 기본형이 자기 자신이다 (fingen 처럼 다른 동사의 활용형은 아니다)."""
+    if not low.endswith("n") or not is_word(low, 3.0):
+        return False
+    try:
+        lemma, tag = _tagger.analyze(low, taglevel=1)
+    except Exception:  # noqa: BLE001
+        return False
+    return tag.startswith("V") and lemma.lower() == low
+
+
 def strip_link(part: str) -> tuple[str, str] | None:
     """합성어 앞 요소 → (어간, 연결요소). 어간이 사전에 없으면 None."""
     low = part.lower()
@@ -301,7 +313,10 @@ def split_affixes(part: str) -> list[Morpheme]:
     stem = low
     suffixes: list[str] = []
     resolved: tuple[list[str], str] | None = None
-    for _ in range(2):
+    # 소문자로 쓴 낱말이 그 자체로 동사 부정형이면(sprechen, entsprechen) 끝의 -chen·-er 등은 접미사가 아니라 동사의 일부다.
+    # 접미사는 떼지 않고 접두사만 아래에서 벗긴다 (entsprechen = ent + sprechen, ent + spre + -chen 이 아니다)
+    verb = part[:1].islower() and _is_infinitive(low)
+    for _ in range(0 if verb else 2):
         if stem in LEXICALIZED:
             break
         for suf, kind in SUFFIXES:

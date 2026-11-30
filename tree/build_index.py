@@ -34,11 +34,10 @@ sys.path.insert(0, str(ROOT / "nlp"))  # 기존 nlp 코드는 읽기 전용으�
 from wordfreq import top_n_list, word_frequency, zipf_frequency  # noqa: E402
 
 from german import _tagger, cap, decompose_de  # noqa: E402
+from boundary import LINKS, boundary_walk  # noqa: E402,F401  (상성 분석기와 같이 쓰는 경계 확인. LINKS 는 다시 내보낸다)
 
 OUT = Path(__file__).with_name("tree.sqlite")
 LEXICON = ROOT / "nlp" / "lexicon.sqlite"
-# 연결요소. 짧은 것부터 시도한다(''가 먼저: 연결요소가 없는 경우가 가장 흔하다)
-LINKS = ["", "s", "n", "e", "o", "en", "es", "er", "ns", "ens"]
 MIN_KNOWN_ZIPF = 2.0  # 코퍼스 후보의 각 구성요소가 '아는 말'이라고 볼 최소 빈도
 HANTA_ONLY_ZIPF = 3.0  # decompose_de 없이 HanTa 분해만 쓸 때 각 요소가 갖춰야 할 최소 빈도(더 엄격). 두 글자 요소(Öl)는 +1
 
@@ -70,30 +69,6 @@ class Index:
 
 
 # ───────────── 순수 함수: 경계·분해 ─────────────
-
-
-def boundary_walk(word: str, parts: list[str]) -> tuple[list[str], list[tuple[int, int]]] | None:
-    """합성어(word)를 요소 표면형(parts)으로 맞춰 보며 (경계마다 연결요소, 요소마다 단어 안의 [시작, 끝) 위치)를 구한다.
-    표면형이 단어에서 차례로 이어지지 않으면 None (표가 어긋난 행은 버린다).
-    예: ('Abfahrtszeit', ['Abfahrt', 'Zeit']) → (['s'], [(0, 7), (8, 12)])"""
-    low, pos, links, spans = word.lower(), 0, [], []
-    for i, part in enumerate(parts):
-        part = part.lower()
-        if not part or not low.startswith(part, pos):
-            return None
-        spans.append((pos, pos + len(part)))
-        pos += len(part)
-        if i == len(parts) - 1:
-            break
-        nxt = parts[i + 1].lower()
-        for link in LINKS:
-            if low.startswith(link + nxt, pos):
-                links.append(link)
-                pos += len(link)
-                break
-        else:
-            return None
-    return (links, spans) if pos == len(low) else None
 
 
 def boundary_links(word: str, parts: list[str]) -> list[str] | None:

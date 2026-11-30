@@ -3,8 +3,8 @@
    트리에만 필요한 것은 여기에 둔다. Next 의 전역 CSS 는 라우트를 옮겨도 제거되지 않아서 클래스는 전부 tree- 로 시작한다. */
 
 /* 입력·로딩 화면의 frame(폭 720px)은 트리가 뻗기에 좁아서 트리 화면만 넓게 쓴다 */
-/* 트리 화면은 화면 높이에 딱 맞춘다: 위쪽 안내(검색·요소 탭)와 아래쪽 범례는 고정이고, 남는 높이를 트리 패널이 차지한다.
-   가운데 카드는 그 패널의 한가운데에 고정이고, 좌우 가지만 각자 스크롤된다. 높이가 너무 낮은 화면에서는 이 틀 전체가 스크롤된다(스크롤바는 숨김). */
+/* 트리 화면은 화면 높이에 딱 맞춘다: 위쪽 안내(검색·요소 탭)와 아래쪽 범례는 고정이고, 남는 높이를 트리 캔버스가 차지한다.
+   높이가 너무 낮은 화면에서는 이 틀 전체가 스크롤된다(스크롤바는 숨김). */
 .tree-frame {
   position: relative;
   z-index: 1;
@@ -73,15 +73,15 @@
 }
 .tree-element:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
 .tree-element[aria-selected="true"] { color: var(--on-ink); background: var(--black); border-color: var(--black); border-bottom-color: var(--acc); box-shadow: var(--shadow); }
-.tree-element:focus-visible, .tree-card:focus-visible, .tree-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.tree-element:focus-visible, .tree-card:focus-visible, .tree-more:focus-visible, .tree-ctl button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 /* 요소(와 그 요소의 트리)마다 색을 하나씩: 기존 화면의 정렬 그룹 색과 같은 팔레트 */
-:is(.tree-element, .tree-panel)[data-i="0"] { --acc: var(--c0); }
-:is(.tree-element, .tree-panel)[data-i="1"] { --acc: var(--c1); }
-:is(.tree-element, .tree-panel)[data-i="2"] { --acc: var(--c2); }
-:is(.tree-element, .tree-panel)[data-i="3"] { --acc: var(--c3); }
-:is(.tree-element, .tree-panel)[data-i="4"] { --acc: var(--c4); }
-:is(.tree-element, .tree-panel)[data-i="5"] { --acc: var(--c5); }
+:is(.tree-element, .tree-canvas)[data-i="0"] { --acc: var(--c0); }
+:is(.tree-element, .tree-canvas)[data-i="1"] { --acc: var(--c1); }
+:is(.tree-element, .tree-canvas)[data-i="2"] { --acc: var(--c2); }
+:is(.tree-element, .tree-canvas)[data-i="3"] { --acc: var(--c3); }
+:is(.tree-element, .tree-canvas)[data-i="4"] { --acc: var(--c4); }
+:is(.tree-element, .tree-canvas)[data-i="5"] { --acc: var(--c5); }
 
 .tree-hint {
   margin: 0 0 8px;
@@ -92,77 +92,58 @@
   border-radius: 10px;
 }
 
-/* ───────── 트리: 가운데 요소 카드, 왼쪽 = 이 단어가 뒤에 오는 말, 오른쪽 = 앞에 오는 말 ─────────
-   패널은 [왼쪽 가지 | 가운데 카드 | 오른쪽 가지] 세 칸이다. 양옆 칸이 같은 폭(1fr)이라 가운데 카드는 늘 패널의 한가운데에 있고,
-   양옆 칸은 각자 스크롤 영역(.tree-scroll)이라 가지가 아무리 길어져도 가운데 카드는 움직이지 않는다. */
+/* ───────── 트리 캔버스 ─────────
+   가운데에 입력 단어, 오른쪽 = 이 단어가 앞에 오는 말, 왼쪽 = 뒤에 오는 말. 카드는 신경망처럼 자유롭게 놓이고(위치는 treeEngine 이 매 프레임 계산),
+   캔버스 전체를 휠로 확대·축소, 휠 클릭(또는 빈 곳) 드래그로 이동한다. 스크롤바는 없다. */
 
-.tree-panel {
+.tree-canvas {
   --acc: var(--c0);
-  --tree-gap: 52px; /* 가지선 한 칸의 길이: 이 위에 연결요소 카드(-s-)가 앉는다 */
-  --tree-stub: 20px; /* 부모 카드에서 가지선 묶음까지 */
-  --tree-rail: color-mix(in srgb, var(--ink) 30%, transparent);
+  --tree-rail: color-mix(in srgb, var(--ink) 38%, transparent);
   --tree-center-size: clamp(1.5rem, 5vw, 2.1rem); /* 가운데 카드의 글자 크기. 열에서 가장 흔한 가지 카드가 이 크기가 된다(tree-view.ts 의 cardFontSize) */
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  grid-template-rows: minmax(0, 1fr);
+  position: relative;
   flex: 1 1 0;
   min-height: 300px;
+  overflow: clip; /* hidden 과 달리 포커스 이동 같은 것으로도 안쪽이 스크롤되지 않는다 */
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  outline: none;
+  background: color-mix(in srgb, var(--paper) 38%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 16px;
 }
+.tree-canvas[data-panning="true"] { cursor: grabbing; }
+.tree-canvas:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
-.tree-side { position: relative; display: flex; min-width: 0; min-height: 0; }
-/* 제목은 스크롤 영역 위에 떠 있다(스크롤해도 제자리). 위아래 가장자리는 가지가 흐려지며 사라져서 제목과 겹쳐 보이지 않는다 */
-.tree-caption {
-  position: absolute;
-  top: 0;
-  z-index: 3;
-  margin: 0;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--muted);
-  white-space: nowrap;
-  pointer-events: none;
+/* 세계: 원점이 가운데 단어의 중심이고, 확대·이동은 이 요소의 transform 하나로 한다(treeEngine). 안의 카드·선은 모두 이 좌표계 */
+.tree-world { position: absolute; top: 0; left: 0; width: 0; height: 0; transform-origin: 0 0; }
+
+/* 선: 부모 카드에서 자식 카드로 휘어 이어진다. 두께는 확대해도 그대로, 끝에 작은 점(시냅스) */
+.tree-edges { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.tree-edge {
+  fill: none;
+  stroke: var(--tree-rail);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  animation: tree-fade 0.4s ease both;
+  transition: opacity 0.3s ease;
 }
-.tree-caption b { color: var(--ink); }
-.tree-side-right .tree-caption { left: 8px; }
-.tree-side-left .tree-caption { right: 8px; text-align: right; }
+.tree-edge[data-dashed="true"] { stroke-dasharray: 3 5; }
+.tree-dot { fill: var(--tree-rail); }
+.tree-edge[data-dim="true"] { opacity: 0.3; }
+@keyframes tree-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* 각 쪽 가지의 스크롤 영역: 스크롤바는 숨기고 휠·터치·트랙패드로 움직인다 */
-.tree-scroll {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-width: 0;
-  min-height: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to bottom, transparent 0, transparent 26px, #000 58px, #000 calc(100% - 40px), transparent calc(100% - 8px));
-}
-.tree-scroll::-webkit-scrollbar { display: none; }
-/* 왼쪽은 스크롤 시작점을 가운데 카드 쪽(오른쪽)에 둔다. 안쪽은 다시 ltr 로 되돌린다 */
-.tree-side-left .tree-scroll { direction: rtl; }
-.tree-scroll-inner {
-  width: max-content; /* 가지가 뻗은 만큼 넓어지고, 가운데 카드 쪽에 붙는다 */
-  margin-block: auto; /* 열이 영역보다 짧으면 세로 가운데(가운데 카드와 같은 높이), 길면 스크롤 */
-  direction: ltr;
-  /* 가지가 영역의 가로 폭을 넘치면 이 쪽 가지 전체를 줄인다(useFitWidth 가 .tree-side 에 --tree-zoom 을 준다). 그래서 좌우 끝이 잘리지 않는다 */
-  zoom: var(--tree-zoom, 1);
-}
-/* 위아래 여백은 가장자리 흐림(58px)보다 커야 맨 위·맨 아래 카드가 흐려지지 않은 채 보인다. 위아래가 같아야 짧은 목록이 정확히 가운데에 온다 */
-.tree-side-right .tree-scroll-inner { padding: calc(64px / var(--tree-zoom, 1)) 8px calc(64px / var(--tree-zoom, 1)) 0; } /* 줄어들어도 위아래 여백은 눈에 보이는 크기로 64px */
-.tree-side-left .tree-scroll-inner { padding: calc(64px / var(--tree-zoom, 1)) 0 calc(64px / var(--tree-zoom, 1)) 8px; }
+/* 카드 하나. 바깥(.tree-gnode)은 점 하나로, treeEngine 이 위치(transform)를 쓴다. 안쪽(.tree-gnode-body)이 그 점을 한가운데로 해서 놓인다 */
+.tree-gnode { position: absolute; top: 0; left: 0; width: 0; height: 0; transition: opacity 0.3s ease; }
+.tree-gnode-body { position: absolute; top: 0; left: 0; width: max-content; translate: -50% -50%; animation: tree-pop 0.38s ease-out both; }
+@keyframes tree-pop { from { opacity: 0; scale: 0.6; } to { opacity: 1; scale: 1; } }
 
-/* 가운데 카드에서 뻗는 가지선: 스크롤 영역 밖에 고정이라 목록을 어디까지 스크롤해도 가운데 카드와 같은 높이에 있다.
-   그래서 열 자체의 맨 안쪽 가지선(::before)은 그리지 않는다 */
-.tree-side::after { content: ""; position: absolute; top: 50%; z-index: 2; width: calc(var(--tree-stub) * var(--tree-zoom, 1)); border-top: 2px solid var(--tree-rail); pointer-events: none; }
-.tree-side-right::after { left: 0; }
-.tree-side-left::after { right: 0; }
-.tree-side-empty::after { display: none; }
-.tree-scroll-inner > .tree-col::before { display: none; }
+/* 가지를 펼치면 그 카드와 새 가지만 또렷하고 나머지는 반투명. 가운데 카드는 절대 반투명해지지 않는다(data-dim 을 주지 않는다). 마우스를 올리면 또렷하게 */
+.tree-gnode[data-dim="true"] { opacity: 0.42; }
+.tree-gnode[data-dim="true"]:hover, .tree-gnode[data-dim="true"]:focus-within { opacity: 0.9; }
 
-.tree-empty { margin: 0 var(--tree-stub); max-width: 15em; font-size: 0.85rem; color: var(--muted); }
-
-.tree-center { position: relative; align-self: center; }
+/* 가운데 요소 카드 */
 .tree-center-card {
   padding: 16px 26px 12px;
   font-size: var(--tree-center-size);
@@ -177,49 +158,54 @@
   box-shadow: var(--shadow);
 }
 .tree-center-card[data-known="false"] { opacity: 0.6; }
-.tree-center-meta { position: absolute; top: 100%; left: 0; right: 0; margin: 8px 0 0; text-align: center; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.tree-center-meta { position: absolute; top: 100%; left: 50%; translate: -50% 0; margin: 8px 0 0; font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
 
-/* 한 열 = 부모 카드 한 쪽의 가지들. 세로로 쌓고, 왼쪽의 세로선(rail)에 가지선(stub)이 붙는다 */
-.tree-col { position: relative; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.tree-right { margin-left: var(--tree-stub); }
-.tree-left { margin-right: var(--tree-stub); }
-.tree-col::before { content: ""; position: absolute; top: 50%; width: var(--tree-stub); border-top: 2px solid var(--tree-rail); }
-.tree-right::before { left: calc(-1 * var(--tree-stub)); }
-.tree-left::before { right: calc(-1 * var(--tree-stub)); }
+/* 좌우 제목은 캔버스 위에 떠 있다(확대·이동과 상관없이 제자리) */
+.tree-caption { position: absolute; top: 10px; z-index: 4; margin: 0; font-size: 0.82rem; font-weight: 700; color: var(--muted); white-space: nowrap; pointer-events: none; }
+.tree-caption b { color: var(--ink); }
+.tree-caption-left { left: 14px; }
+.tree-caption-right { right: 14px; text-align: right; }
 
-.tree-item { position: relative; display: flex; align-items: center; padding-block: 4px; }
-.tree-right > .tree-item { padding-left: var(--tree-gap); }
-.tree-left > .tree-item { flex-direction: row-reverse; padding-right: var(--tree-gap); }
-.tree-item::before { content: ""; position: absolute; top: 0; bottom: 0; }
-.tree-item::after { content: ""; position: absolute; top: 50%; width: var(--tree-gap); border-top: 2px solid var(--tree-rail); }
-.tree-right > .tree-item::before { left: 0; border-left: 2px solid var(--tree-rail); }
-.tree-right > .tree-item::after { left: 0; }
-.tree-left > .tree-item::before { right: 0; border-right: 2px solid var(--tree-rail); }
-.tree-left > .tree-item::after { right: 0; }
-.tree-item:first-child::before { top: 50%; }
-.tree-item:last-child::before { bottom: 50%; }
-.tree-item:only-child::before { display: none; }
+/* 화면 조작 버튼(휠이 없는 환경이나 길을 잃었을 때): 확대 · 축소 · 맞춤 */
+.tree-ctl { position: absolute; right: 12px; bottom: 12px; z-index: 5; display: flex; gap: 6px; cursor: default; }
+.tree-ctl button {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.tree-ctl button:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
 
-/* 가지선 위에 끼우는 연결요소 카드 */
-.tree-link {
+.tree-empty { margin: 0; max-width: 15em; font-size: 0.85rem; color: var(--muted); white-space: normal; }
+
+/* 선 위에 끼우는 연결요소 카드 (-s- …): 선의 한가운데 */
+.tree-glink {
   position: absolute;
-  top: 50%;
+  top: 0;
+  left: 0;
   z-index: 2;
+  translate: -50% -50%;
   padding: 0 6px;
   font-family: var(--font-din);
   font-size: 0.74rem;
   font-weight: 600;
   line-height: 1.5;
+  white-space: nowrap;
   color: var(--muted);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 999px;
+  animation: tree-fade 0.4s ease both;
+  transition: opacity 0.3s ease;
 }
-.tree-right > .tree-item > .tree-link { left: calc(var(--tree-gap) / 2); transform: translate(-50%, -50%); }
-.tree-left > .tree-item > .tree-link { right: calc(var(--tree-gap) / 2); transform: translate(50%, -50%); }
-
-.tree-node { display: flex; align-items: center; }
-.tree-left .tree-node { flex-direction: row-reverse; }
+.tree-glink[data-dim="true"] { opacity: 0.35; }
 
 /* 가지 카드: 글자 크기는 화면이 빈도에 맞춰 style 로 주고, 여백은 em 이라 글자와 함께 커진다 */
 .tree-card {
@@ -243,7 +229,8 @@
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
 }
-.tree-left .tree-card {
+/* 왼쪽 가지(앞부분이 붙는 말)는 거울처럼: 글자는 오른쪽 정렬, 색 띠는 오른쪽 */
+.tree-gnode[data-side="tail"] .tree-card {
   align-items: flex-end;
   padding: 0.4em 0.65em 0.45em 0.75em;
   text-align: right;
@@ -259,10 +246,10 @@
 .tree-card[data-faint="true"]:hover, .tree-card[data-faint="true"]:focus-visible, .tree-card[data-faint="true"][aria-expanded="true"] { opacity: 1; }
 /* 사전에는 없고 말뭉치에서만 나온 말은 점선 */
 .tree-card[data-source="corpus"] { border-style: dashed; border-left-style: solid; }
-.tree-left .tree-card[data-source="corpus"] { border-left-style: dashed; border-right-style: solid; }
+.tree-gnode[data-side="tail"] .tree-card[data-source="corpus"] { border-left-style: dashed; border-right-style: solid; }
 
 .tree-card-top { display: flex; align-items: center; gap: 0.5em; }
-.tree-left .tree-card-top { flex-direction: row-reverse; }
+.tree-gnode[data-side="tail"] .tree-card-top { flex-direction: row-reverse; }
 .tree-card-part { letter-spacing: -0.01em; }
 /* 가장 작은 카드에서도 합성어 전체의 글자가 읽히도록 바닥을 둔다 */
 .tree-card-word { font-size: max(0.62em, 0.64rem); font-weight: 500; color: var(--muted); }
@@ -290,60 +277,25 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--muted);
-  background: transparent;
+  background: var(--paper);
   border: 1px dashed var(--line-strong);
   border-radius: 999px;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
-.tree-more:hover { color: var(--ink); background: var(--paper); }
+.tree-more:hover { color: var(--ink); background: var(--bg-soft); }
 .tree-note { font-size: 0.82rem; color: var(--muted); white-space: nowrap; }
 .tree-note-error { color: var(--red); }
-
-/* 가지의 가지(2단계 이후 열)는 자기만의 스크롤을 가진다.
-   바깥 틀(.tree-sub)이 높이를 제한하고 부모 카드와 이어지는 가지선(stub)을 그린다 — 스크롤 영역(overflow) 안에서는 바깥으로 삐져나온 선이 잘리기 때문.
-   안쪽 목록(.tree-subscroll)이 따로 스크롤된다(스크롤바 숨김). 높이 한도 = 이 쪽 영역 높이 − 120px (줄어든 만큼 보정), 아무리 작아도 160px. */
-.tree-sub {
-  position: relative;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  max-height: max(160px, calc((var(--tree-area-h, 640px) - 120px) / var(--tree-zoom, 1)));
-}
-.tree-sub-right { margin-left: var(--tree-stub); }
-.tree-sub-left { margin-right: var(--tree-stub); }
-.tree-sub::before { content: ""; position: absolute; top: 50%; width: var(--tree-stub); border-top: 2px solid var(--tree-rail); }
-.tree-sub-right::before { left: calc(-1 * var(--tree-stub)); }
-.tree-sub-left::before { right: calc(-1 * var(--tree-stub)); }
-.tree-sub > .tree-col {
-  margin: 0;
-  padding-block: 14px; /* 위아래 가장자리 흐림(12px) 안쪽에서 카드가 시작하게 */
-  min-height: 0;
-  overflow-y: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to bottom, transparent 0, #000 12px, #000 calc(100% - 12px), transparent 100%);
-}
-.tree-sub > .tree-col::-webkit-scrollbar { display: none; }
-.tree-sub > .tree-col::before { display: none; }
-.tree-sub > .tree-col > .tree-item { flex: none; }
-
-/* 펼친 열은 부모 쪽에서 바깥으로 살짝 밀려 나오듯이 */
-.tree-sub { animation: tree-grow 0.25s ease both; }
-.tree-sub-left { animation-name: tree-grow-left; }
-@keyframes tree-grow { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
-@keyframes tree-grow-left { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: none; } }
 
 .tree-legend { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 0.78rem; color: var(--muted); }
 .tree-legend li::before { content: "·"; margin-right: 6px; }
 
 @media (max-width: 520px) {
   .tree-frame { padding: 20px 10px 10px; }
-  .tree-panel { --tree-gap: 40px; --tree-stub: 14px; }
-  .tree-center-card { padding: 12px 18px 9px; }
   .tree-search { max-width: none; }
   .tree-legend { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tree-card, .tree-element, .tree-more { transition: none; }
-  .tree-sub { animation: none; }
+  .tree-card, .tree-element, .tree-more, .tree-gnode, .tree-edge, .tree-glink, .tree-ctl button { transition: none; }
+  .tree-gnode-body, .tree-edge, .tree-glink { animation: none; }
 }

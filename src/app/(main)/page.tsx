@@ -6,7 +6,7 @@ import { Intro } from "./game/Intro";
 import { Loading } from "./game/Loading";
 import { Result } from "./game/Result";
 import { clearCollection, loadCollection, saveEntry, type Entry } from "./game/history";
-import { LANG_CODE, rank } from "./game/grades";
+import { LANG_CODE } from "./game/grades";
 
 const EXAMPLES = ["Kugelschreiber", "Abfahrtszeit", "Krankenhaus", "Handschuh"];
 const MIN_LOADING_MS = 1800; // 로딩 연출이 보일 최소 시간
@@ -44,13 +44,19 @@ export default function Home() {
       const data = body as AnalyzeResponse;
       if (!data.analysis.isGermanWord) throw new Error(`‘${data.analysis.input}’은(는) 독일어 단어로 보기 어려워요. 다른 단어를 넣어 주세요!`);
 
-      const best = rank(data.analysis.targets, data.scores).find((r) => r.found);
+      // 도감에는 점수가 가장 높은 언어 하나를 담는다
+      const best = data.analysis.targets
+        .flatMap((t) => {
+          const score = data.scores.find((s) => s.lang === t.lang);
+          return t.found && score ? [{ target: t, score }] : [];
+        })
+        .sort((a, b) => b.score.total - a.score.total)[0];
       if (best) {
         setCollection(
           saveEntry({
             word: data.analysis.de.word,
-            lang: LANG_CODE[best.lang],
-            target: best.decomposition.word,
+            lang: LANG_CODE[best.target.lang],
+            target: best.target.decomposition.word,
             total: best.score.total,
             at: Date.now(),
           }),

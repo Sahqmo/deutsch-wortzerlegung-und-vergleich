@@ -3,7 +3,6 @@ import { branch } from "./tree-fixtures";
 import {
   FAINT_BELOW,
   LEVEL_RATIO,
-  MIN_ZOOM,
   PAGE_SIZE,
   SIZE_SPAN,
   branchText,
@@ -11,12 +10,12 @@ import {
   capitalizeFirst,
   cardFontSize,
   cardScale,
-  fitZoom,
   formatMore,
   isFaint,
   levelFactor,
   linkChip,
   mergeBranches,
+  relativeFrequency,
   remaining,
   sideCaption,
 } from "./tree-view";
@@ -103,27 +102,25 @@ describe("깊이에 따른 크기", () => {
   });
 });
 
-describe("가로 폭에 맞추기", () => {
-  it("이미 들어가면 줄이지 않는다", () => {
-    expect(fitZoom(400, 558)).toBe(1);
-    expect(fitZoom(558, 558)).toBe(1);
+describe("열 안의 상대 빈도 (캔버스에서 부모와의 거리에 쓴다)", () => {
+  it("열에서 가장 흔한 말이 1이고, 드물수록 작아지며, SIZE_SPAN 이상 드물거나 코퍼스에 없으면 0이다", () => {
+    expect(relativeFrequency(3.7, 3.7)).toBe(1);
+    expect(relativeFrequency(3.7 - SIZE_SPAN / 2, 3.7)).toBeCloseTo(0.5, 2);
+    expect(relativeFrequency(3.7 - SIZE_SPAN, 3.7)).toBe(0);
+    expect(relativeFrequency(0, 3.7)).toBe(0);
+    expect(relativeFrequency(NaN, 3.7)).toBe(0);
   });
 
-  it("넘치면 폭에 맞게 줄이고, 소수점 때문에 1px 도 안 넘치게 내림한다", () => {
-    const z = fitZoom(800, 558);
-    expect(z).toBeLessThan(1);
-    expect(800 * z).toBeLessThanOrEqual(558);
-    expect(558 - 800 * z).toBeLessThan(1);
+  it("카드 크기와 달리 드문 말뿐인 열에서도 맨 위 카드는 1이다 (그 열에서 가장 가까이 놓이게)", () => {
+    expect(relativeFrequency(0.5, 0.5)).toBe(1);
+    expect(cardScale(0.5, 0.5)).toBeLessThan(1);
   });
 
-  it("너무 작아지는 것은 MIN_ZOOM 에서 멈춘다", () => {
-    expect(fitZoom(5000, 500)).toBe(MIN_ZOOM);
-  });
-
-  it("폭을 모르면(0·NaN) 줄이지 않는다", () => {
-    expect(fitZoom(0, 500)).toBe(1);
-    expect(fitZoom(800, 0)).toBe(1);
-    expect(fitZoom(NaN, 500)).toBe(1);
+  it("카드 크기(cardScale)는 이 값에 열의 보정을 곱한 것이다", () => {
+    for (const [z, top] of [[3.5, 3.7], [2.4, 4.0], [1.2, 1.6]] as const) {
+      expect(cardScale(z, top)).toBeLessThanOrEqual(relativeFrequency(z, top));
+    }
+    expect(cardScale(3.5, 4)).toBe(relativeFrequency(3.5, 4)); // 최고 빈도가 2 이상이면 보정 없음
   });
 });
 

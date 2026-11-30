@@ -5,14 +5,17 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor
 
 from align import align
-from german import _tagger, cap, decompose_de, is_plausible_german
+from compound import split_word
+from german import _tagger, cap, is_plausible_german
 from targets import decompose_en, decompose_ja, decompose_ko, ja_candidates, ko_candidates
 from wordfreq import zipf_frequency
 from affixes import SUFFIX_GLOSS
 from translator import Translator
 from units import Morpheme, Unit
 
-LANGS = ("en", "ko", "ja")
+# 일본어(ja)는 일단 뺐다(2026-11-01). 되살리려면 여기에 "ja" 를 다시 넣는다: 분해·후보 코드(decompose_ja, ja_candidates)와 아래 build() 의 ja 가지는 그대로 둔다.
+# (한국어 한자어의 경계를 구할 때 일본어 분석기를 쓰는 것은 targets.py 안의 일이라 그대로다.)
+LANGS = ("en", "ko")
 
 PREFIX_GLOSS = {
     # 독일어 접두사
@@ -233,11 +236,17 @@ def normalize_input(word: str) -> str:
 
 def analyze(word_in: str, tr: Translator) -> dict:
     word = normalize_input(word_in)
-    de_units, links = decompose_de(word)
-    de_ok = is_plausible_german(word, de_units)
+    # 단어 분리: 합성어 경계에서만 나누고 철자로 확인한다(compound.py). 철자와 안 맞으면 쪼개지 않아서 아래의 '쪼갤 수 없는 단어' 로 멈춘다.
+    split = split_word(word)
+    de_units, links = split.units, split.links
+    de_ok = is_plausible_german(word, split.analyzer_units)
     de_dec = _decomposition(word, de_units, links)
     if not de_ok:
         return {"input": word, "isGermanWord": False, "de": {**de_dec, "morphemes": []}, "targets": [_empty_target(l) for l in LANGS]}
+    if not _is_noun(word.lower()):
+        # 메인 화면은 명사만 진단한다(2026-11-30). 동사·형용사 등은 번역기를 부르지 않고 멈춘다(화면이 isNoun:false 를 안내로 바꾼다)
+        return {"input": word, "isGermanWord": True, "isNoun": False, "de": {**de_dec, "morphemes": []},
+                "targets": [_empty_target(l) for l in LANGS]}
     if len(_flat(de_units)) < 2:
         # 더 쪼갤 수 없는 단일 단어: 비교할 짜임이 없어서 어느 언어든 100% 가 되므로 번역기를 부르지 않고 멈춘다
         return {"input": word, "isGermanWord": True, "de": de_dec, "targets": [_empty_target(l) for l in LANGS]}

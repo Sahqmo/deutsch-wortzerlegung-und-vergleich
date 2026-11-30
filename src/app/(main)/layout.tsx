@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "독일어 합성어 상성 진단소",
-  description: "독일어 합성어를 블록으로 쪼개고, 영어·한국어·일본어 중 누가 가장 비슷하게 만들었는지 퍼센트로 판정해요.",
+  description: "독일어 합성어를 블록으로 쪼개고, 영어·한국어 중 누가 가장 비슷하게 만들었는지 퍼센트로 판정해요.",
   openGraph: {
     title: "독일어 합성어 상성 진단소",
     description: "이 독일어 단어, 우리말이랑 얼마나 닮았을까? 짜임 궁합 테스트",

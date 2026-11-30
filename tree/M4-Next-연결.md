@@ -39,7 +39,7 @@
 | 상황 | 상태 | `reason` |
 |---|---|---|
 | 질의가 규칙에 안 맞음 / 서비스가 입력을 거절(422) | **400** | `input` |
-| 서비스에 연결 못 함(꺼져 있음) 또는 10초 안에 응답이 없음 | **503** | `unavailable` — "단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. run-tree.bat 으로 실행해 주세요. (서비스만 켜려면 tree\run-tree-service.bat)" |
+| 서비스에 연결 못 함(꺼져 있음) 또는 10초 안에 응답이 없음 | **503** | `unavailable` — "단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. run.bat 으로 실행해 주세요. (서비스만 켜려면 tree\run-tree-service.bat)" |
 | 서비스는 떠 있는데 인덱스가 없음(서비스의 503) | **503** | `no-index` — 서비스의 안내문을 그대로 전달 |
 | 서비스 내부 오류(5xx 등 위에 없는 비정상 응답), **응답이 스키마에 안 맞음** | **502** | `failed` |
 | 그 밖의 예기치 못한 오류 | 500 | `unknown` |
@@ -59,5 +59,5 @@
 
 ## M5 로 넘기는 것
 - 화면에서 쓸 타입은 `@/lib/tree-schema` 에서 가져온다: `TreeResponse`, `TreeElement`, `Branch`, `BranchesResponse`, `TreeSide`, `TreeServiceStatus`.
-- (M5 에서 처리함) 서비스가 꺼져 있다는 안내문은 루트 `run-tree.bat` 을 가리키도록 바꿨다.
+- (M5 에서 처리함) 서비스가 꺼져 있다는 안내문은 루트 `run.bat` 을 가리키도록 바꿨다.
 - 화면이 정할 값: 한 쪽에 몇 개를 보일지(`limit`), 흐리게 할 빈도 기준, `source: "corpus"`·`via: "surface"` 의 구분 표시, 소문자 요소(`arbeit`)의 대문자 표기.

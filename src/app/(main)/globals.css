@@ -515,56 +515,6 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .piece-gloss { font-size: 0.74rem; color: var(--muted); }
 @keyframes drop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
 
-/* ───────── 결과: 우승자·시상대 ───────── */
-
-.winner {
-  position: relative;
-  margin: 8px 0 20px;
-  padding: 16px 20px 16px 70px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--gold);
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-}
-.winner p { margin: 0; }
-.winner-crown {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  translate: 0 -50%;
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  font-size: 1.1rem;
-  color: #16181d;
-  background: var(--gold);
-  border-radius: 50%;
-}
-.winner-word { font-weight: 800; }
-.winner-grade { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
-.winner-de { font-size: 0.62em; font-weight: 600; letter-spacing: 0.02em; opacity: 0.55; margin-left: 0.35em; }
-
-.podium { display: flex; justify-content: center; align-items: flex-end; gap: 12px; margin: 0 0 30px; padding: 0 8px; }
-.pod { flex: 1; max-width: 150px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-.pod-pct { font-family: var(--font-din); font-size: 1.25rem; font-weight: 700; }
-.pod-bar {
-  width: 100%;
-  display: grid;
-  place-items: start center;
-  padding-top: 8px;
-  border-radius: 10px 10px 0 0;
-  transform-origin: bottom;
-  animation: grow 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-}
-.pod-1 .pod-bar { background: linear-gradient(var(--gold), color-mix(in srgb, var(--gold) 70%, var(--paper))); animation-delay: 0.15s; }
-.pod-2 .pod-bar { background: linear-gradient(#c3c8d0, #aeb4be); animation-delay: 0.02s; }
-.pod-3 .pod-bar { background: linear-gradient(#d49a6a, #c08455); animation-delay: 0.08s; }
-.pod-rank { font-family: var(--font-din); font-size: 1.4rem; font-weight: 700; color: #16181d; }
-.pod-name { font-weight: 700; font-size: 0.88rem; }
-@keyframes grow { from { transform: scaleY(0.1); opacity: 0; } to { transform: none; opacity: 1; } }
-
 /* ───────── 결과: 언어 카드 ───────── */
 
 .cards { display: grid; gap: 14px; }
@@ -582,7 +532,7 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .lcard-head {
   width: 100%;
   display: grid;
-  grid-template-columns: auto auto 1fr auto auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 12px;
   padding: 13px 16px;
@@ -595,24 +545,39 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .lcard-head:hover { background: color-mix(in srgb, var(--tone) 6%, transparent); }
 .is-open .lcard-head { border-bottom: 1px solid var(--line); }
 
-.rank-badge {
-  padding: 1px 10px;
-  font-family: var(--font-din);
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  border: 1px solid var(--line);
-  border-radius: 999px;
+/* 결과 칸 왼쪽 위 [영/한] 언어 전환 */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 16px 0;
+  border-left: 4px solid var(--tone);
+  color: var(--muted);
+  font-size: 0.86rem;
 }
-.rank-1 { color: #16181d; background: var(--gold); border-color: var(--gold); }
+.lang-switch + .lcard-head { padding-top: 6px; }
+.lang-switch-mark { user-select: none; }
+.lang-switch-btn {
+  padding: 2px 7px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lang-switch-btn:hover { color: var(--ink); }
+.lang-switch-btn[aria-pressed="true"] { color: var(--ink); background: color-mix(in srgb, var(--tone) 24%, transparent); }
+.lang-switch-btn:focus-visible { outline: 2px solid var(--line-strong); outline-offset: 1px; }
+
 .bubble-note { display: block; margin-top: 6px; font-size: 0.85em; opacity: 0.8; }
 .conf.pick { color: var(--ink); opacity: .85; }
 .lcard-lang { display: flex; flex-direction: column; line-height: 1.15; }
 .lang-code { font-family: var(--font-din); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.18em; color: var(--muted); }
 .lang-name { font-weight: 700; }
 .lcard-word { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
-.lcard-pct { font-family: var(--font-din); font-size: 1.55rem; font-weight: 700; }
+.lcard-pct { font-family: var(--font-din); font-size: 1rem; font-weight: 600; color: var(--muted); }
 .chev { color: var(--muted); }
 
 .lcard-body { padding: 20px 18px 22px; display: grid; gap: 20px; }
@@ -691,6 +656,10 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
   width: max-content;
   max-width: min(270px, 70vw);
   padding: 10px 12px;
+  /* 지표 이름 쪽의 줄바꿈 금지(nowrap)를 물려받지 않게 하고, 한국어는 낱말 단위로 줄을 바꾼다 */
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.5;
@@ -727,7 +696,24 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .stat-num { text-align: right; font-family: var(--font-din); font-size: 1.05rem; font-weight: 700; }
 /* 참고 지표(토박이력): 총점에 들어가지 않으므로 한 칸 떼어 놓고 옅게 보여준다 */
 .stats-ref-note { margin: 4px 0 -2px; padding-top: 10px; font-size: 0.72rem; font-weight: 600; color: var(--muted); border-top: 1px dashed var(--line-strong); }
-.stat-ref { opacity: 0.7; }
+/* 줄 전체에 opacity 를 주면 말풍선까지 흐려지므로, 막대·숫자·이름 글자만 흐리게 한다 */
+.stat-ref .stat-track, .stat-ref .stat-num { opacity: 0.7; }
+.stat-ref .stat-label { color: color-mix(in srgb, var(--ink) 70%, transparent); }
+/* 구조·의미 아래의 하위 항목: 들여 쓰고 작게. 해당 없는 항목은 흐리게 */
+.stat-sub {
+  /* 글자가 작아도 막대가 위 줄(구조·의미)과 같은 자리에서 시작하도록 열 너비를 rem 으로 맞춘다 (5.6em·2.2em × 0.84rem) */
+  grid-template-columns: 4.7rem 1fr 1.85rem;
+  margin-top: -4px;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
+}
+.stat-sub .stat-label { margin-left: 0.5em; white-space: nowrap; }
+.stat-sub .stat-track { height: 5px; }
+.stat-sub .stat-fill { background: color-mix(in srgb, var(--tone) 70%, var(--line)); }
+.stat-sub .stat-num { font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+.stat-na .stat-track, .stat-na .stat-num { opacity: 0.45; }
+.stat-na .stat-label { color: var(--muted); }
 .stat-ref .stat-fill { background: color-mix(in srgb, var(--tone) 55%, var(--line)); }
 
 .board-title { margin: 6px 0 -8px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
@@ -814,6 +800,7 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 .why-tag { margin-left: 8px; padding: 0 7px; font-size: 0.68rem; font-weight: 600; color: var(--muted); border: 1px dashed var(--line-strong); border-radius: 999px; white-space: nowrap; }
 .why-sub { margin: 14px 0 0; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
 .why-sub + ul { margin-top: 6px; }
+.why > .verdict, .why > .stats { margin-top: 14px; }
 
 /* ───────── 하단 ───────── */
 
@@ -832,7 +819,7 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
   .how { grid-template-columns: 1fr; }
   .how li { flex-direction: row; align-items: center; gap: 10px; }
   .how-n { margin: 0; flex: none; }
-  .lcard-head { grid-template-columns: auto 1fr auto auto; }
+  .lcard-head { grid-template-columns: 1fr auto auto; }
   .lcard-lang { display: none; }
   .verdict { flex-direction: column; align-items: flex-start; }
   .lane { flex-basis: 100%; }
@@ -847,6 +834,3 @@ code { font-size: 0.85em; padding: 1px 6px; border-radius: 6px; background: colo
 }
 
 /* 이전 디자인으로 가는 작은 링크 */
-.legacy-link { margin: 40px 0 0; font-size: 0.82rem; text-align: center; }
-.legacy-link a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-.legacy-link a:hover { color: var(--ink); }

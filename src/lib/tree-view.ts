@@ -27,12 +27,22 @@ const RARE_REACH = 0.55;
  * columnTop 은 열의 첫 카드의 빈도다(열은 빈도 순이라 "더 보기"로 늘어나도 바뀌지 않는다 → 이미 보이는 카드의 크기가 흔들리지 않는다).
  */
 export function cardScale(zipf: number, columnTop: number): number {
-  const z = Number.isFinite(zipf) ? Math.max(zipf, 0) : 0;
-  if (z <= 0) return 0; // 코퍼스에 없는 말(빈도 0)은 빈도 정보가 없으니 가장 작게
-  const top = Math.max(Number.isFinite(columnTop) ? columnTop : 0, z);
-  const rel = Math.min(Math.max((z - (top - SIZE_SPAN)) / SIZE_SPAN, 0), 1);
+  const rel = relativeFrequency(zipf, columnTop);
+  if (rel === 0) return 0;
+  const top = Math.max(Number.isFinite(columnTop) ? columnTop : 0, zipf);
   const reach = top >= RARE_TOP ? 1 : RARE_REACH + (1 - RARE_REACH) * (top / RARE_TOP);
   return Math.round(rel * reach * 1000) / 1000;
+}
+
+/**
+ * 열 안에서의 상대 빈도 0~1: 열에서 가장 흔한 말 = 1, SIZE_SPAN 이상 드문 말 = 0 (코퍼스에 없는 말도 0). 카드 크기와 달리 "드문 열이면 맨 위 카드도 작게" 같은 보정은 없다.
+ * 캔버스에서 카드를 부모 곁에 얼마나 가깝게 놓을지에 쓴다.
+ */
+export function relativeFrequency(zipf: number, columnTop: number): number {
+  const z = Number.isFinite(zipf) ? Math.max(zipf, 0) : 0;
+  if (z <= 0) return 0;
+  const top = Math.max(Number.isFinite(columnTop) ? columnTop : 0, z);
+  return Math.round(Math.min(Math.max((z - (top - SIZE_SPAN)) / SIZE_SPAN, 0), 1) * 1000) / 1000;
 }
 
 /**
@@ -46,17 +56,6 @@ export const levelFactor = (level: number) => Math.round(LEVEL_RATIO ** Math.max
 /** 카드의 font-size(CSS 값). 카드의 안쪽 여백은 em 단위라 카드 전체가 글자와 함께 커진다 */
 export const cardFontSize = (zipf: number, columnTop: number, level = 1) =>
   `calc(${FLOOR_REM}rem + (max(var(--tree-center-size) * ${levelFactor(level)}, ${FLOOR_REM}rem) - ${FLOOR_REM}rem) * ${cardScale(zipf, columnTop)})`;
-
-/**
- * 한쪽 가지 전체가 가로 영역(avail px)에 다 들어가도록 줄이는 배율. 이미 들어가면 1.
- * 아무리 깊이·길게 뻗어도 좌우 끝이 잘리지 않게 하려는 장치다. 너무 작아져 읽을 수 없게 되는 것만 MIN_ZOOM 으로 막는다(그 밑으로 가면 스크롤).
- * 소수점 때문에 1px 넘치는 일이 없게 내림한다.
- */
-export const MIN_ZOOM = 0.4;
-export function fitZoom(natural: number, avail: number): number {
-  if (!(natural > 0) || !(avail > 0) || natural <= avail) return 1;
-  return Math.max(Math.floor((avail / natural) * 1000) / 1000, MIN_ZOOM);
-}
 
 export const isFaint = (zipf: number) => zipf < FAINT_BELOW;
 

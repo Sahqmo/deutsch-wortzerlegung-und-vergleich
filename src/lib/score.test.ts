@@ -6,26 +6,81 @@ import { AnalysisSchema, type TargetResult } from "./schema";
 const kugel = findDemo("Kugelschreiber")!;
 const byLang = (a = kugel) => Object.fromEntries(scoreAnalysis(a).map((s) => [s.lang, s]));
 
-describe("scoring (설계.md 검산 예시)", () => {
-  it("Kugelschreiber ↔ 볼펜 = 85% (구조 95, 의미 75의 평균. 외래어라 토박이력 30은 참고만 하고 총점에는 안 들어간다)", () => {
+describe("scoring (검산 예시)", () => {
+  it("Kugelschreiber ↔ 볼펜 = 80% (구조 90: 접사 평행만 0 / 의미 70: 핵심어 schreib~펜 비슷 0.5, 수식어 Kugel=볼 1. 토박이력 30은 총점에 안 들어간다)", () => {
     const ko = byLang().ko;
-    expect(ko.structure).toBe(95);
-    expect(ko.meaning).toBe(75);
+    expect(ko.structure).toBe(90);
+    expect(ko.meaning).toBe(70);
     expect(ko.origin).toBe(30);
-    expect(ko.total).toBe(85);
+    expect(ko.total).toBe(80);
   });
 
-  it("Kugelschreiber ↔ ballpoint pen = 61% (point 가 추가됨, 접미사 없음 -5)", () => {
+  it("Kugelschreiber ↔ ballpoint pen = 73% (point 가 더 붙어서 요소 대응 2/3)", () => {
     const en = byLang().en;
-    expect(en.structure).toBeCloseTo(71.7, 1);
-    expect(en.meaning).toBe(50);
+    expect(en.structure).toBeCloseTo(76.7, 1);
+    expect(en.meaning).toBe(70);
     expect(en.origin).toBe(100);
-    expect(en.total).toBe(61);
+    expect(en.total).toBe(73);
   });
 
   it("볼펜이 ballpoint pen 보다 높다", () => {
     const s = byLang();
     expect(s.ko.total).toBeGreaterThan(s.en.total);
+  });
+
+  it("Handschuh ↔ glove 처럼 단일어 하나와 통째로 짝지어지면 낮다 (예전 공식은 58%)", () => {
+    const en = byLang(findDemo("Handschuh")!).en;
+    expect(en.structure).toBe(25); // 짜임 종류 0, 요소 대응 0.25, 핵심어 자리 0.5 (순서·접사는 해당 없음)
+    expect(en.meaning).toBe(25); // 비슷 0.5 를 두 요소가 나눠 가짐
+    expect(en.total).toBe(25);
+    expect(en.structureNotes.some((n) => n.includes("단일어"))).toBe(true);
+    expect(en.meaningNotes.some((n) => n.includes("통째로"))).toBe(true);
+  });
+
+  it("Krankenhaus: 병원(병+원)이 hospital 보다 훨씬 높다", () => {
+    const s = byLang(findDemo("Krankenhaus")!);
+    expect(s.ko.structure).toBe(100);
+    expect(s.ko.meaning).toBe(70);
+    expect(s.ko.total).toBe(85);
+    expect(s.en.total).toBe(25);
+  });
+});
+
+describe("하위 항목 (parts)", () => {
+  it("구조 5개 + 의미 2개 항목이 있고, 배점 합은 축마다 50", () => {
+    for (const a of DEMO_ANALYSES) {
+      for (const s of scoreAnalysis(a)) {
+        if (!s.found) continue;
+        expect(s.parts.map((p) => p.key)).toEqual(["kind", "units", "headSlot", "suffix", "order", "headMeaning", "modifierMeaning"]);
+        for (const axis of ["structure", "meaning"] as const) {
+          const sum = s.parts.filter((p) => p.axis === axis).reduce((n, p) => n + p.max, 0);
+          expect(sum, `${a.input} ${s.lang} ${axis}`).toBeCloseTo(50, 0);
+        }
+      }
+    }
+  });
+
+  it("짝이 하나뿐이면 순서는 해당 없음(null)이고, 배점은 다른 구조 항목에 나눠 준다", () => {
+    const en = byLang(findDemo("Handschuh")!).en;
+    const order = en.parts.find((p) => p.key === "order")!;
+    expect(order.value).toBeNull();
+    expect(order.max).toBe(0);
+    expect(en.parts.find((p) => p.key === "units")!.max).toBe(25); // 20 × 50/40
+  });
+
+  it("구조·의미 점수는 하위 항목의 배점 가중 평균이다", () => {
+    const ko = byLang().ko;
+    for (const axis of ["structure", "meaning"] as const) {
+      const ps = ko.parts.filter((p) => p.axis === axis && p.value !== null);
+      const avg = ps.reduce((n, p) => n + (p.value! * p.max) / 50, 0);
+      expect(ko[axis]).toBeCloseTo(avg, 0);
+    }
+  });
+
+  it("대응어가 없으면 parts 는 비어 있다", () => {
+    const ko = structuredClone(kugel.targets[1]);
+    ko.found = false;
+    expect(scoreTarget(kugel.de, ko).parts).toEqual([]);
   });
 });
 
@@ -115,19 +170,25 @@ describe("파생 접미사 평행성 · 한자어 토박이력", () => {
     const sEn = scoreTarget(de, en);
     const sKo = scoreTarget(de, ko);
     expect(sKo.structure).toBeGreaterThan(sEn.structure);
-    // 가산점 +10(평행) 과 감점 -10(대응어에 접미사 없음)의 차이
-    expect(sKo.structure - sEn.structure).toBeCloseTo(20, 1);
+    // 접사 평행 항목(배점 5, 순서가 해당 없어 구조 45점 중 5) 만큼의 차이
+    expect(sKo.structure - sEn.structure).toBeCloseTo((100 * 5) / 45, 1);
+    expect(sEn.parts.find((p) => p.key === "suffix")!.value).toBe(0);
+    expect(sKo.parts.find((p) => p.key === "suffix")!.value).toBe(100);
   });
 
-  it("대응어에 접미사가 없다고 감점하지는 않는다", () => {
+  it("독일어에 접미사가 없으면 접사 평행은 해당 없음이다", () => {
     const noSuffixDe = { ...de, morphemes: de.morphemes.slice(0, 2) };
     const a = scoreTarget(noSuffixDe, { ...en, alignment: [{ de: [0], target: [], relation: "missing" as const, note: "" }, { de: [1], target: [0], relation: "same" as const, note: "" }] });
-    expect(a.structure).toBeCloseTo(65, 0);
+    const suffix = a.parts.find((p) => p.key === "suffix")!;
+    expect(suffix.value).toBeNull();
+    expect(suffix.max).toBe(0);
+    // 짜임 종류 0.5(합성↔파생), 요소 대응 0.5(krank 짝 없음), 핵심어 자리 1 → (5 + 10 + 10) / 40
+    expect(a.structure).toBeCloseTo(62.5, 1);
   });
 
-  it("가산 후에도 구조 점수는 100을 넘지 않는다", () => {
+  it("모든 구조 항목이 맞으면 구조 점수는 100", () => {
     const perfect = scoreTarget(
-      { ...de, morphemes: de.morphemes.slice(1) },
+      { ...de, kind: "derived" as const, morphemes: de.morphemes.slice(1) },
       { ...ko, alignment: [{ de: [0, 1], target: [0, 1], relation: "same" as const, note: "" }] },
     );
     expect(perfect.structure).toBe(100);
@@ -169,23 +230,25 @@ describe("독일어에만 있는 파생 접미사 (뜻이 같아도 짜임은 �
 
   it("뜻은 그대로 100, 구조만 깎인다", () => {
     const s = scoreTarget(de, health);
-    expect(s.meaning).toBe(100);
-    expect(s.structure).toBe(90);
-    expect(s.total).toBe(95);
+    expect(s.meaning).toBe(100); // 수식어가 없어서 핵심어 뜻만으로 센다
+    // 짜임 종류 0.3(파생↔단일), 요소 대응 1, 핵심어 자리 1, 접사 평행 0 → (3 + 20 + 10 + 0) / 45
+    expect(s.structure).toBeCloseTo(73.3, 1);
+    expect(s.total).toBe(87);
   });
 
-  it("감점에는 이유가 붙는다 (파츠 수가 달라서 조금 깎음)", () => {
+  it("깎인 이유가 붙는다 (짜임 종류가 다름, 접미사가 짝이 없음)", () => {
     const s = scoreTarget(de, health);
-    expect(s.structureNotes).toHaveLength(1);
-    expect(s.structureNotes[0]).toContain("Gesund + -heit");
-    expect(s.structureNotes[0]).toContain("health");
-    expect(s.structureNotes[0]).toContain("2파츠");
-    expect(s.structureNotes[0]).toContain("1파츠");
-    expect(s.structureNotes[0]).toContain("10점");
+    expect(s.structureNotes).toHaveLength(2);
+    expect(s.structureNotes[0]).toContain("파생어");
+    expect(s.structureNotes[0]).toContain("단일어");
+    expect(s.structureNotes[1]).toContain("Gesund + -heit");
+    expect(s.structureNotes[1]).toContain("health");
+    expect(s.structureNotes[1]).toContain("접사 평행");
   });
 
-  it("감점이 없으면 설명도 없다", () => {
+  it("깎인 것이 없으면 설명도 없다", () => {
     const withSuffix = structuredClone(health);
+    withSuffix.decomposition.kind = "derived";
     withSuffix.decomposition.morphemes = [
       { surface: "heal", lemma: "heal", gloss: "", role: "root", origin: "native" },
       { surface: "-th", lemma: "-th", gloss: "", role: "suffix", origin: "native" },
@@ -196,6 +259,7 @@ describe("독일어에만 있는 파생 접미사 (뜻이 같아도 짜임은 �
 
   it("대응어에도 접미사가 짝지어지면 깎지 않는다", () => {
     const withSuffix = structuredClone(health);
+    withSuffix.decomposition.kind = "derived";
     withSuffix.decomposition.morphemes = [
       { surface: "heal", lemma: "heal", gloss: "", role: "root", origin: "native" },
       { surface: "-th", lemma: "-th", gloss: "", role: "suffix", origin: "native" },
@@ -207,6 +271,7 @@ describe("독일어에만 있는 파생 접미사 (뜻이 같아도 짜임은 �
   it("대응어에만 접미사가 있는 경우(한자 접미사 등)는 깎지 않는다", () => {
     const de2 = { ...de, morphemes: [de.morphemes[0]] };
     const t = structuredClone(health);
+    t.decomposition.kind = "derived";
     t.decomposition.morphemes = [
       { surface: "冷蔵", lemma: "冷蔵", gloss: "", role: "root", origin: "sino" },
       { surface: "庫", lemma: "庫", gloss: "", role: "suffix", origin: "sino" },
@@ -262,14 +327,47 @@ describe("총점 구성 · 번역 근거 없는 추정 (탐색 지표 표시 정
   it("번역 근거 없이 자리로만 짝지은 그룹은 의미 점수 0으로 센다 (근거 있는 related 는 0.5)", () => {
     const evidence = scoreTarget(de, mk("native", "evidence"));
     const guessed = scoreTarget(de, mk("native", "position"));
-    expect(evidence.meaning).toBe(75); // (1 + 0.5) / 2
-    expect(guessed.meaning).toBe(50); // (1 + 0) / 2
+    expect(evidence.meaning).toBe(70); // 핵심어 Schuh 0.5 × 30 + 수식어 Hand 1 × 20
+    expect(guessed.meaning).toBe(40); // 핵심어 0 × 30 + 수식어 1 × 20
     expect(guessed.structure).toBe(evidence.structure); // 구조 점수는 자리 기준 짝도 그대로 반영
     expect(guessed.total).toBeLessThan(evidence.total);
   });
 
   it("basis 가 없으면 근거 있는 짝으로 본다 (이전 데이터와 호환)", () => {
-    expect(scoreTarget(de, mk("native")).meaning).toBe(75);
+    expect(scoreTarget(de, mk("native")).meaning).toBe(70);
+  });
+
+  it("핵심어가 어긋나면 수식어가 어긋날 때보다 더 깎인다", () => {
+    const headOff = mk("native");
+    headOff.alignment = [
+      { de: [0], target: [0], relation: "same", note: "" },
+      { de: [1], target: [1], relation: "related", note: "" },
+    ];
+    const modOff = mk("native");
+    modOff.alignment = [
+      { de: [0], target: [0], relation: "related", note: "" },
+      { de: [1], target: [1], relation: "same", note: "" },
+    ];
+    expect(scoreTarget(de, headOff).meaning).toBe(70);
+    expect(scoreTarget(de, modOff).meaning).toBe(80);
+  });
+
+  it("영어를 거쳐서만 확인된 짝은 의미 점수를 85%만 세고 이유를 붙인다", () => {
+    const pivot = mk("native");
+    pivot.alignment = [
+      { de: [0], target: [0], relation: "same", note: "", strength: "pivot" },
+      { de: [1], target: [1], relation: "related", note: "" },
+    ];
+    const s = scoreTarget(de, pivot);
+    expect(s.meaning).toBe(64); // 핵심어 0.5 × 30 + 수식어 0.85 × 20
+    expect(s.meaningNotes.some((n) => n.includes("영어 번역을 거쳐서만") && n.includes("Hand"))).toBe(true);
+    expect(normalizeAlignment(de, pivot)[0].strength).toBe("pivot");
+  });
+
+  it("strength 가 없으면 직접 번역으로 본다 (이전 데이터와 호환)", () => {
+    const direct = mk("native");
+    direct.alignment = direct.alignment.map((g) => ({ ...g, strength: "direct" as const }));
+    expect(scoreTarget(de, direct).meaning).toBe(scoreTarget(de, mk("native")).meaning);
   });
 
   it("의미 점수에서 뺐으면 이유가 붙고, 아니면 붙지 않는다", () => {

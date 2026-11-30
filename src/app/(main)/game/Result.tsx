@@ -1,25 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { AnalyzeResponse } from "@/lib/schema";
-import { gradeOf, LANG_LABEL, rank } from "./grades";
+import { useBlockFreq } from "./BlockFreq";
+import { LANG_LABEL, LANG_SHORT } from "./grades";
 import { LangCard } from "./LangCard";
 
 export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () => void }) {
   const { analysis, scores, source } = data;
-  const ranked = rank(analysis.targets, scores);
-  const winners = ranked.filter((r) => r.found);
-  const best = winners[0];
-  const tops = winners.filter((w) => w.place === 1); // 공동 1위면 여럿
+  // 순위는 없다. 언어는 서비스가 준 순서(영어, 한국어) 그대로 보여 준다.
+  const cards = analysis.targets.flatMap((t) => {
+    const score = scores.find((s) => s.lang === t.lang);
+    return score ? [{ target: t, score }] : [];
+  });
+  const found = cards.filter((c) => c.target.found);
   const [copied, setCopied] = useState(false);
-
-  const podium = winners.length >= 3 ? [winners[1], winners[0], winners[2]] : winners.length === 2 ? [winners[1], winners[0]] : winners;
+  // 언어별 칸을 따로 두지 않고 한 칸에 하나씩 보여 준다. 칸 왼쪽 위 [영/한] 으로 바꾼다.
+  const [picked, setPicked] = useState(0);
+  const current = cards[Math.min(picked, cards.length - 1)];
+  const freq = useBlockFreq(analysis.de);
 
   async function copy() {
     const lines = [
       `독일어 합성어 상성 진단소 · 재미용 탐색 지표`,
       `「${analysis.de.word}」 (${analysis.de.morphemes.map((m) => m.lemma).join(" + ")})`,
-      ...winners.map((w) => `${w.tied ? "공동 " : ""}${w.place}위 ${LANG_LABEL[w.lang]} ${w.decomposition.word} — ${w.score.total}% ${gradeOf(w.score.total).title}`),
+      ...found.map((c) => `${LANG_LABEL[c.target.lang]} ${c.target.decomposition.word} (짜임 점수 ${c.score.total}%, 참고용)`),
       `${location.origin}/?w=${encodeURIComponent(analysis.de.word)}`,
     ];
     try {
@@ -53,47 +58,53 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
         )}
       </div>
 
-      {best ? (
-        <>
-          <div className="winner">
-            <span className="winner-crown" aria-hidden="true">
-              ★
-            </span>
-            <p>
-              가장 닮은 언어는 <strong>{tops.map((w) => LANG_LABEL[w.lang]).join(" · ")}</strong>
-              {tops.length > 1 && " (공동 1위)"}
-              <span className="winner-word"> {tops.map((w) => w.decomposition.word).join(" / ")}</span>
-            </p>
-            <p className="winner-grade">
-              {best.score.total}% · {gradeOf(best.score.total).title}{" "}
-              <span className="winner-de">{gradeOf(best.score.total).de}</span>
-            </p>
-          </div>
-
-          <div className="podium" aria-label="순위">
-            {podium.map((p) => {
-              const r = p.place ?? 3;
-              return (
-                <div key={p.lang} className={`pod pod-${r}`}>
-                  <span className="pod-pct">{p.score.total}%</span>
-                  <span className="pod-bar" style={{ height: `${[0, 132, 100, 76][r] ?? 76}px` }}>
-                    <span className="pod-rank">{r}</span>
-                  </span>
-                  <span className="pod-name">{LANG_LABEL[p.lang]}</span>
-                </div>
-              );
-            })}
-          </div>
-        </>
+      {found.length > 0 ? (
+        <p className="muted">독일어 요소와 대응어의 요소를 블록으로 맞춰 봤어요. 칸 왼쪽 위 [영/한] 으로 언어를 바꿔 볼 수 있고, 점수는 참고용이라 맨 아래에 접어 두었어요.</p>
       ) : (
-        <p className="alert">세 언어 모두 적절한 대응어를 찾지 못했어요.</p>
+        <p className="alert">두 언어 모두 적절한 대응어를 찾지 못했어요.</p>
       )}
 
-      <div className="cards">
-        {ranked.map((t, i) => (
-          <LangCard key={t.lang} de={analysis.de} target={t} score={t.score} rank={t.place} tied={t.tied} index={i} />
-        ))}
-      </div>
+      {current && (
+        <div className="cards">
+          <LangCard
+            de={analysis.de}
+            target={current.target}
+            score={current.score}
+            index={0}
+            freq={freq}
+            switcher={
+              cards.length > 1 && (
+                <div className="lang-switch" role="group" aria-label="보여 줄 언어 고르기">
+                  <span className="lang-switch-mark" aria-hidden="true">
+                    [
+                  </span>
+                  {cards.map((c, i) => (
+                    <Fragment key={c.target.lang}>
+                      {i > 0 && (
+                        <span className="lang-switch-mark" aria-hidden="true">
+                          /
+                        </span>
+                      )}
+                      <button
+                        type="button"
+                        className="lang-switch-btn"
+                        aria-pressed={c === current}
+                        aria-label={LANG_LABEL[c.target.lang]}
+                        onClick={() => setPicked(i)}
+                      >
+                        {LANG_SHORT[c.target.lang]}
+                      </button>
+                    </Fragment>
+                  ))}
+                  <span className="lang-switch-mark" aria-hidden="true">
+                    ]
+                  </span>
+                </div>
+              )
+            }
+          />
+        </div>
+      )}
 
       <div className="actions">
         <button type="button" className="btn btn-primary" onClick={onAgain}>
@@ -107,7 +118,7 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
       <p className="fineprint">
         <span className="de-tag">Hinweis</span>{" "}
         {source === "demo" ? "미리 준비된 예시 결과예요. " : ""}
-        번역기와 사전 라이브러리로 자동 분석한 재미용 추정치예요. 분해와 대응어는 틀릴 수 있고, 점수는 아직 검증하지 않은 탐색 지표예요. 점수는 구조 50% · 의미 50%의 가중합이에요(가중치도 정해 둔 값이에요). 번역 근거 없이 자리만 보고 짝지은 요소는 의미 점수에 넣지 않았고, 토박이력은 참고용이라 총점에 넣지 않았어요. 한자어는 쪼개는 방법이 여럿이라, 후보 중 점수가 가장 높은 분석을 골라 보여줘요.
+        번역기와 사전 라이브러리로 자동 분석한 재미용 추정치예요. 분해와 대응어는 틀릴 수 있고, 점수는 아직 검증하지 않은 탐색 지표예요. 점수는 구조 50점(짜임 종류 · 요소 대응 · 핵심어 자리 · 접사 평행 · 순서)과 의미 50점(핵심어 뜻 · 수식어 뜻)을 더한 값이에요(배점도 정해 둔 값이고, 해당 없는 항목의 배점은 같은 쪽 다른 항목에 나눠 줘요). 번역 근거 없이 자리만 보고 짝지은 요소는 의미 점수에 넣지 않았고, 통째로 합쳐진 짝은 요소끼리 뜻을 나눠 셌고, 토박이력은 참고용이라 총점에 넣지 않았어요. 한자어는 쪼개는 방법이 여럿이라, 후보 중 점수가 가장 높은 분석을 골라 보여줘요.
       </p>
     </section>
   );

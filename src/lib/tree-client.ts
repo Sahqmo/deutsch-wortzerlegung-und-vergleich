@@ -1,7 +1,9 @@
 import type { z } from "zod";
 import {
   BranchesResponseSchema,
+  RankResponseSchema,
   TreeHealthSchema,
+  type RankResponse,
   TreeResponseSchema,
   type BranchesQuery,
   type BranchesResponse,
@@ -11,6 +13,11 @@ import {
 } from "./tree-schema";
 
 const TREE_URL = process.env.TREE_URL ?? "http://127.0.0.1:8001";
+const TREE_EN_URL = process.env.TREE_EN_URL ?? "http://127.0.0.1:8002";
+
+/** 어느 트리의 서비스인가: de = 독일어(8001), en = 영어(8002). 응답 모양은 같다 */
+export type TreeLang = "de" | "en";
+const urlOf = (lang: TreeLang) => (lang === "en" ? TREE_EN_URL : TREE_URL);
 const TIMEOUT_MS = 10_000;
 
 /** 조회 서비스(Python)에 연결하지 못했다 (꺼져 있음) */
@@ -29,8 +36,8 @@ export class TreeFailedError extends Error {
 
 type Params = Record<string, string | number | boolean>;
 
-async function getJson<S extends z.ZodType>(path: string, params: Params, schema: S): Promise<z.output<S>> {
-  const url = `${TREE_URL}${path}?${new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]))}`;
+async function getJson<S extends z.ZodType>(path: string, params: Params, schema: S, lang: TreeLang = "de"): Promise<z.output<S>> {
+  const url = `${urlOf(lang)}${path}?${new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)]))}`;
   let res: Response;
   try {
     res = await fetch(url, { signal: AbortSignal.timeout(TIMEOUT_MS), cache: "no-store" });
@@ -54,20 +61,25 @@ async function getJson<S extends z.ZodType>(path: string, params: Params, schema
 /** 서비스의 쿼리 이름(min_zipf)과 화면 쪽 이름(minZipf)이 다르다 */
 const common = (q: Pick<TreeQuery, "limit" | "noun" | "minZipf">): Params => ({ limit: q.limit, noun: q.noun, min_zipf: q.minZipf });
 
-export function fetchTree(q: TreeQuery): Promise<TreeResponse> {
-  return getJson("/tree", { word: q.word, ...common(q) }, TreeResponseSchema);
+export function fetchTree(q: TreeQuery, lang: TreeLang = "de"): Promise<TreeResponse> {
+  return getJson("/tree", { word: q.word, ...common(q) }, TreeResponseSchema, lang);
 }
 
-export function fetchBranches(q: BranchesQuery): Promise<BranchesResponse> {
+export function fetchBranches(q: BranchesQuery, lang: TreeLang = "de"): Promise<BranchesResponse> {
   const params: Params = { key: q.key, side: q.side, offset: q.offset, ...common(q) };
   if (q.also.length > 0) params.also = q.also.join(",");
-  return getJson("/branches", params, BranchesResponseSchema);
+  return getJson("/branches", params, BranchesResponseSchema, lang);
+}
+
+/** 합성어가 요소마다의 가지 목록에서 몇 번째로 흔한가 (메인 화면의 블록 클릭용, 독일어 트리만) */
+export function fetchRank(word: string): Promise<RankResponse> {
+  return getJson("/rank", { word, noun: true }, RankResponseSchema);
 }
 
 /** 서비스가 떠 있는지, 인덱스가 준비됐는지 (입력 화면의 안내용) */
-export async function treeStatus(): Promise<TreeServiceStatus> {
+export async function treeStatus(lang: TreeLang = "de"): Promise<TreeServiceStatus> {
   try {
-    const res = await fetch(`${TREE_URL}/health`, { signal: AbortSignal.timeout(1500), cache: "no-store" });
+    const res = await fetch(`${urlOf(lang)}/health`, { signal: AbortSignal.timeout(1500), cache: "no-store" });
     const parsed = res.ok ? TreeHealthSchema.safeParse(await res.json()) : null;
     return { alive: !!parsed?.success, index: !!parsed?.success && parsed.data.index };
   } catch {
@@ -76,11 +88,12 @@ export async function treeStatus(): Promise<TreeServiceStatus> {
 }
 
 /** 오류를 응답으로: { error: 한국어 문장, reason } 와 상태 코드. reason 은 화면이 안내를 고르는 데 쓴다 */
-export function treeErrorResponse(err: unknown): Response {
+export function treeErrorResponse(err: unknown, lang: TreeLang = "de"): Response {
   const fail = (error: string, status: number, reason: string) => Response.json({ error, reason }, { status });
   if (err instanceof TreeInputError) return fail(err.message, 400, "input");
   if (err instanceof TreeUnavailableError) {
-    return fail("단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. run-tree.bat 으로 실행해 주세요. (서비스만 켜려면 tree\\run-tree-service.bat)", 503, "unavailable");
+    if (lang === "en") return fail("영어 단어 트리 서비스(Python, 포트 8002)가 꺼져 있어요. run.bat 으로 실행해 주세요. (서비스만 켜려면 tree_en\\run-tree-en-service.bat)", 503, "unavailable");
+    return fail("단어 트리 서비스(Python, 포트 8001)가 꺼져 있어요. run.bat 으로 실행해 주세요. (서비스만 켜려면 tree\\run-tree-service.bat)", 503, "unavailable");
   }
   if (err instanceof TreeFailedError) {
     return err.status === 503 ? fail(err.message, 503, "no-index") : fail(err.message, 502, "failed");

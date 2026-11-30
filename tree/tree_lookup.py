@@ -136,11 +136,9 @@ def child_counts(con: sqlite3.Connection, children: list[str], noun_only: bool, 
     return out
 
 
-def branches(
-    con: sqlite3.Connection, keys: list[str], side: str, *, limit: int = 30, offset: int = 0, noun_only: bool = True, min_zipf: float = 0.0
-) -> dict:
-    """keys(같은 말의 기본형·표면형)가 합성어의 앞(head)/뒤(tail)에 오는 합성어들. 빈도 높은 순.
-    같은 합성어가 여러 키로 잡히면 기본형으로 잡힌 쪽을 둔다."""
+def _ranked(con: sqlite3.Connection, keys: list[str], side: str, noun_only: bool, min_zipf: float) -> list[tuple]:
+    """keys(같은 말의 기본형·표면형)가 합성어의 앞(head)/뒤(tail)에 오는 합성어 전부, 빈도 높은 순.
+    같은 합성어가 여러 키로 잡히면 기본형으로 잡힌 쪽을 둔다. 행 = (child, part, link, via, source, display, zipf)"""
     extra, args = _filters(noun_only, min_zipf)
     marks = ",".join("?" * len(keys))
     rows = con.execute(
@@ -152,7 +150,14 @@ def branches(
     for row in rows:
         if row[0] not in best or (row[3] == "lemma" and best[row[0]][3] != "lemma"):
             best[row[0]] = row
-    ranked = sorted(best.values(), key=lambda r: (-r[6], r[4] != "wiktionary", r[0]))  # 빈도 ↓, 사전 출처 먼저, 가나다
+    return sorted(best.values(), key=lambda r: (-r[6], r[4] != "wiktionary", r[0]))  # 빈도 ↓, 사전 출처 먼저, 가나다
+
+
+def branches(
+    con: sqlite3.Connection, keys: list[str], side: str, *, limit: int = 30, offset: int = 0, noun_only: bool = True, min_zipf: float = 0.0
+) -> dict:
+    """keys 의 한 쪽 가지 목록의 한 쪽(page). 빈도 높은 순."""
+    ranked = _ranked(con, keys, side, noun_only, min_zipf)
     page = ranked[offset : offset + limit]
     more = child_counts(con, [r[0] for r in page], noun_only, min_zipf)
     items = [
@@ -210,6 +215,68 @@ def branches_of(
         raise InputError("키는 글자만으로 된 단어여야 해요.")
     with connect() as con:
         return {"key": keys[0], "side": side, **branches(con, keys, side, limit=limit, offset=offset, noun_only=noun_only, min_zipf=min_zipf)}
+
+
+TOP_N = 3
+
+
+def _rank_in(con: sqlite3.Connection, keys: list[str], side: str, word_key: str, noun_only: bool) -> dict | None:
+    """word_key 가 keys 의 side 쪽 가지 목록에서 몇 번째인가. 목록에 없으면 None."""
+    ranked = _ranked(con, keys, side, noun_only, 0.0)
+    pos = next((i for i, r in enumerate(ranked) if r[0] == word_key), None)
+    if pos is None:
+        return None
+    _, part, link, _, source, display, zipf = ranked[pos]
+    # 가지 목록의 주인(이 단어에서 part·연결요소를 뺀 나머지): head 면 앞부분, tail 이면 뒷부분
+    cut = len(part) + len(link)
+    piece = display[: len(display) - cut] if side == "head" else display[cut:]
+    return {
+        "side": side,
+        "piece": piece[:1].upper() + piece[1:],
+        "part": part,
+        "link": link,
+        "source": source,
+        "rank": pos + 1,
+        "total": len(ranked),
+        "zipf": zipf,
+        "topZipf": ranked[0][6],
+        "top": [{"display": r[5], "zipf": r[6]} for r in ranked[:TOP_N]],
+    }
+
+
+def _parent_edges(con: sqlite3.Connection, word_key: str, side: str) -> list[str]:
+    """word_key 를 가지로 가진 목록의 주인 키들(side 쪽). 3요소 이상 합성어는 둘로 묶여 저장돼 있어서(arbeitslos + versicherung)
+    첫·끝 요소 자신이 아니라 그 요소를 품은 더 긴 덩어리가 주인일 수 있다."""
+    return [r[0] for r in con.execute("select distinct parent from edge where child = ? and side = ?", (word_key, side)).fetchall()]
+
+
+def rank(raw: str, *, noun_only: bool = True) -> dict:
+    """진단한 합성어가 요소마다의 트리 가지 목록에서 얼마나 흔한가(메인 화면의 블록 클릭용).
+    요소마다 head(이 요소 뒤에 나머지가 붙는 목록에서의 순위)와 tail(이 요소 앞에 나머지가 붙는 목록에서의 순위)을 준다.
+    요소 자신이 목록의 주인이 아니면(3요소 이상), 이 단어를 가지로 가진 목록 중 그 요소로 시작(head)·끝나는(tail) 덩어리의 목록을 쓴다."""
+    sp = split_input(normalize(raw))
+    word_key = sp.word.lower()
+    with connect() as con:
+        row = con.execute("select zipf from node where key = ?", (word_key,)).fetchone()
+        parents = {side: _parent_edges(con, word_key, side) for side in SIDES}
+        elements = []
+        for text in sp.parts:
+            keys = present_keys(con, element_keys(text))
+            out = {"text": text, "keys": keys}
+            for side in SIDES:
+                found = _rank_in(con, keys, side, word_key, noun_only)
+                if found is None:
+                    for p in parents[side]:
+                        holds = any(p.startswith(k) if side == "head" else p.endswith(k) for k in keys)
+                        if p not in keys and holds:
+                            found = _rank_in(con, [p], side, word_key, noun_only)
+                            if found:
+                                break
+                if found:
+                    found["exact"] = found["piece"].lower() == text.lower()
+                out[side] = found
+            elements.append(out)
+    return {"word": sp.word, "wordKey": word_key, "status": sp.status, "known": row is not None, "zipf": row[0] if row else 0.0, "elements": elements}
 
 
 def health() -> dict:

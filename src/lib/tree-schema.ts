@@ -75,6 +75,22 @@ export const BranchesQuerySchema = z.object({
   minZipf,
 });
 
+// ───────────── 영어 트리(/api/tree-en) ─────────────
+// 입력은 단어 또는 형태소(spect, trans-, -ion). 키는 형태소 표기를 그대로 쓴다: transport, trans-, -ion, bio+log
+
+export const TREE_EN_WORD_RE = /^-?[A-Za-z]{1,40}-?$/;
+const EN_WORD_MESSAGE = "영어 단어(또는 형태소) 하나를 글자만으로 입력해 주세요. (1~40자, 공백·숫자는 안 돼요)";
+const EN_KEY_RE = /^-?[a-z]+(?:\+[a-z]+)*-?$/;
+
+const enText = (re: RegExp, message: string) =>
+  z
+    .string({ error: message })
+    .transform((s) => s.trim().toLowerCase())
+    .pipe(z.string().max(60, message).regex(re, message));
+
+export const TreeEnQuerySchema = TreeQuerySchema.extend({ word: enText(TREE_EN_WORD_RE, EN_WORD_MESSAGE) });
+export const BranchesEnQuerySchema = BranchesQuerySchema.extend({ key: enText(EN_KEY_RE, "key 가 올바르지 않아요.") });
+
 export type TreeQuery = z.output<typeof TreeQuerySchema>;
 export type BranchesQuery = z.output<typeof BranchesQuerySchema>;
 
@@ -86,7 +102,7 @@ export const BranchSchema = z.object({
   part: z.string().describe("카드에 쓸 글자 = 합성어에서 부모 요소를 뺀 나머지. head: 뒷부분, tail: 앞부분"),
   link: z.string().describe("가지선 위에 끼울 연결요소(s, n, en …). 없으면 빈 문자열"),
   via: z.enum(["lemma", "surface"]).describe("lemma=기본형으로 맞음, surface=말 모양만 같음(Fall → Fallschirm)"),
-  source: z.enum(["wiktionary", "corpus"]).describe("corpus 는 사전 밖에서 보충한 것이라 오류가 더 많다"),
+  source: z.enum(["wiktionary", "corpus", "morpholex"]).describe("corpus 는 사전 밖에서 보충한 것이라 오류가 더 많다. morpholex = 영어 트리(MorphoLex-en)"),
   zipf: z.number().describe("빈도(zipf 척도, 10억 단어당 빈도의 log10). 0 이면 코퍼스에 없음. 카드 크기에 쓴다"),
   more: z.object({ head: z.number().int().nonnegative(), tail: z.number().int().nonnegative() }).describe("이 카드 아래 가지 수(펼칠 수 있는지)"),
 });
@@ -130,6 +146,43 @@ export const BranchesResponseSchema = BranchListSchema.extend({
 });
 
 export const TreeHealthSchema = z.object({ ok: z.boolean(), index: z.boolean() });
+
+// ───────────── 합성어의 순위(메인 화면 블록 클릭, GET /api/tree/rank?word=Kugelschreiber) ─────────────
+
+export const RankQuerySchema = z.object({ word: letters(TREE_WORD_MESSAGE) });
+
+export const RankSchema = z.object({
+  side: z.enum(TREE_SIDES).describe("head = piece 뒤에 part 가 붙는 목록, tail = piece 앞에 part 가 붙는 목록"),
+  piece: z.string().describe("이 목록의 주인 (Kugel). 3요소 이상이면 요소보다 긴 덩어리일 수 있다 (Arbeitslos)"),
+  part: z.string().describe("이 단어에서 piece 를 뺀 나머지 (Schreiber)"),
+  link: z.string(),
+  source: z.enum(["wiktionary", "corpus", "morpholex"]),
+  rank: z.number().int().positive().describe("목록에서 몇 번째로 흔한가 (1 = 가장 흔함)"),
+  total: z.number().int().positive().describe("목록의 합성어 수"),
+  zipf: z.number().describe("이 단어의 빈도 지수"),
+  topZipf: z.number().describe("목록에서 가장 흔한 합성어의 빈도 지수"),
+  top: z.array(z.object({ display: z.string(), zipf: z.number() })).describe("목록의 가장 흔한 몇 개"),
+  exact: z.boolean().describe("piece 가 요소 자신인가 (false 면 요소를 품은 더 긴 덩어리)"),
+});
+
+export const RankResponseSchema = z.object({
+  word: z.string(),
+  wordKey: z.string(),
+  status: z.enum(TREE_STATUS),
+  known: z.boolean().describe("이 합성어가 트리 인덱스에 있는가"),
+  zipf: z.number(),
+  elements: z.array(
+    z.object({
+      text: z.string(),
+      keys: z.array(z.string()),
+      head: RankSchema.nullable(),
+      tail: RankSchema.nullable(),
+    }),
+  ),
+});
+
+export type Rank = z.infer<typeof RankSchema>;
+export type RankResponse = z.infer<typeof RankResponseSchema>;
 
 export type TreeSide = (typeof TREE_SIDES)[number];
 export type TreeStatus = (typeof TREE_STATUS)[number];

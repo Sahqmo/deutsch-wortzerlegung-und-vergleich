@@ -16,9 +16,9 @@ const MARQUEE_WORDS = [
 ];
 
 const STEPS = [
-  { n: "1", title: "단어 투입", text: "독일어 합성어를 넣어요" },
+  { n: "1", title: "단어 투입", text: "독일어 명사를 넣어요" },
   { n: "2", title: "블록 분해", text: "lemma 단위로 쪼개요" },
-  { n: "3", title: "궁합 판정", text: "영·한·일과 짜임을 맞춰 봐요" },
+  { n: "3", title: "짜임 비교", text: "영·한과 블록을 맞춰 봐요" },
 ];
 
 export function Intro({
@@ -62,8 +62,8 @@ export function Intro({
           <span className="h1-line pop">상성 진단소</span>
         </h1>
         <p className="lead">
-          독일어 단어를 쪼개 놓고, 영어·한국어·일본어 중 <strong>누가 제일 비슷하게 만들어졌는지</strong>
-          <br className="lead-br" /> 퍼센트로 판정해 드려요.
+          독일어 단어를 쪼개 놓고, 영어·한국어 대응어는 <strong>어떻게 만들어졌는지</strong>
+          <br className="lead-br" /> 블록으로 맞춰 설명해 드려요. 짜임 점수는 참고로 함께 보여 드려요.
         </p>
       </div>
 
@@ -156,10 +156,6 @@ export function Intro({
         </div>
       )}
 
-      {/* 이전(심플 카드형) 디자인 페이지로 가는 링크. 루트 레이아웃이 달라서 일반 링크(전체 이동)로 연결한다 */}
-      <p className="legacy-link">
-        <a href="/old">이전 디자인으로 보기 →</a>
-      </p>
     </section>
   );
 }

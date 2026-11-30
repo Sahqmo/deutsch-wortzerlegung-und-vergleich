@@ -1,6 +1,8 @@
 import { z } from "zod";
 
 export const ORIGINS = ["native", "sino", "loan", "calque", "unknown"] as const;
+export const EVIDENCE_STRENGTHS = ["direct", "pivot", "form"] as const;
+// "ja" 는 타입에만 남겨 둔다(저장된 결과·테스트 자료를 읽을 수 있게). 분석 서비스는 지금 en, ko 만 만든다(nlp/pipeline.py 의 LANGS).
 export const LANGS = ["en", "ko", "ja"] as const;
 
 export const MorphemeSchema = z.object({
@@ -33,6 +35,12 @@ export const AlignmentGroupSchema = z.object({
     .enum(["evidence", "position"])
     .optional()
     .describe("짝의 근거. position=번역 근거 없이 자리(핵심어/수식어)만 보고 짝지은 추정, evidence 또는 없음=번역·사전 증거"),
+  strength: z
+    .enum(EVIDENCE_STRENGTHS)
+    .optional()
+    .describe(
+      "번역 근거의 강도. direct=독일어↔대응어 직접 번역 후보에 서로가 있음, pivot=영어 번역 후보만 겹침, form=철자가 비슷한 번역 후보만. 없으면 direct 로 본다(이전 데이터·접미사 뜻풀이 표)",
+    ),
 });
 
 const TargetBaseSchema = z.object({
@@ -70,8 +78,9 @@ export const TargetResultSchema = TargetBaseSchema.extend({
 export const AnalysisSchema = z.object({
   input: z.string(),
   isGermanWord: z.boolean().describe("입력이 실제 독일어 단어(또는 그럴듯한 합성어)인가"),
+  isNoun: z.boolean().optional().describe("명사인가. false 면 진단하지 않는다(메인 화면은 명사만). 없으면 명사로 본다"),
   de: DecompositionSchema,
-  targets: z.array(TargetResultSchema).describe("en, ko, ja 순서로 정확히 3개"),
+  targets: z.array(TargetResultSchema).describe("en, ko 순서로 2개 (일본어는 일단 뺐다)"),
 });
 
 export type Morpheme = z.infer<typeof MorphemeSchema>;
@@ -85,11 +94,29 @@ export type Lang = (typeof LANGS)[number];
 export type Origin = (typeof ORIGINS)[number];
 export type Role = Morpheme["role"];
 
+export type EvidenceStrength = (typeof EVIDENCE_STRENGTHS)[number];
+
+/** 구조·의미 점수를 이루는 하위 항목 (공식과 배점은 score.ts) */
+export type ScorePartKey = "kind" | "units" | "headSlot" | "suffix" | "order" | "headMeaning" | "modifierMeaning";
+
+export interface ScorePart {
+  key: ScorePartKey;
+  axis: "structure" | "meaning";
+  /** 0~100. 이 단어에 해당하지 않는 항목(예: 짝이 하나뿐이라 순서를 따질 수 없음)은 null */
+  value: number | null;
+  /** 총점 100점 중 이 항목의 배점. 해당 없는 항목의 배점은 같은 축의 다른 항목에 비율대로 나눠 준다(해당 없으면 0) */
+  max: number;
+}
+
 export interface ScoreBreakdown {
   lang: Lang;
   found: boolean;
+  /** 구조 하위 항목의 가중 평균 (0~100) */
   structure: number;
+  /** 의미 하위 항목의 가중 평균 (0~100) */
   meaning: number;
+  /** 하위 항목별 점수. 대응어가 없으면 빈 배열 */
+  parts: ScorePart[];
   /** 참고 지표(토박이력). 총점에는 들어가지 않는다 */
   origin: number;
   /** 구조와 의미의 가중합 */
