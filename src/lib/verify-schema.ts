@@ -139,7 +139,7 @@ export const EvalMatrixSchema = CountsSchema.extend({
   ci: z.object({ precision: IntervalSchema, recall: IntervalSchema, specificity: IntervalSchema, f1: IntervalSchema, mcc: IntervalSchema }).optional(),
 });
 
-// ───────── 사람이 라벨링한 표본으로 잰 결과 (verify/results/manual_eval.json, verify/score_manual.py 가 만든다) ─────────
+// ───────── 사람이 라벨링한 표본으로 잰 결과 (verify/results/manual_eval.json) ─────────
 
 /** 비율 하나와 95% 구간 (Wilson). k/n 이 value */
 const RatioSchema = z.object({ value: num, lo: z.number(), hi: z.number(), k: z.number(), n: z.number() });
@@ -222,7 +222,7 @@ export const ManualSchema = z.object({
   dev: ManualPartSchema, // 참고: 규칙을 다듬을 때 쓴 묶음
   /** 자동 정답과 사람 라벨을 한 목록으로 합쳐 센 결과 (주 결과) */
   pooled: PooledSchema.optional(),
-  /** 참고: 사람 라벨로 자동 정답을 보정해 모든 낱말에 넓혀 본 추정 (verify/calibrate.py). 칸마다 사람 라벨이 모자라면 없다 */
+  /** 참고: 사람 라벨로 자동 정답을 보정해 모든 낱말에 넓혀 본 추정 (평가 스크립트의 calibrate.py, 커밋 fa22087). 칸마다 사람 라벨이 모자라면 없다 */
   calibrated: CalibratedSchema.optional(),
   /** 사람 라벨과 자동 정답(평가 낱말 목록)이 둘 다 있는 낱말에서 두 정답이 얼마나 같은가. cells 의 이름: 자동 정답(compound | noncompound)_사람 라벨(o | x) */
   bridge: z
@@ -244,7 +244,7 @@ const ClassCountsSchema = z.object({ compound: z.number(), noncompound: z.number
 const Stage3ExampleSchema = z.object({ word: z.string(), cls: z.string(), split: z.string(), reason: z.string(), detail: z.string() });
 
 /**
- * 같은 낱말에서 두 판정을 견준 것(run_eval.py 의 paired). 지표별 차이(delta)와 95% 구간 말고도 판정이 갈린 낱말 수(differ · only_a_right · only_b_right)가 같은 객체에 들어 있다.
+ * 같은 낱말에서 두 판정을 견준 것(평가 스크립트 run_eval.py 의 paired, 커밋 fa22087). 지표별 차이(delta)와 95% 구간 말고도 판정이 갈린 낱말 수(differ · only_a_right · only_b_right)가 같은 객체에 들어 있다.
  * 처음엔 지표만 있는 record 로 읽었다가, 이 숫자 키 때문에 평가 요약 전체가 검증에서 떨어져 패널이 404 를 냈다 — 알려진 키만 읽고 나머지는 버린다.
  */
 const DeltaSchema = z.object({ delta: num, ci: IntervalSchema });

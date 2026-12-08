@@ -47,8 +47,8 @@ export async function verifyAlive(): Promise<boolean> {
 }
 
 /**
- * 평가 결과 요약 (verify/run_eval.py 가 만든 파일). 없거나 모양이 다르면 null.
- * 사람이 라벨링한 표본의 결과(verify/score_manual.py 가 만든 manual_eval.json)가 있으면 manual 로 붙인다 — 없거나 모양이 다르면 빼고 나머지만 돌려준다.
+ * 평가 결과 요약 (verify/results/summary.json). 없거나 모양이 다르면 null.
+ * 사람이 라벨링한 표본의 결과(verify/results/manual_eval.json)가 있으면 manual 로 붙인다 — 없거나 모양이 다르면 빼고 나머지만 돌려준다.
  */
 export async function readEvalSummary(): Promise<EvalSummary | null> {
   try {

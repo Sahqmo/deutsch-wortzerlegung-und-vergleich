@@ -11,9 +11,8 @@ import "./verify.css";
  *   · 합친 confusion matrix (자동 정답 + 사람이 라벨링한 낱말) 와 재현율 · 특이도 · 정밀도(95% 구간)
  *   · 칸별 낱말 (눌러서 다시 점검)
  *   · 참고: 사람이 라벨링한 표본만으로 잰 결과
- * 자세한 설명(판정 규칙, 정답 데이터, 한계, 기존 도구와의 비교)은 발표 자료와 verify/결과.md 에 있다.
- * 이전의 긴 설명판은 verify/화면-이전판/ 에 남겨 두었다.
- * 수치는 verify/results/manual_eval.json (verify/score_manual.py) 과 summary.json (verify/run_eval.py) 이고, 펼칠 때 한 번만 받는다.
+ * 자세한 설명(판정 규칙, 정답 데이터, 한계)은 verify/README.md 에 있다. 평가 스크립트와 긴 결과 문서는 커밋 fa22087 에 있다.
+ * 수치는 verify/results/manual_eval.json 과 summary.json 이고, 펼칠 때 한 번만 받는다.
  */
 
 type Load = { status: "idle" } | { status: "loading" } | { status: "ok"; data: EvalSummary } | { status: "error"; message: string };

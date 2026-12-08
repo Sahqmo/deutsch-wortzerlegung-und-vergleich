@@ -2,9 +2,11 @@
 
 독일어 합성어를 분해하고 영어/한국어 대응어와 짜임 유사도를 퍼센트로 보여주는 웹앱. (일본어는 2026-11-01 에 결과에서 일단 뺐다: `nlp/pipeline.py` 의 `LANGS`. 독일어 단어 분리는 합성어 경계에서만 나누고 철자로 확인한다: `nlp/compound.py`.) LLM·API 키 없이 동작한다. 설계 배경과 점수 공식은 `설계.md`.
 
+> **메인 화면은 번역과 점수를 보여 주기 전에 먼저 ‘이 낱말이 정말 합성어인가’를 판정한다** (합성어 맞음 · 합성어 아님 · 외래어 · 확인하지 못함). 번역과 점수는 ‘합성어 맞음’일 때만 나온다. 판정 서비스와 평가(confusion matrix)는 `verify/`(자세한 설명은 `verify/README.md`)에 있다. 단어 트리(`/tree`)는 잠시 닫아 두었다(`dev-all.mjs`·`next.config.mjs` 의 `TREE_ENABLED`).
+
 ## 실행
 
-`run.bat` 더블클릭 (처음엔 npm/pip 설치로 몇 분). 웹(3000번)과 분석 서비스(8000번)가 같이 뜨고, 코드를 고치면 둘 다 자동으로 다시 불러온다. 둘 중 하나가 죽으면 3초 뒤 다시 시작한다.
+`run.bat` 더블클릭 (처음엔 npm/pip 설치로 몇 분). 웹(3000번), 분석 서비스(8000번), 합성어 판정 서비스(8003번)가 같이 뜨고, 코드를 고치면 둘 다 자동으로 다시 불러온다. 둘 중 하나가 죽으면 3초 뒤 다시 시작한다.
 
 ```bash
 npm test                                              # 점수 계산 테스트 (TS)
@@ -36,6 +38,7 @@ cd nlp && .venv\Scripts\python -m unittest test_nlp   # 분해·정렬 테스트
 | `nlp/server.py` | FastAPI (`POST /analyze`) |
 | `src/lib/nlp-client.ts`, `src/app/api/analyze/route.ts` | 웹 → 분석 서비스 연결, 입력 검증, 호출 제한 |
 | `src/lib/score.ts`, `schema.ts` | 점수 공식, zod 스키마 |
+| `verify/` | 합성어 판정 서비스(8003)와 평가 결과(`results/`). `src/app/api/verify/` 가 웹과 잇는다 |
 | `src/app/(main)/` | 게임형 화면 (`page.tsx`, `game/`, `globals.css`, `layout.tsx`). 아래 참고 |
 | `old/` | 이전 UI 백업 2종(심플 카드형, 게임형 팝 디자인) 원본 파일. 복원 방법은 `old/README.md` |
 
