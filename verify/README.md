@@ -37,7 +37,8 @@
 ## 실행
 
 저장소 루트의 `run.bat` 이 분석 서비스(8000), 판정 서비스(8003), 웹(3000)을 한 창에서 띄운다. 판정 서비스만 켜려면 `verify\run-verify-service.bat`.
-판정 서비스는 `nlp\.venv` 를 같이 쓰고, `nlp/lexicon.sqlite`(합성어 사전)와 `nlp/data/de.parquet` 이 있어야 판정이 제대로 나온다(만드는 법은 루트 `README.md` 의 ‘분해 사전’).
+판정 서비스는 `nlp\.venv` 를 같이 쓰고, `nlp/lexicon.sqlite`(합성어 사전)와 `nlp/data/de.parquet` 이 있어야 판정이 제대로 나온다. 둘 다 git 에 없고, `run.bat` 이 처음 한 번 알아서 받아 만든다(약 150MB, pyarrow 도 함께 깐다). 손으로 만드는 법과 다른 컴퓨터에서 처음 실행하는 순서는 루트 `README.md` 의 ‘다른 컴퓨터에서 처음 실행’·‘분해 사전’.
+사전 조회 표(`verify/data/cache/wikt_lookup.json`)는 판정 서비스가 켜질 때 `de.parquet` 에서 만든다(처음 한 번, 수십 초).
 ‘정답과 견줘 보면’까지 쓰려면 `pip install -r verify\requirements.txt` 와 아래 자료가 더 필요하다.
 
 ## 자료와 출처 (`data/`, git 에 올리지 않는다)

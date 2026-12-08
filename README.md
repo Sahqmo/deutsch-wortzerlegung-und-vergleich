@@ -8,6 +8,31 @@
 
 `run.bat` 더블클릭 (처음엔 npm/pip 설치로 몇 분). 웹(3000번), 분석 서비스(8000번), 합성어 판정 서비스(8003번)가 같이 뜨고, 코드를 고치면 둘 다 자동으로 다시 불러온다. 둘 중 하나가 죽으면 3초 뒤 다시 시작한다.
 
+### 다른 컴퓨터에서 처음 실행
+
+- **준비물:** Node.js 와 Python, 그리고 인터넷(처음 한 번 사전 약 150MB 내려받기, 번역기). 개발은 Node 22.20 · npm 10.9 · Python 3.13.9 · Windows 11 에서 했다. 다른 버전은 확인하지 않았다.
+- **받기:** 판정 화면은 기본 브랜치 `main` 이 아니라 `feature/word-tree` 에 있다. `git clone -b feature/word-tree https://github.com/Sahqmo/deutsch-wortzerlegung-und-vergleich`
+- **실행:** `run.bat` 을 더블클릭하면 처음에 순서대로 `npm install` → `nlp/.venv` 만들고 `pip install -r nlp/requirements.txt` → pyarrow 설치 → **합성어 사전 만들기**(독일어·영어 Wiktionary 약 150MB 를 `nlp/data/` 에 받고 `nlp/lexicon.sqlite` 를 만든다) → 서버 3개 시작. 다음부터는 이미 있는 것을 건너뛴다. 사전 만들기가 실패하면(인터넷이 끊겼을 때 등) `nlp/data` 폴더를 지우고 다시 실행한다.
+- **git 에 없는 것(`.gitignore`)과 없을 때 일어나는 일:**
+
+| 파일 | 없으면 |
+|---|---|
+| `nlp/lexicon.sqlite`, `nlp/data/*.parquet` | `run.bat` 이 만든다. 이 파일 없이도 서비스는 켜지지만 합성어 사전·외래어 검사·음절 검사가 빠져서 판정이 달라진다(`Schokolade` 가 합성어로 나온다) |
+| `verify/data/cache/wikt_lookup.json` | 판정 서비스가 켜질 때 parquet 에서 만든다. 처음 한 번만, 수십 초 걸린다 |
+| `nlp/translations.sqlite` | 번역 캐시. 없으면 낱말마다 번역기(비공식 Google 엔드포인트, 키 없음)를 부르니 인터넷이 필요하다. 발표처럼 인터넷을 믿기 어려우면 시연할 낱말을 미리 한 번씩 넣어 두거나 이 파일을 복사해 간다 |
+| `verify/data/` 의 평가 자료 | 결과 화면의 ‘정답과 견줘 보면’ 줄과 평가 패널의 ‘입력한 낱말은 ○○ 칸’ 표시만 빠진다. 평가 패널의 수치는 `verify/results/` 에 들어 있어 그대로 나온다 |
+
+- **사전 원본은 내려받는 시점의 최신판이다.** 주소가 Hugging Face 의 `resolve/main` 이라 바뀔 수 있다. 이 저장소의 평가 수치는 2026-10-07 에 받은 `de.parquet`(87,795,024 바이트, sha256 `6cc077a024d4c707e973ed254781a36ec77862e24297592de982b6425f94150d`)로 쟀다. 새로 받은 파일이 다르면 판정과 수치가 조금 달라질 수 있다.
+- **Windows 가 아닐 때:** `run.bat` 은 Windows 용이다. 같은 일을 손으로 하면 된다. 이 순서는 직접 돌려 보지 않았다.
+
+```bash
+npm install
+python3 -m venv nlp/.venv
+nlp/.venv/bin/pip install -r nlp/requirements.txt -r nlp/requirements-lexicon.txt
+nlp/.venv/bin/python nlp/build_lexicon.py
+node dev-all.mjs        # 웹 3000 · 분석 8000 · 판정 8003
+```
+
 ```bash
 npm test                                              # 점수 계산 테스트 (TS)
 cd nlp && .venv\Scripts\python -m unittest test_nlp   # 분해·정렬 테스트 (Python)
@@ -58,6 +83,7 @@ cd nlp && .venv\Scripts\python -m unittest test_nlp   # 분해·정렬 테스트
 - **영어 라틴·그리스계 어근 표:** `nlp/targets.py` 의 `LATIN_PREFIXES`(접두사, 자음 앞에서 바뀐 모양 ac-/ap-/col-/im- … 포함), `BOUND_ROOTS`(자유 단어가 아닌 결합형 어근: pare, scribe, ceive, dict …), `EN_STEM_ALT`(어간 변형 script→scribe)에 모아 둔다. `comparison` → com + par + -ison, `description` → de + script + -ion. `-ion`·`-ison`·`-ent`·`-ant` 는 뗀 어간이 접두사+어근 구조일 때만 접미사로 인정해서 `million`·`student` 같은 말은 그대로 둔다. 짧거나 모양이 바뀐 접두사(in-, im-, ap- …)는 어근이 결합형일 때만 써서 `import` 같은 말을 쪼개지 않는다.
 
 ## 분해 사전 (선택): 독일어·영어
+> 분석 서비스는 이 사전 없이도 돌지만, 합성어 판정 서비스(`verify/`)는 이 사전과 `nlp/data/de.parquet` 을 읽는다. `run.bat` 이 처음 한 번 자동으로 만든다(위 ‘다른 컴퓨터에서 처음 실행’).
 합성어 경계는 규칙(CharSplit·빈도)만으로는 드문 말에서 자주 놓친다(정답 표의 어려운 집합에서 약 28%만 맞고 70%는 통째로 남았다). 그래서 **독일어 Wiktionary 어원**에서 만든 사전을 규칙보다 먼저 조회한다. 사전에 없는 말(신조어 등)과 사전 파일이 없는 환경은 지금까지의 규칙으로 처리한다.
 
 ```bash

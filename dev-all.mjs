@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const PY = path.join(ROOT, "nlp", ".venv", "Scripts", "python.exe");
+const PY = path.join(ROOT, "nlp", ".venv", ...(process.platform === "win32" ? ["Scripts", "python.exe"] : ["bin", "python"]));
 const RESTART_MS = 3000;
 const TREE_ENABLED = false; // 단어 트리(/tree)를 잠시 닫아 두는 동안 false. 이미 떠 있는 8001 은 건드리지 않는다
 

@@ -13,11 +13,13 @@
 from __future__ import annotations
 
 import re
+import threading
 import unicodedata
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, HTTPException, Query
 
+import wikt
 from gold_check import check_split, preload
 from verdict import judge, lexicon
 
@@ -25,6 +27,7 @@ from verdict import judge, lexicon
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     preload()  # 정답과 견주는 데 쓰는 사전 · 평가 낱말 목록을 백그라운드에서 미리 불러 둔다 (첫 요청이 기다리지 않게)
+    threading.Thread(target=wikt.available, daemon=True).start()  # 사전 조회 표도 미리 (새 컴퓨터에서는 처음 한 번 만든다: 수십 초)
     yield
 
 

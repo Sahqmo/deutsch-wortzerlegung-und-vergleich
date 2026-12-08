@@ -25,7 +25,9 @@ Generation → Gen + Ration)도 걸러 낼 근거가 없었다. 사전은 이 �
 from __future__ import annotations
 
 import json
+import os
 import re
+import threading
 from functools import lru_cache
 from pathlib import Path
 
@@ -89,24 +91,32 @@ def build() -> dict:
     return {"version": VERSION, "heads": heads, "forms": forms}
 
 
+_LOCK = threading.Lock()
+
+
 @lru_cache(maxsize=1)
 def _table() -> dict | None:
-    if CACHE.exists():
+    # 다른 컴퓨터에서 처음 켜면 캐시가 없어 parquet 에서 표를 만든다(수십 초). 서비스가 켜질 때 미리 만드는 쪽과 첫 요청이 겹쳐도
+    # 한 번만 만들도록 잠그고, 뒤에 온 쪽은 앞쪽이 적어 둔 캐시를 읽는다. 캐시는 임시 파일에 쓴 뒤 바꿔 끼워 반쯤 쓴 파일이 남지 않게 한다.
+    with _LOCK:
+        if CACHE.exists():
+            try:
+                data = json.loads(CACHE.read_text(encoding="utf-8"))
+                if data.get("version") == VERSION:
+                    return data
+            except (OSError, ValueError):
+                pass
+        if not PARQUET.exists():
+            return None
         try:
-            data = json.loads(CACHE.read_text(encoding="utf-8"))
-            if data.get("version") == VERSION:
-                return data
-        except (OSError, ValueError):
-            pass
-    if not PARQUET.exists():
-        return None
-    try:
-        data = build()
-    except Exception:  # noqa: BLE001 — pyarrow 가 없거나 파일이 깨졌으면 조회 없이 간다
-        return None
-    CACHE.parent.mkdir(parents=True, exist_ok=True)
-    CACHE.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return data
+            data = build()
+        except Exception:  # noqa: BLE001 — pyarrow 가 없거나 파일이 깨졌으면 조회 없이 간다
+            return None
+        CACHE.parent.mkdir(parents=True, exist_ok=True)
+        tmp = CACHE.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        os.replace(tmp, CACHE)
+        return data
 
 
 def available() -> bool:
