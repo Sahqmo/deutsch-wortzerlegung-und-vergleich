@@ -1,0 +1,5 @@
+# 평가(run_eval.py · build_dataset.py)와, 판정 서비스의 "사전으로 채점해 보면"(gold_check.py)에 필요하다. 판정 자체는 nlp/requirements.txt 만으로 돈다.
+# 설치: nlp\.venv\Scripts\python.exe -m pip install -r verify\requirements.txt
+spylls==0.1.7   # Hunspell 사전(.aff/.dic)을 읽는 순수 파이썬 구현 (MPL-2.0)
+pyarrow         # nlp/data/de.parquet (독일어판 Wiktionary) 읽기 — nlp 환경에 이미 있다
+numpy           # 부트스트랩 신뢰구간 — nlp 환경에 이미 있다

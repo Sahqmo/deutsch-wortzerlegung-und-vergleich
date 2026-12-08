@@ -1,0 +1,9684 @@
+{
+ "generated": "2026-12-08",
+ "rule": {
+  "params": {
+   "k_prod": 1,
+   "prod_key": "prod",
+   "len_prod": 3,
+   "z_name": 3.0,
+   "len_corpus": 7,
+   "z_corpus": 2.0,
+   "k_head": 1,
+   "len_short": 3,
+   "k_short": 1,
+   "kk": null,
+   "proper": true,
+   "prefix": [
+    "insep",
+    "sep"
+   ],
+   "suffix": true,
+   "lexicon_wins": true,
+   "typo_z": 1.0,
+   "typo_routes": [
+    "scan"
+   ],
+   "typo_tail": true,
+   "hint_z": 2.0,
+   "loan": "strict",
+   "syllable": true
+  },
+  "name": "합성어 어원 K=1 · 이름 Z=3.0 · 말뭉치 7자·2.0 · 핵어 K=1 · 낱말 전체 검사(글자 통계로 찾은 분해만): 3자 이하 요소는 합성어 1개 이상에 쓰임 · 낱말 빈도 검사 없음",
+  "selected_on_dev": "합성어 어원 K=1 · 이름 Z=3.5 · 말뭉치 6자·2.0 · 핵어 K=1"
+ },
+ "data": {
+  "items": {
+   "compound": {
+    "dev": 5845,
+    "test": 12343
+   },
+   "noncompound": {
+    "dev": 1670,
+    "test": 3811
+   },
+   "pseudo": {
+    "dev": 1893,
+    "test": 4107
+   }
+  },
+  "unseen_compounds": {
+   "dev": 2159,
+   "test": 4740
+  }
+ },
+ "matrices": [
+  {
+   "id": "B",
+   "subset": "unseen",
+   "cond": "on",
+   "primary": true,
+   "n": 12658,
+   "tp": 3836,
+   "fp": 146,
+   "fn": 904,
+   "tn": 7772,
+   "metrics": {
+    "precision": 0.9633,
+    "recall": 0.8093,
+    "specificity": 0.9816,
+    "f1": 0.8796,
+    "mcc": 0.8243
+   },
+   "ci": {
+    "precision": [
+     0.9576,
+     0.969
+    ],
+    "recall": [
+     0.7974,
+     0.8204
+    ],
+    "specificity": [
+     0.9785,
+     0.9844
+    ],
+    "f1": [
+     0.8721,
+     0.8864
+    ],
+    "mcc": [
+     0.8144,
+     0.8342
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "subset": "all",
+   "cond": "on",
+   "n": 20261,
+   "tp": 11236,
+   "fp": 146,
+   "fn": 1107,
+   "tn": 7772,
+   "metrics": {
+    "precision": 0.9872,
+    "recall": 0.9103,
+    "specificity": 0.9816,
+    "f1": 0.9472,
+    "mcc": 0.8771
+   },
+   "ci": {
+    "precision": [
+     0.985,
+     0.9892
+    ],
+    "recall": [
+     0.9054,
+     0.9152
+    ],
+    "specificity": [
+     0.9785,
+     0.9845
+    ],
+    "f1": [
+     0.9443,
+     0.9501
+    ],
+    "mcc": [
+     0.8704,
+     0.8835
+    ]
+   }
+  },
+  {
+   "id": "B",
+   "subset": "all",
+   "cond": "off",
+   "n": 20261,
+   "tp": 10403,
+   "fp": 125,
+   "fn": 1940,
+   "tn": 7793,
+   "metrics": {
+    "precision": 0.9881,
+    "recall": 0.8428,
+    "specificity": 0.9842,
+    "f1": 0.9097,
+    "mcc": 0.8077
+   },
+   "ci": {
+    "precision": [
+     0.9859,
+     0.9901
+    ],
+    "recall": [
+     0.8366,
+     0.8499
+    ],
+    "specificity": [
+     0.9814,
+     0.9868
+    ],
+    "f1": [
+     0.9059,
+     0.9139
+    ],
+    "mcc": [
+     0.8004,
+     0.8151
+    ]
+   }
+  },
+  {
+   "id": "A",
+   "subset": "unseen",
+   "cond": "on",
+   "n": 4434,
+   "tp": 3853,
+   "fp": 252,
+   "fn": 156,
+   "tn": 173,
+   "metrics": {
+    "precision": 0.9386,
+    "recall": 0.9611,
+    "specificity": 0.4071,
+    "f1": 0.9497,
+    "mcc": 0.4135
+   },
+   "ci": {
+    "precision": [
+     0.9304,
+     0.9454
+    ],
+    "recall": [
+     0.9554,
+     0.9669
+    ],
+    "specificity": [
+     0.3595,
+     0.4537
+    ],
+    "f1": [
+     0.9452,
+     0.9545
+    ],
+    "mcc": [
+     0.3655,
+     0.459
+    ]
+   },
+   "excluded": 178
+  },
+  {
+   "id": "A",
+   "subset": "all",
+   "cond": "on",
+   "n": 11981,
+   "tp": 11225,
+   "fp": 259,
+   "fn": 313,
+   "tn": 184,
+   "metrics": {
+    "precision": 0.9774,
+    "recall": 0.9729,
+    "specificity": 0.4153,
+    "f1": 0.9752,
+    "mcc": 0.3674
+   },
+   "ci": {
+    "precision": [
+     0.9744,
+     0.98
+    ],
+    "recall": [
+     0.9699,
+     0.9759
+    ],
+    "specificity": [
+     0.37,
+     0.4622
+    ],
+    "f1": [
+     0.9731,
+     0.9772
+    ],
+    "mcc": [
+     0.3254,
+     0.4064
+    ]
+   },
+   "excluded": 212
+  },
+  {
+   "id": "A",
+   "subset": "seen",
+   "cond": "on",
+   "n": 7547,
+   "tp": 7372,
+   "fp": 7,
+   "fn": 157,
+   "tn": 11,
+   "metrics": {
+    "precision": 0.9991,
+    "recall": 0.9791,
+    "specificity": 0.6111,
+    "f1": 0.989,
+    "mcc": 0.1952
+   },
+   "ci": {
+    "precision": [
+     0.9984,
+     0.9997
+    ],
+    "recall": [
+     0.9758,
+     0.9822
+    ],
+    "specificity": [
+     0.3888,
+     0.8421
+    ],
+    "f1": [
+     0.9873,
+     0.9906
+    ],
+    "mcc": [
+     0.109,
+     0.2765
+    ]
+   },
+   "excluded": 34
+  },
+  {
+   "id": "A",
+   "subset": "all",
+   "cond": "off",
+   "n": 11491,
+   "tp": 10355,
+   "fp": 213,
+   "fn": 730,
+   "tn": 193,
+   "metrics": {
+    "precision": 0.9798,
+    "recall": 0.9341,
+    "specificity": 0.4754,
+    "f1": 0.9564,
+    "mcc": 0.2782
+   },
+   "ci": {
+    "precision": [
+     0.9772,
+     0.9826
+    ],
+    "recall": [
+     0.9295,
+     0.9388
+    ],
+    "specificity": [
+     0.4245,
+     0.5239
+    ],
+    "f1": [
+     0.9535,
+     0.9593
+    ],
+    "mcc": [
+     0.2442,
+     0.3108
+    ]
+   },
+   "excluded": 205
+  },
+  {
+   "id": "E",
+   "subset": "unseen",
+   "cond": "on",
+   "n": 9852,
+   "tp": 9307,
+   "fp": 297,
+   "fn": 88,
+   "tn": 160,
+   "metrics": {
+    "precision": 0.9691,
+    "recall": 0.9906,
+    "specificity": 0.3501,
+    "f1": 0.9797,
+    "mcc": 0.4575
+   },
+   "ci": {
+    "precision": [
+     0.9659,
+     0.9724
+    ],
+    "recall": [
+     0.9887,
+     0.9925
+    ],
+    "specificity": [
+     0.3065,
+     0.3936
+    ],
+    "f1": [
+     0.9779,
+     0.9819
+    ],
+    "mcc": [
+     0.4131,
+     0.5041
+    ]
+   },
+   "excluded": 229
+  },
+  {
+   "id": "E",
+   "subset": "all",
+   "cond": "on",
+   "n": 25527,
+   "tp": 24844,
+   "fp": 306,
+   "fn": 207,
+   "tn": 170,
+   "metrics": {
+    "precision": 0.9878,
+    "recall": 0.9917,
+    "specificity": 0.3571,
+    "f1": 0.9898,
+    "mcc": 0.3912
+   },
+   "ci": {
+    "precision": [
+     0.9865,
+     0.9892
+    ],
+    "recall": [
+     0.9906,
+     0.9929
+    ],
+    "specificity": [
+     0.3141,
+     0.4013
+    ],
+    "f1": [
+     0.9889,
+     0.9907
+    ],
+    "mcc": [
+     0.3494,
+     0.4328
+    ]
+   },
+   "excluded": 265
+  }
+ ],
+ "baselines": {
+  "A": [
+   {
+    "name": "판정 넣기 전 (분해가 나오면 모두 합성어로 봄)",
+    "n": 4434,
+    "tp": 4009,
+    "fp": 425,
+    "fn": 0,
+    "tn": 0,
+    "metrics": {
+     "precision": 0.9041,
+     "recall": 1.0,
+     "specificity": 0.0,
+     "f1": 0.9497,
+     "mcc": null
+    },
+    "excluded": 178
+   },
+   {
+    "name": "빈도만 (모든 요소 zipf ≥ 3.0)",
+    "n": 4434,
+    "tp": 3207,
+    "fp": 163,
+    "fn": 802,
+    "tn": 262,
+    "metrics": {
+     "precision": 0.9516,
+     "recall": 0.8,
+     "specificity": 0.6165,
+     "f1": 0.8692,
+     "mcc": 0.2871
+    },
+    "excluded": 178
+   },
+   {
+    "name": "분석기만",
+    "n": 4434,
+    "tp": 3311,
+    "fp": 204,
+    "fn": 698,
+    "tn": 221,
+    "metrics": {
+     "precision": 0.942,
+     "recall": 0.8259,
+     "specificity": 0.52,
+     "f1": 0.8801,
+     "mcc": 0.2512
+    },
+    "excluded": 178
+   },
+   {
+    "name": "분석기 + 합성어",
+    "n": 4434,
+    "tp": 3712,
+    "fp": 248,
+    "fn": 297,
+    "tn": 177,
+    "metrics": {
+     "precision": 0.9374,
+     "recall": 0.9259,
+     "specificity": 0.4165,
+     "f1": 0.9316,
+     "mcc": 0.3262
+    },
+    "excluded": 178
+   },
+   {
+    "name": "분석기 + 합성어 + 이름",
+    "n": 4434,
+    "tp": 3771,
+    "fp": 281,
+    "fn": 238,
+    "tn": 144,
+    "metrics": {
+     "precision": 0.9307,
+     "recall": 0.9406,
+     "specificity": 0.3388,
+     "f1": 0.9356,
+     "mcc": 0.2932
+    },
+    "excluded": 178
+   },
+   {
+    "name": "네 근거 (핵어 검사 없음)",
+    "n": 4434,
+    "tp": 3948,
+    "fp": 287,
+    "fn": 61,
+    "tn": 138,
+    "metrics": {
+     "precision": 0.9322,
+     "recall": 0.9848,
+     "specificity": 0.3247,
+     "f1": 0.9578,
+     "mcc": 0.4401
+    },
+    "excluded": 178
+   },
+   {
+    "name": "네 근거 + 핵어: 분석기 첫 품사만",
+    "n": 4434,
+    "tp": 3838,
+    "fp": 254,
+    "fn": 171,
+    "tn": 171,
+    "metrics": {
+     "precision": 0.9379,
+     "recall": 0.9573,
+     "specificity": 0.4024,
+     "f1": 0.9475,
+     "mcc": 0.3969
+    },
+    "excluded": 178
+   },
+   {
+    "name": "네 근거 + 핵어: 분석기의 명사 읽기까지",
+    "n": 4434,
+    "tp": 3886,
+    "fp": 268,
+    "fn": 123,
+    "tn": 157,
+    "metrics": {
+     "precision": 0.9355,
+     "recall": 0.9693,
+     "specificity": 0.3694,
+     "f1": 0.9521,
+     "mcc": 0.41
+    },
+    "excluded": 178
+   },
+   {
+    "name": "낱말 전체 검사 넣기 전 (요소 검사만: 네 근거 + 핵어 세 근거)",
+    "n": 4434,
+    "tp": 3935,
+    "fp": 271,
+    "fn": 74,
+    "tn": 154,
+    "metrics": {
+     "precision": 0.9356,
+     "recall": 0.9815,
+     "specificity": 0.3624,
+     "f1": 0.958,
+     "mcc": 0.4584
+    },
+    "excluded": 178
+   },
+   {
+    "name": "페이지의 판정 (요소 검사 + 낱말 전체 검사)",
+    "n": 4434,
+    "tp": 3853,
+    "fp": 252,
+    "fn": 156,
+    "tn": 173,
+    "metrics": {
+     "precision": 0.9386,
+     "recall": 0.9611,
+     "specificity": 0.4071,
+     "f1": 0.9497,
+     "mcc": 0.4135
+    },
+    "excluded": 178
+   }
+  ],
+  "B": [
+   {
+    "name": "페이지의 판정",
+    "n": 12658,
+    "tp": 3836,
+    "fp": 146,
+    "fn": 904,
+    "tn": 7772,
+    "metrics": {
+     "precision": 0.9633,
+     "recall": 0.8093,
+     "specificity": 0.9816,
+     "f1": 0.8796,
+     "mcc": 0.8243
+    }
+   },
+   {
+    "name": "낱말 전체 검사 넣기 전 (요소 검사만: 네 근거 + 핵어 세 근거)",
+    "n": 12658,
+    "tp": 2924,
+    "fp": 158,
+    "fn": 1816,
+    "tn": 7760,
+    "metrics": {
+     "precision": 0.9487,
+     "recall": 0.6169,
+     "specificity": 0.98,
+     "f1": 0.7476,
+     "mcc": 0.6731
+    }
+   },
+   {
+    "name": "판정 넣기 전 (분해기가 분해를 내면 모두 합성어로 봄)",
+    "n": 12658,
+    "tp": 3009,
+    "fp": 374,
+    "fn": 1731,
+    "tn": 7544,
+    "metrics": {
+     "precision": 0.8894,
+     "recall": 0.6348,
+     "specificity": 0.9528,
+     "f1": 0.7409,
+     "mcc": 0.6426
+    }
+   },
+   {
+    "name": "3단계 판정 (나눌 자리 찾기 넣기 전)",
+    "n": 12658,
+    "tp": 2869,
+    "fp": 90,
+    "fn": 1871,
+    "tn": 7828,
+    "metrics": {
+     "precision": 0.9696,
+     "recall": 0.6053,
+     "specificity": 0.9886,
+     "f1": 0.7453,
+     "mcc": 0.6792
+    }
+   },
+   {
+    "name": "4단계 판정 (철자 검사 넣기 전)",
+    "n": 12658,
+    "tp": 3860,
+    "fp": 328,
+    "fn": 880,
+    "tn": 7590,
+    "metrics": {
+     "precision": 0.9217,
+     "recall": 0.8143,
+     "specificity": 0.9586,
+     "f1": 0.8647,
+     "mcc": 0.795
+    }
+   },
+   {
+    "name": "5단계 판정 (사전 조회 넣기 전)",
+    "n": 12658,
+    "tp": 3839,
+    "fp": 189,
+    "fn": 901,
+    "tn": 7729,
+    "metrics": {
+     "precision": 0.9531,
+     "recall": 0.8099,
+     "specificity": 0.9761,
+     "f1": 0.8757,
+     "mcc": 0.8168
+    }
+   },
+   {
+    "name": "빈도만 (모든 요소 zipf ≥ 3.0)",
+    "n": 12658,
+    "tp": 2680,
+    "fp": 306,
+    "fn": 2060,
+    "tn": 7612,
+    "metrics": {
+     "precision": 0.8975,
+     "recall": 0.5654,
+     "specificity": 0.9614,
+     "f1": 0.6938,
+     "mcc": 0.6005
+    }
+   },
+   {
+    "name": "CharSplit 단독 (점수 ≥ 0)",
+    "n": 12658,
+    "tp": 3648,
+    "fp": 1057,
+    "fn": 1092,
+    "tn": 6861,
+    "metrics": {
+     "precision": 0.7753,
+     "recall": 0.7696,
+     "specificity": 0.8665,
+     "f1": 0.7725,
+     "mcc": 0.6371
+    }
+   },
+   {
+    "name": "CharSplit 단독 (점수 ≥ 0.4, dev 에서 정함)",
+    "n": 12658,
+    "tp": 3442,
+    "fp": 607,
+    "fn": 1298,
+    "tn": 7311,
+    "metrics": {
+     "precision": 0.8501,
+     "recall": 0.7262,
+     "specificity": 0.9233,
+     "f1": 0.7833,
+     "mcc": 0.6739
+    }
+   },
+   {
+    "name": "HanTa 단독 (내용 형태소 2개 이상)",
+    "n": 12658,
+    "tp": 2886,
+    "fp": 127,
+    "fn": 1854,
+    "tn": 7791,
+    "metrics": {
+     "precision": 0.9578,
+     "recall": 0.6089,
+     "specificity": 0.984,
+     "f1": 0.7445,
+     "mcc": 0.6737
+    }
+   },
+   {
+    "name": "페이지의 판정, 합성어 사전 끔",
+    "n": 12658,
+    "tp": 3493,
+    "fp": 125,
+    "fn": 1247,
+    "tn": 7793,
+    "metrics": {
+     "precision": 0.9655,
+     "recall": 0.7369,
+     "specificity": 0.9842,
+     "f1": 0.8358,
+     "mcc": 0.7725
+    }
+   }
+  ]
+ },
+ "versus": {
+  "hanta": {
+   "differ": 1293,
+   "only_a_right": 1112,
+   "only_b_right": 181,
+   "precision": {
+    "delta": 0.0055,
+    "ci": [
+     -0.0017,
+     0.0129
+    ]
+   },
+   "recall": {
+    "delta": 0.2004,
+    "ci": [
+     0.1871,
+     0.2133
+    ]
+   },
+   "specificity": {
+    "delta": -0.0024,
+    "ci": [
+     -0.0055,
+     0.0009
+    ]
+   },
+   "f1": {
+    "delta": 0.1351,
+    "ci": [
+     0.1252,
+     0.1445
+    ]
+   },
+   "mcc": {
+    "delta": 0.1506,
+    "ci": [
+     0.1396,
+     0.1616
+    ]
+   }
+  },
+  "charsplit": {
+   "differ": 1881,
+   "only_a_right": 1368,
+   "only_b_right": 513,
+   "precision": {
+    "delta": 0.1132,
+    "ci": [
+     0.1024,
+     0.1238
+    ]
+   },
+   "recall": {
+    "delta": 0.0831,
+    "ci": [
+     0.0686,
+     0.0973
+    ]
+   },
+   "specificity": {
+    "delta": 0.0582,
+    "ci": [
+     0.0522,
+     0.0643
+    ]
+   },
+   "f1": {
+    "delta": 0.0964,
+    "ci": [
+     0.0859,
+     0.1064
+    ]
+   },
+   "mcc": {
+    "delta": 0.1503,
+    "ci": [
+     0.1358,
+     0.1652
+    ]
+   }
+  }
+ },
+ "cross": {
+  "compound": {
+   "ok": 3836,
+   "bad": 229,
+   "none": 675
+  },
+  "noncompound": {
+   "ok": 98,
+   "bad": 1884,
+   "none": 1829
+  },
+  "pseudo": {
+   "ok": 48,
+   "bad": 176,
+   "none": 3883
+  }
+ },
+ "reasons": {
+  "compound": {
+   "derived": 29,
+   "element": 65,
+   "head": 18,
+   "loan": 3,
+   "ok": 3836,
+   "prefix": 60,
+   "proper": 33,
+   "short": 18,
+   "simplex": 173,
+   "suffix": 9,
+   "syllable": 2,
+   "typo": 21,
+   "unknown": 473
+  },
+  "noncompound": {
+   "derived": 173,
+   "element": 94,
+   "head": 10,
+   "loan": 701,
+   "ok": 98,
+   "prefix": 339,
+   "proper": 162,
+   "short": 26,
+   "simplex": 1641,
+   "suffix": 541,
+   "syllable": 10,
+   "typo": 1,
+   "unknown": 15
+  },
+  "pseudo": {
+   "derived": 2,
+   "element": 34,
+   "head": 2,
+   "ok": 48,
+   "prefix": 1,
+   "short": 1,
+   "typo": 138,
+   "unknown": 3881
+  }
+ },
+ "misses": {
+  "split": 675,
+  "judge": 229,
+  "whole": 18,
+  "split_by": {
+   "derived": 29,
+   "simplex": 173,
+   "unknown": 473
+  },
+  "judge_by": {
+   "element": 65,
+   "head": 18,
+   "loan": 3,
+   "prefix": 60,
+   "proper": 33,
+   "short": 18,
+   "suffix": 9,
+   "syllable": 2,
+   "typo": 21
+  }
+ },
+ "stage2": {
+  "rule": "낱말 전체 검사(글자 통계로 찾은 분해만): 3자 이하 요소는 합성어 1개 이상에 쓰임 · 낱말 빈도 검사 없음",
+  "params": {
+   "len_short": 3,
+   "k_short": 1,
+   "kk": null
+  },
+  "test": {
+   "before": {
+    "n": 12658,
+    "tp": 2924,
+    "fp": 158,
+    "fn": 1816,
+    "tn": 7760,
+    "metrics": {
+     "precision": 0.9487,
+     "recall": 0.6169,
+     "specificity": 0.98,
+     "f1": 0.7476,
+     "mcc": 0.6731
+    },
+    "ci": {
+     "precision": [
+      0.9411,
+      0.956
+     ],
+     "recall": [
+      0.6025,
+      0.6303
+     ],
+     "specificity": [
+      0.9769,
+      0.983
+     ],
+     "f1": [
+      0.7361,
+      0.7579
+     ],
+     "mcc": [
+      0.6607,
+      0.6843
+     ]
+    }
+   },
+   "after": {
+    "n": 12658,
+    "tp": 2905,
+    "fp": 108,
+    "fn": 1835,
+    "tn": 7810,
+    "metrics": {
+     "precision": 0.9642,
+     "recall": 0.6129,
+     "specificity": 0.9864,
+     "f1": 0.7494,
+     "mcc": 0.681
+    },
+    "ci": {
+     "precision": [
+      0.9574,
+      0.9708
+     ],
+     "recall": [
+      0.5987,
+      0.6261
+     ],
+     "specificity": [
+      0.9837,
+      0.989
+     ],
+     "f1": [
+      0.7382,
+      0.7594
+     ],
+     "mcc": [
+      0.6694,
+      0.6924
+     ]
+    }
+   },
+   "diff": {
+    "precision": {
+     "delta": 0.0154,
+     "ci": [
+      0.0112,
+      0.0198
+     ]
+    },
+    "recall": {
+     "delta": -0.004,
+     "ci": [
+      -0.006,
+      -0.0024
+     ]
+    },
+    "specificity": {
+     "delta": 0.0063,
+     "ci": [
+      0.0046,
+      0.0081
+     ]
+    },
+    "f1": {
+     "delta": 0.0018,
+     "ci": [
+      -0.0002,
+      0.0035
+     ]
+    },
+    "mcc": {
+     "delta": 0.0078,
+     "ci": [
+      0.0046,
+      0.0111
+     ]
+    }
+   },
+   "moved": {
+    "short": {
+     "compound": 19,
+     "noncompound": 49,
+     "pseudo": 1
+    },
+    "frequent": {
+     "compound": 14,
+     "noncompound": 17,
+     "pseudo": 0
+    }
+   },
+   "plus": {
+    "n": 12658,
+    "tp": 2891,
+    "fp": 91,
+    "fn": 1849,
+    "tn": 7827,
+    "metrics": {
+     "precision": 0.9695,
+     "recall": 0.6099,
+     "specificity": 0.9885,
+     "f1": 0.7488,
+     "mcc": 0.6825
+    },
+    "ci": {
+     "precision": [
+      0.9634,
+      0.9752
+     ],
+     "recall": [
+      0.5964,
+      0.6231
+     ],
+     "specificity": [
+      0.9862,
+      0.9907
+     ],
+     "f1": [
+      0.7382,
+      0.7589
+     ],
+     "mcc": [
+      0.6714,
+      0.6939
+     ]
+    }
+   },
+   "plus_diff": {
+    "differ": 31,
+    "only_a_right": 17,
+    "only_b_right": 14,
+    "precision": {
+     "delta": 0.0053,
+     "ci": [
+      0.003,
+      0.0083
+     ]
+    },
+    "recall": {
+     "delta": -0.003,
+     "ci": [
+      -0.0047,
+      -0.0017
+     ]
+    },
+    "specificity": {
+     "delta": 0.0021,
+     "ci": [
+      0.0012,
+      0.0033
+     ]
+    },
+    "f1": {
+     "delta": -0.0006,
+     "ci": [
+      -0.002,
+      0.0007
+     ]
+    },
+    "mcc": {
+     "delta": 0.0015,
+     "ci": [
+      -0.0006,
+      0.0037
+     ]
+    }
+   },
+   "only": {
+    "short": {
+     "n": 12658,
+     "tp": 2905,
+     "fp": 108,
+     "fn": 1835,
+     "tn": 7810,
+     "metrics": {
+      "precision": 0.9642,
+      "recall": 0.6129,
+      "specificity": 0.9864,
+      "f1": 0.7494,
+      "mcc": 0.681
+     }
+    },
+    "frequent": {
+     "n": 12658,
+     "tp": 2910,
+     "fp": 129,
+     "fn": 1830,
+     "tn": 7789,
+     "metrics": {
+      "precision": 0.9576,
+      "recall": 0.6139,
+      "specificity": 0.9837,
+      "f1": 0.7482,
+      "mcc": 0.6772
+     }
+    }
+   },
+   "routes": {
+    "lexicon": [
+     0,
+     0
+    ],
+    "analyzer": [
+     2114,
+     31
+    ],
+    "stats": [
+     810,
+     127
+    ]
+   }
+  },
+  "dev": {
+   "before": {
+    "n": 5722,
+    "tp": 1271,
+    "fp": 78,
+    "fn": 888,
+    "tn": 3485,
+    "metrics": {
+     "precision": 0.9422,
+     "recall": 0.5887,
+     "specificity": 0.9781,
+     "f1": 0.7246,
+     "mcc": 0.6473
+    },
+    "ci": {
+     "precision": [
+      0.9288,
+      0.9536
+     ],
+     "recall": [
+      0.5677,
+      0.6089
+     ],
+     "specificity": [
+      0.973,
+      0.9825
+     ],
+     "f1": [
+      0.7079,
+      0.7402
+     ],
+     "mcc": [
+      0.6299,
+      0.6643
+     ]
+    }
+   },
+   "after": {
+    "n": 5722,
+    "tp": 1269,
+    "fp": 55,
+    "fn": 890,
+    "tn": 3508,
+    "metrics": {
+     "precision": 0.9585,
+     "recall": 0.5878,
+     "specificity": 0.9846,
+     "f1": 0.7287,
+     "mcc": 0.6578
+    },
+    "ci": {
+     "precision": [
+      0.9476,
+      0.9693
+     ],
+     "recall": [
+      0.5669,
+      0.6072
+     ],
+     "specificity": [
+      0.9804,
+      0.9885
+     ],
+     "f1": [
+      0.712,
+      0.7443
+     ],
+     "mcc": [
+      0.6404,
+      0.6758
+     ]
+    }
+   },
+   "diff": {
+    "precision": {
+     "delta": 0.0163,
+     "ci": [
+      0.01,
+      0.0236
+     ]
+    },
+    "recall": {
+     "delta": -0.0009,
+     "ci": [
+      -0.0023,
+      0.0
+     ]
+    },
+    "specificity": {
+     "delta": 0.0065,
+     "ci": [
+      0.004,
+      0.0093
+     ]
+    },
+    "f1": {
+     "delta": 0.0041,
+     "ci": [
+      0.002,
+      0.0064
+     ]
+    },
+    "mcc": {
+     "delta": 0.0106,
+     "ci": [
+      0.0062,
+      0.0157
+     ]
+    }
+   },
+   "moved": {
+    "short": {
+     "compound": 2,
+     "noncompound": 23,
+     "pseudo": 0
+    },
+    "frequent": {
+     "compound": 0,
+     "noncompound": 6,
+     "pseudo": 0
+    }
+   },
+   "plus": {
+    "n": 5722,
+    "tp": 1269,
+    "fp": 49,
+    "fn": 890,
+    "tn": 3514,
+    "metrics": {
+     "precision": 0.9628,
+     "recall": 0.5878,
+     "specificity": 0.9862,
+     "f1": 0.7299,
+     "mcc": 0.6608
+    },
+    "ci": {
+     "precision": [
+      0.9529,
+      0.9729
+     ],
+     "recall": [
+      0.5667,
+      0.6076
+     ],
+     "specificity": [
+      0.9826,
+      0.99
+     ],
+     "f1": [
+      0.7134,
+      0.7458
+     ],
+     "mcc": [
+      0.6444,
+      0.6788
+     ]
+    }
+   },
+   "plus_diff": {
+    "differ": 6,
+    "only_a_right": 6,
+    "only_b_right": 0,
+    "precision": {
+     "delta": 0.0044,
+     "ci": [
+      0.0014,
+      0.0082
+     ]
+    },
+    "recall": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "specificity": {
+     "delta": 0.0017,
+     "ci": [
+      0.0006,
+      0.0032
+     ]
+    },
+    "f1": {
+     "delta": 0.0013,
+     "ci": [
+      0.0004,
+      0.0024
+     ]
+    },
+    "mcc": {
+     "delta": 0.003,
+     "ci": [
+      0.001,
+      0.0055
+     ]
+    }
+   },
+   "only": {
+    "short": {
+     "n": 5722,
+     "tp": 1269,
+     "fp": 55,
+     "fn": 890,
+     "tn": 3508,
+     "metrics": {
+      "precision": 0.9585,
+      "recall": 0.5878,
+      "specificity": 0.9846,
+      "f1": 0.7287,
+      "mcc": 0.6578
+     }
+    },
+    "frequent": {
+     "n": 5722,
+     "tp": 1271,
+     "fp": 68,
+     "fn": 888,
+     "tn": 3495,
+     "metrics": {
+      "precision": 0.9492,
+      "recall": 0.5887,
+      "specificity": 0.9809,
+      "f1": 0.7267,
+      "mcc": 0.6521
+     }
+    }
+   },
+   "routes": {
+    "lexicon": [
+     0,
+     0
+    ],
+    "analyzer": [
+     966,
+     13
+    ],
+    "stats": [
+     305,
+     65
+    ]
+   }
+  }
+ },
+ "stage3": {
+  "params": {
+   "proper": true,
+   "prefix": [
+    "insep",
+    "sep"
+   ],
+   "suffix": true,
+   "lexicon_wins": true
+  },
+  "test": {
+   "before": {
+    "n": 12658,
+    "tp": 2905,
+    "fp": 108,
+    "fn": 1835,
+    "tn": 7810,
+    "metrics": {
+     "precision": 0.9642,
+     "recall": 0.6129,
+     "specificity": 0.9864,
+     "f1": 0.7494,
+     "mcc": 0.681
+    },
+    "ci": {
+     "precision": [
+      0.9574,
+      0.9708
+     ],
+     "recall": [
+      0.5987,
+      0.6261
+     ],
+     "specificity": [
+      0.9837,
+      0.989
+     ],
+     "f1": [
+      0.7382,
+      0.7594
+     ],
+     "mcc": [
+      0.6694,
+      0.6924
+     ]
+    }
+   },
+   "after": {
+    "n": 12658,
+    "tp": 2869,
+    "fp": 90,
+    "fn": 1871,
+    "tn": 7828,
+    "metrics": {
+     "precision": 0.9696,
+     "recall": 0.6053,
+     "specificity": 0.9886,
+     "f1": 0.7453,
+     "mcc": 0.6792
+    },
+    "ci": {
+     "precision": [
+      0.9635,
+      0.9754
+     ],
+     "recall": [
+      0.5912,
+      0.619
+     ],
+     "specificity": [
+      0.9863,
+      0.9908
+     ],
+     "f1": [
+      0.7337,
+      0.7557
+     ],
+     "mcc": [
+      0.6678,
+      0.691
+     ]
+    }
+   },
+   "diff": {
+    "differ": 54,
+    "only_a_right": 18,
+    "only_b_right": 36,
+    "precision": {
+     "delta": 0.0054,
+     "ci": [
+      0.0029,
+      0.0081
+     ]
+    },
+    "recall": {
+     "delta": -0.0076,
+     "ci": [
+      -0.0101,
+      -0.0053
+     ]
+    },
+    "specificity": {
+     "delta": 0.0023,
+     "ci": [
+      0.0013,
+      0.0033
+     ]
+    },
+    "f1": {
+     "delta": -0.0041,
+     "ci": [
+      -0.0061,
+      -0.0021
+     ]
+    },
+    "mcc": {
+     "delta": -0.0018,
+     "ci": [
+      -0.0044,
+      0.0007
+     ]
+    }
+   },
+   "only": {
+    "proper": {
+     "n": 12658,
+     "tp": 2878,
+     "fp": 106,
+     "fn": 1862,
+     "tn": 7812,
+     "metrics": {
+      "precision": 0.9645,
+      "recall": 0.6072,
+      "specificity": 0.9866,
+      "f1": 0.7452,
+      "mcc": 0.6771
+     },
+     "diff": {
+      "differ": 29,
+      "only_a_right": 2,
+      "only_b_right": 27,
+      "precision": {
+       "delta": 0.0003,
+       "ci": [
+        -0.0004,
+        0.0013
+       ]
+      },
+      "recall": {
+       "delta": -0.0057,
+       "ci": [
+        -0.0079,
+        -0.0036
+       ]
+      },
+      "specificity": {
+       "delta": 0.0003,
+       "ci": [
+        0.0,
+        0.0006
+       ]
+      },
+      "f1": {
+       "delta": -0.0042,
+       "ci": [
+        -0.0059,
+        -0.0026
+       ]
+      },
+      "mcc": {
+       "delta": -0.0039,
+       "ci": [
+        -0.0057,
+        -0.0022
+       ]
+      }
+     },
+     "moved": {
+      "compound": 27,
+      "noncompound": 2,
+      "pseudo": 0
+     }
+    },
+    "prefix_insep": {
+     "n": 12658,
+     "tp": 2904,
+     "fp": 105,
+     "fn": 1836,
+     "tn": 7813,
+     "metrics": {
+      "precision": 0.9651,
+      "recall": 0.6127,
+      "specificity": 0.9867,
+      "f1": 0.7495,
+      "mcc": 0.6815
+     },
+     "diff": {
+      "differ": 4,
+      "only_a_right": 3,
+      "only_b_right": 1,
+      "precision": {
+       "delta": 0.0009,
+       "ci": [
+        -0.0,
+        0.0022
+       ]
+      },
+      "recall": {
+       "delta": -0.0002,
+       "ci": [
+        -0.0006,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0004,
+       "ci": [
+        0.0,
+        0.0009
+       ]
+      },
+      "f1": {
+       "delta": 0.0001,
+       "ci": [
+        -0.0004,
+        0.0006
+       ]
+      },
+      "mcc": {
+       "delta": 0.0005,
+       "ci": [
+        -0.0002,
+        0.0014
+       ]
+      }
+     },
+     "moved": {
+      "compound": 1,
+      "noncompound": 3,
+      "pseudo": 0
+     }
+    },
+    "prefix": {
+     "n": 12658,
+     "tp": 2895,
+     "fp": 99,
+     "fn": 1845,
+     "tn": 7819,
+     "metrics": {
+      "precision": 0.9669,
+      "recall": 0.6108,
+      "specificity": 0.9875,
+      "f1": 0.7486,
+      "mcc": 0.6814
+     },
+     "diff": {
+      "differ": 19,
+      "only_a_right": 9,
+      "only_b_right": 10,
+      "precision": {
+       "delta": 0.0028,
+       "ci": [
+        0.0011,
+        0.0047
+       ]
+      },
+      "recall": {
+       "delta": -0.0021,
+       "ci": [
+        -0.0034,
+        -0.0008
+       ]
+      },
+      "specificity": {
+       "delta": 0.0011,
+       "ci": [
+        0.0005,
+        0.0019
+       ]
+      },
+      "f1": {
+       "delta": -0.0007,
+       "ci": [
+        -0.0019,
+        0.0003
+       ]
+      },
+      "mcc": {
+       "delta": 0.0004,
+       "ci": [
+        -0.0012,
+        0.002
+       ]
+      }
+     },
+     "moved": {
+      "compound": 10,
+      "noncompound": 9,
+      "pseudo": 0
+     }
+    },
+    "suffix": {
+     "n": 12658,
+     "tp": 2905,
+     "fp": 101,
+     "fn": 1835,
+     "tn": 7817,
+     "metrics": {
+      "precision": 0.9664,
+      "recall": 0.6129,
+      "specificity": 0.9872,
+      "f1": 0.7501,
+      "mcc": 0.6825
+     },
+     "diff": {
+      "differ": 7,
+      "only_a_right": 7,
+      "only_b_right": 0,
+      "precision": {
+       "delta": 0.0022,
+       "ci": [
+        0.0006,
+        0.0042
+       ]
+      },
+      "recall": {
+       "delta": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0009,
+       "ci": [
+        0.0003,
+        0.0016
+       ]
+      },
+      "f1": {
+       "delta": 0.0007,
+       "ci": [
+        0.0002,
+        0.0013
+       ]
+      },
+      "mcc": {
+       "delta": 0.0016,
+       "ci": [
+        0.0004,
+        0.0029
+       ]
+      }
+     },
+     "moved": {
+      "compound": 0,
+      "noncompound": 7,
+      "pseudo": 0
+     }
+    },
+    "all": {
+     "n": 12658,
+     "tp": 2869,
+     "fp": 90,
+     "fn": 1871,
+     "tn": 7828,
+     "metrics": {
+      "precision": 0.9696,
+      "recall": 0.6053,
+      "specificity": 0.9886,
+      "f1": 0.7453,
+      "mcc": 0.6792
+     },
+     "diff": {
+      "differ": 54,
+      "only_a_right": 18,
+      "only_b_right": 36,
+      "precision": {
+       "delta": 0.0054,
+       "ci": [
+        0.0028,
+        0.0081
+       ]
+      },
+      "recall": {
+       "delta": -0.0076,
+       "ci": [
+        -0.0101,
+        -0.0053
+       ]
+      },
+      "specificity": {
+       "delta": 0.0023,
+       "ci": [
+        0.0013,
+        0.0033
+       ]
+      },
+      "f1": {
+       "delta": -0.0041,
+       "ci": [
+        -0.0062,
+        -0.0021
+       ]
+      },
+      "mcc": {
+       "delta": -0.0018,
+       "ci": [
+        -0.0044,
+        0.0007
+       ]
+      }
+     },
+     "moved": {
+      "compound": 36,
+      "noncompound": 18,
+      "pseudo": 0
+     }
+    }
+   },
+   "flagged": {
+    "proper": {
+     "compound": 33,
+     "noncompound": 162,
+     "pseudo": 0
+    },
+    "prefix": {
+     "compound": 61,
+     "noncompound": 342,
+     "pseudo": 1
+    },
+    "suffix": {
+     "compound": 9,
+     "noncompound": 559,
+     "pseudo": 0
+    }
+   },
+   "kept_by_lexicon": {
+    "compound": 8,
+    "noncompound": 0,
+    "pseudo": 0
+   },
+   "examples": {
+    "fixed": [
+     {
+      "word": "England",
+      "cls": "noncompound",
+      "split": "Eng + Land",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Besteck",
+      "cls": "noncompound",
+      "split": "Best + Eck",
+      "reason": "prefix",
+      "detail": "be- + steck"
+     },
+     {
+      "word": "Niederlage",
+      "cls": "noncompound",
+      "split": "Nieder + Lage",
+      "reason": "prefix",
+      "detail": "nieder- + lage"
+     },
+     {
+      "word": "Darstellung",
+      "cls": "noncompound",
+      "split": "Dar + Stellung",
+      "reason": "suffix",
+      "detail": "darstellen + -ung"
+     },
+     {
+      "word": "Neuprägung",
+      "cls": "noncompound",
+      "split": "Neu + Prägung",
+      "reason": "suffix",
+      "detail": "neuprägen + -ung"
+     },
+     {
+      "word": "Fortpflanzung",
+      "cls": "noncompound",
+      "split": "Fort + Pflanzung",
+      "reason": "prefix",
+      "detail": "fort- + pflanzung"
+     },
+     {
+      "word": "Heiliger",
+      "cls": "noncompound",
+      "split": "Heil + Iger",
+      "reason": "suffix",
+      "detail": "heilig + -er"
+     },
+     {
+      "word": "Fernseher",
+      "cls": "noncompound",
+      "split": "Fern + Seher",
+      "reason": "suffix",
+      "detail": "fernseh + -er"
+     },
+     {
+      "word": "Angelsächsisch",
+      "cls": "noncompound",
+      "split": "Angel + Sächsisch",
+      "reason": "prefix",
+      "detail": "an- + gelsächsischen"
+     },
+     {
+      "word": "Voraussetzung",
+      "cls": "noncompound",
+      "split": "Voraus + Setzung",
+      "reason": "prefix",
+      "detail": "vor- + aussetzung"
+     },
+     {
+      "word": "Gründung",
+      "cls": "noncompound",
+      "split": "Grün + Dung",
+      "reason": "suffix",
+      "detail": "gründ + -ung"
+     },
+     {
+      "word": "Verbrauch",
+      "cls": "noncompound",
+      "split": "Verb + Rauch",
+      "reason": "prefix",
+      "detail": "ver- + brauch"
+     },
+     {
+      "word": "Niederschlag",
+      "cls": "noncompound",
+      "split": "Nieder + Schlag",
+      "reason": "prefix",
+      "detail": "nieder- + schlag"
+     },
+     {
+      "word": "Abtreibung",
+      "cls": "noncompound",
+      "split": "Abt + Reibung",
+      "reason": "suffix",
+      "detail": "abtreiben + -ung"
+     }
+    ],
+    "lost": [
+     {
+      "word": "Südkorea",
+      "cls": "compound",
+      "split": "Süd + Korea",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südasien",
+      "cls": "compound",
+      "split": "Süd + Asien",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südfrankreich",
+      "cls": "compound",
+      "split": "Süd + Frank + Reich",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Auerbach",
+      "cls": "compound",
+      "split": "Auer + Bach",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Wiedereinführung",
+      "cls": "compound",
+      "split": "Wiederein + Führung",
+      "reason": "prefix",
+      "detail": "wieder- + einführung"
+     },
+     {
+      "word": "Wiederherstellung",
+      "cls": "compound",
+      "split": "Wiederher + Stellung",
+      "reason": "prefix",
+      "detail": "wieder- + herstellung"
+     },
+     {
+      "word": "Rheinland",
+      "cls": "compound",
+      "split": "Rhein + Land",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Niederlande",
+      "cls": "compound",
+      "split": "Nieder + Lande",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Europarat",
+      "cls": "compound",
+      "split": "Europa + Rat",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Schweinfurt",
+      "cls": "compound",
+      "split": "Schwein + Furt",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Bremerhaven",
+      "cls": "compound",
+      "split": "Bremer + Haven",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Niederland",
+      "cls": "compound",
+      "split": "Nieder + Land",
+      "reason": "prefix",
+      "detail": "nieder- + land"
+     },
+     {
+      "word": "Frankreich",
+      "cls": "compound",
+      "split": "Frank + Reich",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Talweg",
+      "cls": "compound",
+      "split": "Tal + Weg",
+      "reason": "proper",
+      "detail": "고유명사"
+     }
+    ],
+    "lost_all": [
+     {
+      "word": "Auerbach",
+      "cls": "compound",
+      "split": "Auer + Bach",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Baumgartner",
+      "cls": "compound",
+      "split": "Baum + Gartner",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Bremerhaven",
+      "cls": "compound",
+      "split": "Bremer + Haven",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Europarat",
+      "cls": "compound",
+      "split": "Europa + Rat",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Fortbestand",
+      "cls": "compound",
+      "split": "Fort + Bestand",
+      "reason": "prefix",
+      "detail": "fort- + Bestand"
+     },
+     {
+      "word": "Frankreich",
+      "cls": "compound",
+      "split": "Frank + Reich",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Friedmann",
+      "cls": "compound",
+      "split": "Fried + Mann",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Gazastreifen",
+      "cls": "compound",
+      "split": "Gaza + Streifen",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Gebefall",
+      "cls": "compound",
+      "split": "Gebe + Fall",
+      "reason": "prefix",
+      "detail": "ge- + befall"
+     },
+     {
+      "word": "Genschere",
+      "cls": "compound",
+      "split": "Gen + Schere",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Hinterkante",
+      "cls": "compound",
+      "split": "Hinter + Kante",
+      "reason": "prefix",
+      "detail": "hinter- + kante"
+     },
+     {
+      "word": "Hinterkopf",
+      "cls": "compound",
+      "split": "Hinter + Kopf",
+      "reason": "prefix",
+      "detail": "hinter- + kopf"
+     },
+     {
+      "word": "Hinterstube",
+      "cls": "compound",
+      "split": "Hinter + Stube",
+      "reason": "prefix",
+      "detail": "hinter- + stube"
+     },
+     {
+      "word": "Hochrhein",
+      "cls": "compound",
+      "split": "Hoch + Rhein",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Kaiserslautern",
+      "cls": "compound",
+      "split": "Kaiser·s· + Lautern",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Ludwigshafen",
+      "cls": "compound",
+      "split": "Ludwig·s· + Hafen",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Mönchengladbach",
+      "cls": "compound",
+      "split": "Mönch·en· + Gladbach",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Niederland",
+      "cls": "compound",
+      "split": "Nieder + Land",
+      "reason": "prefix",
+      "detail": "nieder- + land"
+     },
+     {
+      "word": "Niederlande",
+      "cls": "compound",
+      "split": "Nieder + Lande",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Niederrhein",
+      "cls": "compound",
+      "split": "Nieder + Rhein",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Rheinland",
+      "cls": "compound",
+      "split": "Rhein + Land",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Ruhrgebiet",
+      "cls": "compound",
+      "split": "Ruhr + Gebiet",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Saarland",
+      "cls": "compound",
+      "split": "Saar + Land",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Schottland",
+      "cls": "compound",
+      "split": "Schott + Land",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Schwarzkopf",
+      "cls": "compound",
+      "split": "Schwarz + Kopf",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Schweinfurt",
+      "cls": "compound",
+      "split": "Schwein + Furt",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südasien",
+      "cls": "compound",
+      "split": "Süd + Asien",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Süddeutschland",
+      "cls": "compound",
+      "split": "Süd + Deutsch + Land",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südfrankreich",
+      "cls": "compound",
+      "split": "Süd + Frank + Reich",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südkorea",
+      "cls": "compound",
+      "split": "Süd + Korea",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südtirol",
+      "cls": "compound",
+      "split": "Süd + Tirol",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Talweg",
+      "cls": "compound",
+      "split": "Tal + Weg",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Teichmüller",
+      "cls": "compound",
+      "split": "Teich + Müller",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Vorbeiflug",
+      "cls": "compound",
+      "split": "Vorbei + Flug",
+      "reason": "prefix",
+      "detail": "vorbei- + flug"
+     },
+     {
+      "word": "Wiedereinführung",
+      "cls": "compound",
+      "split": "Wiederein + Führung",
+      "reason": "prefix",
+      "detail": "wieder- + einführung"
+     },
+     {
+      "word": "Wiederherstellung",
+      "cls": "compound",
+      "split": "Wiederher + Stellung",
+      "reason": "prefix",
+      "detail": "wieder- + herstellung"
+     }
+    ]
+   }
+  },
+  "dev": {
+   "before": {
+    "n": 5722,
+    "tp": 1269,
+    "fp": 55,
+    "fn": 890,
+    "tn": 3508,
+    "metrics": {
+     "precision": 0.9585,
+     "recall": 0.5878,
+     "specificity": 0.9846,
+     "f1": 0.7287,
+     "mcc": 0.6578
+    },
+    "ci": {
+     "precision": [
+      0.9476,
+      0.9693
+     ],
+     "recall": [
+      0.5669,
+      0.6072
+     ],
+     "specificity": [
+      0.9804,
+      0.9885
+     ],
+     "f1": [
+      0.712,
+      0.7443
+     ],
+     "mcc": [
+      0.6404,
+      0.6758
+     ]
+    }
+   },
+   "after": {
+    "n": 5722,
+    "tp": 1254,
+    "fp": 45,
+    "fn": 905,
+    "tn": 3518,
+    "metrics": {
+     "precision": 0.9654,
+     "recall": 0.5808,
+     "specificity": 0.9874,
+     "f1": 0.7253,
+     "mcc": 0.6575
+    },
+    "ci": {
+     "precision": [
+      0.9552,
+      0.9748
+     ],
+     "recall": [
+      0.56,
+      0.6012
+     ],
+     "specificity": [
+      0.9836,
+      0.9909
+     ],
+     "f1": [
+      0.7083,
+      0.7417
+     ],
+     "mcc": [
+      0.6407,
+      0.6748
+     ]
+    }
+   },
+   "diff": {
+    "differ": 25,
+    "only_a_right": 10,
+    "only_b_right": 15,
+    "precision": {
+     "delta": 0.0069,
+     "ci": [
+      0.0025,
+      0.0119
+     ]
+    },
+    "recall": {
+     "delta": -0.0069,
+     "ci": [
+      -0.0105,
+      -0.0037
+     ]
+    },
+    "specificity": {
+     "delta": 0.0028,
+     "ci": [
+      0.0011,
+      0.0048
+     ]
+    },
+    "f1": {
+     "delta": -0.0034,
+     "ci": [
+      -0.0064,
+      -0.0005
+     ]
+    },
+    "mcc": {
+     "delta": -0.0004,
+     "ci": [
+      -0.0044,
+      0.0037
+     ]
+    }
+   },
+   "only": {
+    "proper": {
+     "n": 5722,
+     "tp": 1261,
+     "fp": 53,
+     "fn": 898,
+     "tn": 3510,
+     "metrics": {
+      "precision": 0.9597,
+      "recall": 0.5841,
+      "specificity": 0.9851,
+      "f1": 0.7262,
+      "mcc": 0.656
+     },
+     "diff": {
+      "differ": 10,
+      "only_a_right": 2,
+      "only_b_right": 8,
+      "precision": {
+       "delta": 0.0012,
+       "ci": [
+        -0.0003,
+        0.0036
+       ]
+      },
+      "recall": {
+       "delta": -0.0037,
+       "ci": [
+        -0.0065,
+        -0.0014
+       ]
+      },
+      "specificity": {
+       "delta": 0.0006,
+       "ci": [
+        0.0,
+        0.0014
+       ]
+      },
+      "f1": {
+       "delta": -0.0025,
+       "ci": [
+        -0.0047,
+        -0.0004
+       ]
+      },
+      "mcc": {
+       "delta": -0.0019,
+       "ci": [
+        -0.0043,
+        0.0008
+       ]
+      }
+     },
+     "moved": {
+      "compound": 8,
+      "noncompound": 2,
+      "pseudo": 0
+     }
+    },
+    "prefix_insep": {
+     "n": 5722,
+     "tp": 1269,
+     "fp": 54,
+     "fn": 890,
+     "tn": 3509,
+     "metrics": {
+      "precision": 0.9592,
+      "recall": 0.5878,
+      "specificity": 0.9848,
+      "f1": 0.7289,
+      "mcc": 0.6583
+     },
+     "diff": {
+      "differ": 1,
+      "only_a_right": 1,
+      "only_b_right": 0,
+      "precision": {
+       "delta": 0.0007,
+       "ci": [
+        0.0,
+        0.0023
+       ]
+      },
+      "recall": {
+       "delta": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0003,
+       "ci": [
+        0.0,
+        0.0009
+       ]
+      },
+      "f1": {
+       "delta": 0.0002,
+       "ci": [
+        0.0,
+        0.0007
+       ]
+      },
+      "mcc": {
+       "delta": 0.0005,
+       "ci": [
+        0.0,
+        0.0015
+       ]
+      }
+     },
+     "moved": {
+      "compound": 0,
+      "noncompound": 1,
+      "pseudo": 0
+     }
+    },
+    "prefix": {
+     "n": 5722,
+     "tp": 1264,
+     "fp": 50,
+     "fn": 895,
+     "tn": 3513,
+     "metrics": {
+      "precision": 0.9619,
+      "recall": 0.5855,
+      "specificity": 0.986,
+      "f1": 0.7279,
+      "mcc": 0.6585
+     },
+     "diff": {
+      "differ": 10,
+      "only_a_right": 5,
+      "only_b_right": 5,
+      "precision": {
+       "delta": 0.0035,
+       "ci": [
+        0.0006,
+        0.0072
+       ]
+      },
+      "recall": {
+       "delta": -0.0023,
+       "ci": [
+        -0.0045,
+        -0.0005
+       ]
+      },
+      "specificity": {
+       "delta": 0.0014,
+       "ci": [
+        0.0003,
+        0.0028
+       ]
+      },
+      "f1": {
+       "delta": -0.0008,
+       "ci": [
+        -0.0028,
+        0.0009
+       ]
+      },
+      "mcc": {
+       "delta": 0.0007,
+       "ci": [
+        -0.0019,
+        0.0035
+       ]
+      }
+     },
+     "moved": {
+      "compound": 5,
+      "noncompound": 5,
+      "pseudo": 0
+     }
+    },
+    "suffix": {
+     "n": 5722,
+     "tp": 1267,
+     "fp": 52,
+     "fn": 892,
+     "tn": 3511,
+     "metrics": {
+      "precision": 0.9606,
+      "recall": 0.5868,
+      "specificity": 0.9854,
+      "f1": 0.7286,
+      "mcc": 0.6586
+     },
+     "diff": {
+      "differ": 5,
+      "only_a_right": 3,
+      "only_b_right": 2,
+      "precision": {
+       "delta": 0.0021,
+       "ci": [
+        -0.0001,
+        0.0049
+       ]
+      },
+      "recall": {
+       "delta": -0.0009,
+       "ci": [
+        -0.0024,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0008,
+       "ci": [
+        0.0,
+        0.0019
+       ]
+      },
+      "f1": {
+       "delta": -0.0001,
+       "ci": [
+        -0.0015,
+        0.0011
+       ]
+      },
+      "mcc": {
+       "delta": 0.0008,
+       "ci": [
+        -0.0011,
+        0.0029
+       ]
+      }
+     },
+     "moved": {
+      "compound": 2,
+      "noncompound": 3,
+      "pseudo": 0
+     }
+    },
+    "all": {
+     "n": 5722,
+     "tp": 1254,
+     "fp": 45,
+     "fn": 905,
+     "tn": 3518,
+     "metrics": {
+      "precision": 0.9654,
+      "recall": 0.5808,
+      "specificity": 0.9874,
+      "f1": 0.7253,
+      "mcc": 0.6575
+     },
+     "diff": {
+      "differ": 25,
+      "only_a_right": 10,
+      "only_b_right": 15,
+      "precision": {
+       "delta": 0.0069,
+       "ci": [
+        0.0025,
+        0.0114
+       ]
+      },
+      "recall": {
+       "delta": -0.0069,
+       "ci": [
+        -0.0107,
+        -0.0038
+       ]
+      },
+      "specificity": {
+       "delta": 0.0028,
+       "ci": [
+        0.0011,
+        0.0045
+       ]
+      },
+      "f1": {
+       "delta": -0.0034,
+       "ci": [
+        -0.0068,
+        -0.0006
+       ]
+      },
+      "mcc": {
+       "delta": -0.0004,
+       "ci": [
+        -0.0044,
+        0.0034
+       ]
+      }
+     },
+     "moved": {
+      "compound": 15,
+      "noncompound": 10,
+      "pseudo": 0
+     }
+    }
+   },
+   "flagged": {
+    "proper": {
+     "compound": 11,
+     "noncompound": 74,
+     "pseudo": 0
+    },
+    "prefix": {
+     "compound": 21,
+     "noncompound": 149,
+     "pseudo": 0
+    },
+    "suffix": {
+     "compound": 8,
+     "noncompound": 226,
+     "pseudo": 1
+    }
+   },
+   "kept_by_lexicon": {
+    "compound": 3,
+    "noncompound": 0,
+    "pseudo": 0
+   },
+   "examples": {
+    "fixed": [
+     {
+      "word": "Barren",
+      "cls": "noncompound",
+      "split": "Bar + Ren",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Andrang",
+      "cls": "noncompound",
+      "split": "And + Rang",
+      "reason": "prefix",
+      "detail": "an- + Drang"
+     },
+     {
+      "word": "Polster",
+      "cls": "noncompound",
+      "split": "Pol + Ster",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Zugriff",
+      "cls": "noncompound",
+      "split": "Zug + Riff",
+      "reason": "prefix",
+      "detail": "zu- + Griff"
+     },
+     {
+      "word": "Gebrauch",
+      "cls": "noncompound",
+      "split": "Geb + Rauch",
+      "reason": "prefix",
+      "detail": "ge- + brauch"
+     },
+     {
+      "word": "Bestechung",
+      "cls": "noncompound",
+      "split": "Beste + Chung",
+      "reason": "suffix",
+      "detail": "bestech + -ung"
+     },
+     {
+      "word": "Andacht",
+      "cls": "noncompound",
+      "split": "And + Acht",
+      "reason": "prefix",
+      "detail": "an- + Dachten"
+     },
+     {
+      "word": "Hinterziehung",
+      "cls": "noncompound",
+      "split": "Hinter + Ziehung",
+      "reason": "prefix",
+      "detail": "hinter- + ziehung"
+     },
+     {
+      "word": "Waschung",
+      "cls": "noncompound",
+      "split": "Was + Chung",
+      "reason": "suffix",
+      "detail": "wasch + -ung"
+     },
+     {
+      "word": "Zugehörigkeit",
+      "cls": "noncompound",
+      "split": "Zug·e· + Hörigkeit",
+      "reason": "suffix",
+      "detail": "zugehörig + -keit"
+     }
+    ],
+    "lost": [
+     {
+      "word": "Weiterverarbeitung",
+      "cls": "compound",
+      "split": "Weiter + Verarbeitung",
+      "reason": "prefix",
+      "detail": "weiter- + verarbeitung"
+     },
+     {
+      "word": "Weiterentwicklung",
+      "cls": "compound",
+      "split": "Weiter + Entwicklung",
+      "reason": "prefix",
+      "detail": "weiter- + entwicklung"
+     },
+     {
+      "word": "Ostsee",
+      "cls": "compound",
+      "split": "Ost + See",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Fernbedienung",
+      "cls": "compound",
+      "split": "Fern + Bedienung",
+      "reason": "suffix",
+      "detail": "fernbedienen + -ung"
+     },
+     {
+      "word": "Südamerika",
+      "cls": "compound",
+      "split": "Süd + Amerika",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Kaufhalle",
+      "cls": "compound",
+      "split": "Kauf + Halle",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Hinterzimmer",
+      "cls": "compound",
+      "split": "Hinter + Zimmer",
+      "reason": "prefix",
+      "detail": "hinter- + zimmer"
+     },
+     {
+      "word": "Straßburg",
+      "cls": "compound",
+      "split": "Straß + Burg",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südafrika",
+      "cls": "compound",
+      "split": "Süd + Afrika",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Gutedel",
+      "cls": "compound",
+      "split": "Gut + Edel",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Hinterende",
+      "cls": "compound",
+      "split": "Hinter + Ende",
+      "reason": "prefix",
+      "detail": "hinter- + ende"
+     },
+     {
+      "word": "Landsberg",
+      "cls": "compound",
+      "split": "Land·s· + Berg",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Hintergaumen",
+      "cls": "compound",
+      "split": "Hinter + Gaumen",
+      "reason": "prefix",
+      "detail": "hinter- + gaumen"
+     },
+     {
+      "word": "Goldschmidt",
+      "cls": "compound",
+      "split": "Gold + Schmidt",
+      "reason": "proper",
+      "detail": "고유명사"
+     }
+    ],
+    "lost_all": [
+     {
+      "word": "Fernbedienung",
+      "cls": "compound",
+      "split": "Fern + Bedienung",
+      "reason": "suffix",
+      "detail": "fernbedienen + -ung"
+     },
+     {
+      "word": "Gegenbeschuldigung",
+      "cls": "compound",
+      "split": "Gegen + Beschuldigung",
+      "reason": "suffix",
+      "detail": "gegenbeschuldigen + -ung"
+     },
+     {
+      "word": "Goldschmidt",
+      "cls": "compound",
+      "split": "Gold + Schmidt",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Gutedel",
+      "cls": "compound",
+      "split": "Gut + Edel",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Hinterende",
+      "cls": "compound",
+      "split": "Hinter + Ende",
+      "reason": "prefix",
+      "detail": "hinter- + ende"
+     },
+     {
+      "word": "Hintergaumen",
+      "cls": "compound",
+      "split": "Hinter + Gaumen",
+      "reason": "prefix",
+      "detail": "hinter- + gaumen"
+     },
+     {
+      "word": "Hinterzimmer",
+      "cls": "compound",
+      "split": "Hinter + Zimmer",
+      "reason": "prefix",
+      "detail": "hinter- + zimmer"
+     },
+     {
+      "word": "Kaufhalle",
+      "cls": "compound",
+      "split": "Kauf + Halle",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Landsberg",
+      "cls": "compound",
+      "split": "Land·s· + Berg",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Ostsee",
+      "cls": "compound",
+      "split": "Ost + See",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Straßburg",
+      "cls": "compound",
+      "split": "Straß + Burg",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südafrika",
+      "cls": "compound",
+      "split": "Süd + Afrika",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Südamerika",
+      "cls": "compound",
+      "split": "Süd + Amerika",
+      "reason": "proper",
+      "detail": "고유명사"
+     },
+     {
+      "word": "Weiterentwicklung",
+      "cls": "compound",
+      "split": "Weiter + Entwicklung",
+      "reason": "prefix",
+      "detail": "weiter- + entwicklung"
+     },
+     {
+      "word": "Weiterverarbeitung",
+      "cls": "compound",
+      "split": "Weiter + Verarbeitung",
+      "reason": "prefix",
+      "detail": "weiter- + verarbeitung"
+     }
+    ]
+   }
+  }
+ },
+ "stage4": {
+  "params": {
+   "min_piece": 3,
+   "short_prod": 10,
+   "max_parts": 3,
+   "reasons": [
+    "simplex",
+    "unknown",
+    "unverified"
+   ]
+  },
+  "test": {
+   "before": {
+    "n": 12658,
+    "tp": 2869,
+    "fp": 90,
+    "fn": 1871,
+    "tn": 7828,
+    "metrics": {
+     "precision": 0.9696,
+     "recall": 0.6053,
+     "specificity": 0.9886,
+     "f1": 0.7453,
+     "mcc": 0.6792
+    },
+    "ci": {
+     "precision": [
+      0.9635,
+      0.9754
+     ],
+     "recall": [
+      0.5912,
+      0.619
+     ],
+     "specificity": [
+      0.9863,
+      0.9908
+     ],
+     "f1": [
+      0.7337,
+      0.7557
+     ],
+     "mcc": [
+      0.6678,
+      0.691
+     ]
+    }
+   },
+   "after": {
+    "n": 12658,
+    "tp": 3860,
+    "fp": 328,
+    "fn": 880,
+    "tn": 7590,
+    "metrics": {
+     "precision": 0.9217,
+     "recall": 0.8143,
+     "specificity": 0.9586,
+     "f1": 0.8647,
+     "mcc": 0.795
+    },
+    "ci": {
+     "precision": [
+      0.9133,
+      0.9295
+     ],
+     "recall": [
+      0.8032,
+      0.8257
+     ],
+     "specificity": [
+      0.954,
+      0.9628
+     ],
+     "f1": [
+      0.8569,
+      0.8719
+     ],
+     "mcc": [
+      0.7835,
+      0.8056
+     ]
+    }
+   },
+   "diff": {
+    "differ": 1229,
+    "only_a_right": 991,
+    "only_b_right": 238,
+    "precision": {
+     "delta": -0.0479,
+     "ci": [
+      -0.0553,
+      -0.0406
+     ]
+    },
+    "recall": {
+     "delta": 0.2091,
+     "ci": [
+      0.1976,
+      0.2199
+     ]
+    },
+    "specificity": {
+     "delta": -0.0301,
+     "ci": [
+      -0.0342,
+      -0.0261
+     ]
+    },
+    "f1": {
+     "delta": 0.1194,
+     "ci": [
+      0.1104,
+      0.1284
+     ]
+    },
+    "mcc": {
+     "delta": 0.1159,
+     "ci": [
+      0.1056,
+      0.1271
+     ]
+    }
+   },
+   "added": {
+    "compound": {
+     "in_corpus": 407,
+     "no_corpus": 584
+    },
+    "noncompound": {
+     "in_corpus": 57,
+     "no_corpus": 6
+    },
+    "pseudo": {
+     "in_corpus": 0,
+     "no_corpus": 175
+    }
+   },
+   "examples": {
+    "tp": [
+     {
+      "word": "Ablieferungspflicht",
+      "cls": "compound",
+      "split": "Ablieferungs + Pflicht",
+      "evidence": "corpus analyzer"
+     },
+     {
+      "word": "Lammfellhandschuh",
+      "cls": "compound",
+      "split": "Lammfell + hand + Schuh",
+      "evidence": "corpus analyzer analyzer"
+     },
+     {
+      "word": "Heizdraht",
+      "cls": "compound",
+      "split": "Heiz + Draht",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fußballanhängerin",
+      "cls": "compound",
+      "split": "Fuß + ball + Anhängerin",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Katalysemechanismus",
+      "cls": "compound",
+      "split": "Katalyse + Mechanismus",
+      "evidence": "corpus analyzer"
+     },
+     {
+      "word": "Rotzinkerz",
+      "cls": "compound",
+      "split": "Rot + zink + Erz",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Zinngießerwerkstatt",
+      "cls": "compound",
+      "split": "Zinn + gieß·er· + Werkstatt",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Abschwellmittel",
+      "cls": "compound",
+      "split": "Abschwell + Mittel",
+      "evidence": "corpus analyzer"
+     },
+     {
+      "word": "Strontiummetall",
+      "cls": "compound",
+      "split": "Strontium + Metall",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schandblatt",
+      "cls": "compound",
+      "split": "Schand + Blatt",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Natriumhyperoxid",
+      "cls": "compound",
+      "split": "Natrium + hyper + Oxid",
+      "evidence": "analyzer compounds compounds"
+     },
+     {
+      "word": "Hochofenprozess",
+      "cls": "compound",
+      "split": "Hoch + ofen + Prozess",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Leichenbeschau",
+      "cls": "compound",
+      "split": "Leichen + Beschau",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Handbremshebel",
+      "cls": "compound",
+      "split": "Hand + brem·s· + Hebel",
+      "evidence": "analyzer analyzer compounds"
+     }
+    ],
+    "fp": [
+     {
+      "word": "Abbaoort",
+      "cls": "pseudo",
+      "split": "Abba·o· + Ort",
+      "evidence": "name analyzer"
+     },
+     {
+      "word": "Abendsonn",
+      "cls": "pseudo",
+      "split": "Abend + Sonn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Abgeordneten",
+      "cls": "noncompound",
+      "split": "Abge + Ordneten",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Ablasshande",
+      "cls": "pseudo",
+      "split": "Ablass + Hande",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Abmaegrungskur",
+      "cls": "pseudo",
+      "split": "Abmae + grungs + Kur",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Abwehspieler",
+      "cls": "pseudo",
+      "split": "Abweh + Spieler",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Ackerbofen",
+      "cls": "pseudo",
+      "split": "Ackerb + Ofen",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Adlerfürn",
+      "cls": "pseudo",
+      "split": "Adler + Fürn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Ahnnelore",
+      "cls": "pseudo",
+      "split": "Ahnne + Lore",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Alkalimetall",
+      "cls": "noncompound",
+      "split": "Alkali + Metall",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Alltgasrassismus",
+      "cls": "pseudo",
+      "split": "Allt + gas + Rassismus",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Almmbraten",
+      "cls": "pseudo",
+      "split": "Almm + Braten",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Arbeitrniederlegung",
+      "cls": "pseudo",
+      "split": "Arbeitr + nieder + Legung",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Armbadn",
+      "cls": "pseudo",
+      "split": "Arm + Badn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Auegnbelastung",
+      "cls": "pseudo",
+      "split": "Aueg·n· + Belastung",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Bambuswaln",
+      "cls": "pseudo",
+      "split": "Bambus + Waln",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Bankschaletr",
+      "cls": "pseudo",
+      "split": "Banks + Chaletr",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Bariton",
+      "cls": "noncompound",
+      "split": "Bari + Ton",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Bauywolllaken",
+      "cls": "pseudo",
+      "split": "Bauy + woll + Laken",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Bedeutunbsverallgemeinerung",
+      "cls": "pseudo",
+      "split": "Bedeut + unbs + Verallgemeinerung",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Bedienstete",
+      "cls": "noncompound",
+      "split": "Bedien + Stete",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Benediktiner",
+      "cls": "noncompound",
+      "split": "Benedikt + Iner",
+      "evidence": "name analyzer"
+     },
+     {
+      "word": "Bessarabien",
+      "cls": "noncompound",
+      "split": "Bess + Arabien",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Bibliothek",
+      "cls": "noncompound",
+      "split": "Biblio + Thek",
+      "evidence": "compounds compounds"
+     },
+     {
+      "word": "Bidegast",
+      "cls": "pseudo",
+      "split": "Bide + Gast",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Bidnungskraft",
+      "cls": "pseudo",
+      "split": "Bidn + ungs + Kraft",
+      "evidence": "analyzer compounds analyzer"
+     },
+     {
+      "word": "Bildberichtersttater",
+      "cls": "pseudo",
+      "split": "Bildbericht + erst + Tater",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Bildpauer",
+      "cls": "pseudo",
+      "split": "Bildp + Auer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Biologie",
+      "cls": "noncompound",
+      "split": "Bio + Logie",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Bionenstachel",
+      "cls": "pseudo",
+      "split": "Bionen + Stachel",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Blütepblatt",
+      "cls": "pseudo",
+      "split": "Blütep + Blatt",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Braumpaar",
+      "cls": "pseudo",
+      "split": "Braum + Paar",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Buchstabe",
+      "cls": "noncompound",
+      "split": "Buch + Stabe",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Burschen",
+      "cls": "noncompound",
+      "split": "Burs + Chen",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Busenfreun",
+      "cls": "pseudo",
+      "split": "Busen + Freun",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Dankisrede",
+      "cls": "pseudo",
+      "split": "Dankis + Rede",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Degeneration",
+      "cls": "noncompound",
+      "split": "Degene + Ration",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Destillation",
+      "cls": "noncompound",
+      "split": "Destill + Ation",
+      "evidence": "corpus compounds"
+     },
+     {
+      "word": "Dorngsträuch",
+      "cls": "pseudo",
+      "split": "Dorng + Sträuch",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Dreieckshande",
+      "cls": "pseudo",
+      "split": "Drei + ecks + Hande",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Drogendeauftragter",
+      "cls": "pseudo",
+      "split": "Drog + ende + Auftragter",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Duchverbandsvorsitzender",
+      "cls": "pseudo",
+      "split": "Duch + verbands + Vorsitzender",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Dümmhirn",
+      "cls": "pseudo",
+      "split": "Dümm + Hirn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Ehemänn",
+      "cls": "pseudo",
+      "split": "Ehe + Männ",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Einstazverband",
+      "cls": "pseudo",
+      "split": "Einst + Azverband",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Eknnwort",
+      "cls": "pseudo",
+      "split": "Eknn + Wort",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Enengrütze",
+      "cls": "pseudo",
+      "split": "Enen + Grütze",
+      "evidence": "name compounds"
+     },
+     {
+      "word": "Entfeuchter",
+      "cls": "noncompound",
+      "split": "Ent + Feuchter",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Enthärtung",
+      "cls": "noncompound",
+      "split": "Ent + Härtung",
+      "evidence": "analyzer corpus"
+     },
+     {
+      "word": "Entwicklungsfakter",
+      "cls": "pseudo",
+      "split": "Entwicklungs + Fakter",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Entwicklungsladn",
+      "cls": "pseudo",
+      "split": "Entwicklungs + Ladn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Erdalkalimetall",
+      "cls": "noncompound",
+      "split": "Erd + alkali + Metall",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Fabrikation",
+      "cls": "noncompound",
+      "split": "Fabrik + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Farbbadn",
+      "cls": "pseudo",
+      "split": "Farb + Badn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fermdbestandteil",
+      "cls": "pseudo",
+      "split": "Fer + mdbe + Standteil",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Feueralamm",
+      "cls": "pseudo",
+      "split": "Feuera + Lamm",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Finnazplanung",
+      "cls": "pseudo",
+      "split": "Finn + Azplanung",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Frauonvertreter",
+      "cls": "pseudo",
+      "split": "Frauon + Vertreter",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fußnotönapparat",
+      "cls": "pseudo",
+      "split": "Fußn·o· + Tönapparat",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fächausdruck",
+      "cls": "pseudo",
+      "split": "Fäch + Ausdruck",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fünfstroland",
+      "cls": "pseudo",
+      "split": "Fünfst + Roland",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Gammastrahlen",
+      "cls": "noncompound",
+      "split": "Gamma + Strahlen",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Garetnbau",
+      "cls": "pseudo",
+      "split": "Garetn + Bau",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Gaschromaographie",
+      "cls": "pseudo",
+      "split": "Gas + chroma·o· + Graphie",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Gasspecher",
+      "cls": "pseudo",
+      "split": "Gass + Pecher",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Geburtstgasgeschenk",
+      "cls": "pseudo",
+      "split": "Geburtst + gas + Geschenk",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Gebärmutte",
+      "cls": "pseudo",
+      "split": "Gebär + Mutte",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Geitkegel",
+      "cls": "pseudo",
+      "split": "Geit + Kegel",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Gemischtwaernhandel",
+      "cls": "pseudo",
+      "split": "Gemischt + waern + Handel",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Gemüseladne",
+      "cls": "pseudo",
+      "split": "Gemüse + Ladne",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Generalvitar",
+      "cls": "pseudo",
+      "split": "General + Vitar",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Getscherspalte",
+      "cls": "pseudo",
+      "split": "Gets + cher + Spalte",
+      "evidence": "name name analyzer"
+     },
+     {
+      "word": "Gleitkomma",
+      "cls": "noncompound",
+      "split": "Gleit + Komma",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Grachtenrundfahrn",
+      "cls": "pseudo",
+      "split": "Grachten + rund + Fahrn",
+      "evidence": "corpus analyzer analyzer"
+     },
+     {
+      "word": "Grießklößchen",
+      "cls": "noncompound",
+      "split": "Grieß + klöß + Chen",
+      "evidence": "compounds analyzer compounds"
+     },
+     {
+      "word": "Grundpsrache",
+      "cls": "pseudo",
+      "split": "Grundps + Rache",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Grundrete",
+      "cls": "pseudo",
+      "split": "Grund + Rete",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Gusseisn",
+      "cls": "pseudo",
+      "split": "Guss + Eisn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Hadnfeuerwaffe",
+      "cls": "pseudo",
+      "split": "Hadn + feuer + Waffe",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Halbgeviert",
+      "cls": "noncompound",
+      "split": "Halb + Geviert",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Hausbesetver",
+      "cls": "pseudo",
+      "split": "Haus + bese + Tver",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Hinrkoralle",
+      "cls": "pseudo",
+      "split": "Hinr + Koralle",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Hochzeitttag",
+      "cls": "pseudo",
+      "split": "Hoch + zeitt + Tag",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Hounderbusch",
+      "cls": "pseudo",
+      "split": "Hounder + Busch",
+      "evidence": "corpus analyzer"
+     },
+     {
+      "word": "Humanmediin",
+      "cls": "pseudo",
+      "split": "Human + Mediin",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Hundehalpband",
+      "cls": "pseudo",
+      "split": "Hundeh + alp + Band",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Hungertüch",
+      "cls": "pseudo",
+      "split": "Hunger + Tüch",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Häusordnung",
+      "cls": "pseudo",
+      "split": "Häus + Ordnung",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Höchmoor",
+      "cls": "pseudo",
+      "split": "Höch + Moor",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Höchsstand",
+      "cls": "pseudo",
+      "split": "Höchs + Stand",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Hüftgelenk",
+      "cls": "noncompound",
+      "split": "Hüft + Gelenk",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Ideologe",
+      "cls": "noncompound",
+      "split": "Ide·o· + Loge",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Jobcente",
+      "cls": "pseudo",
+      "split": "Job + Cente",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Justizvollzugyanstalt",
+      "cls": "pseudo",
+      "split": "Justiz + vollzugy + Anstalt",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Kampfpazer",
+      "cls": "pseudo",
+      "split": "Kampfp + Azer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kapuziner",
+      "cls": "noncompound",
+      "split": "Kapuz + Iner",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kastration",
+      "cls": "noncompound",
+      "split": "Kast + Ration",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kernwaffemtechnik",
+      "cls": "pseudo",
+      "split": "Kern + waffem + Technik",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Klarinette",
+      "cls": "noncompound",
+      "split": "Klari + Nette",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kleister",
+      "cls": "noncompound",
+      "split": "Klei + Ster",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Klippdachp",
+      "cls": "pseudo",
+      "split": "Klipp + Dachp",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Komplexvebindung",
+      "cls": "pseudo",
+      "split": "Komplex + vebi·n· + Dung",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Kondensation",
+      "cls": "noncompound",
+      "split": "Kondens + Ation",
+      "evidence": "compounds compounds"
+     },
+     {
+      "word": "Konservenbüche",
+      "cls": "pseudo",
+      "split": "Konserven + Büche",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kontakt",
+      "cls": "noncompound",
+      "split": "Kont + Akt",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kontamination",
+      "cls": "noncompound",
+      "split": "Kont + amin + Ation",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Kontraktion",
+      "cls": "noncompound",
+      "split": "Kontr + Aktion",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kontrast",
+      "cls": "noncompound",
+      "split": "Kont + Rast",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kontrolle",
+      "cls": "noncompound",
+      "split": "Kont + Rolle",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kreditkarteynummer",
+      "cls": "pseudo",
+      "split": "Kredit + kartey + Nummer",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Kriegsverbercher",
+      "cls": "pseudo",
+      "split": "Kriegs + verber + Cher",
+      "evidence": "analyzer analyzer name"
+     },
+     {
+      "word": "Käseglacke",
+      "cls": "pseudo",
+      "split": "Käseg + Lacke",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kürissuppe",
+      "cls": "pseudo",
+      "split": "Küris + Suppe",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Landstreitkräft",
+      "cls": "pseudo",
+      "split": "Land + streit + Kräft",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Lautmprecher",
+      "cls": "pseudo",
+      "split": "Laut + mpre + Cher",
+      "evidence": "analyzer analyzer name"
+     },
+     {
+      "word": "Lebedwurst",
+      "cls": "pseudo",
+      "split": "Lebed + Wurst",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Leberdeeneration",
+      "cls": "pseudo",
+      "split": "Leb + erdeene + Ration",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Leichemschänder",
+      "cls": "pseudo",
+      "split": "Leichem + Schänder",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Leuchtspur",
+      "cls": "noncompound",
+      "split": "Leucht + Spur",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Lewiformel",
+      "cls": "pseudo",
+      "split": "Lewi + Formel",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Lieblingsschritsteller",
+      "cls": "pseudo",
+      "split": "Lieblings + schrits + Teller",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Lobpreid",
+      "cls": "pseudo",
+      "split": "Lobp + Reid",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Löcheleitung",
+      "cls": "pseudo",
+      "split": "Löche + Leitung",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Magazin",
+      "cls": "noncompound",
+      "split": "Mag + Azin",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Magtdarm",
+      "cls": "pseudo",
+      "split": "Magt + Darm",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Malerbänd",
+      "cls": "pseudo",
+      "split": "Maler + Bänd",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Metallbosteck",
+      "cls": "pseudo",
+      "split": "Metallb + ost + Eck",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Mietnolade",
+      "cls": "pseudo",
+      "split": "Mietn·o· + Lade",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Mietwohung",
+      "cls": "pseudo",
+      "split": "Mietwo + Hung",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Mindetsspeicherfrist",
+      "cls": "pseudo",
+      "split": "Min + dets + Speicherfrist",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Minutegzeiger",
+      "cls": "pseudo",
+      "split": "Minuteg + Zeiger",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Mistpabel",
+      "cls": "pseudo",
+      "split": "Mistp + Abel",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Mitternacht",
+      "cls": "noncompound",
+      "split": "Mitter + Nacht",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Modulation",
+      "cls": "noncompound",
+      "split": "Modul + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Mooraruch",
+      "cls": "pseudo",
+      "split": "Moora + Ruch",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Morgengebte",
+      "cls": "pseudo",
+      "split": "Morgen + Gebte",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Murmeltier",
+      "cls": "noncompound",
+      "split": "Murmel + Tier",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Mändestanzahl",
+      "cls": "pseudo",
+      "split": "Män + dest + Anzahl",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Mänerfuß",
+      "cls": "pseudo",
+      "split": "Män·er· + Fuß",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Nasemlaut",
+      "cls": "pseudo",
+      "split": "Nasem + Laut",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Nasennebenhöhle",
+      "cls": "noncompound",
+      "split": "Nasen + neben + Höhle",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Neutrneneinfang",
+      "cls": "pseudo",
+      "split": "Neut + rnen + Einfang",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Niederlegung",
+      "cls": "noncompound",
+      "split": "Nieder + Legung",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Nommerreifen",
+      "cls": "pseudo",
+      "split": "Nomm·er· + Reifen",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Notneblatt",
+      "cls": "pseudo",
+      "split": "Notne + Blatt",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Ofenprot",
+      "cls": "pseudo",
+      "split": "Ofenp + Rot",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Operation",
+      "cls": "noncompound",
+      "split": "Oper + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Pathologie",
+      "cls": "noncompound",
+      "split": "Path·o· + Logie",
+      "evidence": "compounds compounds"
+     },
+     {
+      "word": "Pfangeld",
+      "cls": "pseudo",
+      "split": "Pfan + Geld",
+      "evidence": "compounds analyzer"
+     },
+     {
+      "word": "Pfautabue",
+      "cls": "pseudo",
+      "split": "Pfau + Tabue",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Pflegemutte",
+      "cls": "pseudo",
+      "split": "Pflege + Mutte",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Philosophie",
+      "cls": "noncompound",
+      "split": "Phil·o· + Sophie",
+      "evidence": "name name"
+     },
+     {
+      "word": "Pilzflechte",
+      "cls": "noncompound",
+      "split": "Pilz + Flechte",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Planetnesystem",
+      "cls": "pseudo",
+      "split": "Planetne + System",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Plattenpeller",
+      "cls": "pseudo",
+      "split": "Platten + Peller",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Polizeibeamti",
+      "cls": "pseudo",
+      "split": "Polizeibe + Amti",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Presssäck",
+      "cls": "pseudo",
+      "split": "Press + Säck",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Quantor",
+      "cls": "noncompound",
+      "split": "Quan + Tor",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Raffzähn",
+      "cls": "pseudo",
+      "split": "Raff + Zähn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rainfanr",
+      "cls": "pseudo",
+      "split": "Rain + Fanr",
+      "evidence": "compounds analyzer"
+     },
+     {
+      "word": "Raumrtation",
+      "cls": "pseudo",
+      "split": "Raumr + Tation",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rechexanlage",
+      "cls": "pseudo",
+      "split": "Rech + exan + Lage",
+      "evidence": "analyzer compounds analyzer"
+     },
+     {
+      "word": "Rednenpult",
+      "cls": "pseudo",
+      "split": "Rednen + Pult",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rehtsbruch",
+      "cls": "pseudo",
+      "split": "Reht·s· + Bruch",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Reisäveranstalter",
+      "cls": "pseudo",
+      "split": "Rei + Säveranstalter",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Republikflüchpling",
+      "cls": "pseudo",
+      "split": "Republik + flüchp + Ling",
+      "evidence": "analyzer analyzer name"
+     },
+     {
+      "word": "Rindrpest",
+      "cls": "pseudo",
+      "split": "Rindr + Pest",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Ruhestfiter",
+      "cls": "pseudo",
+      "split": "Ruhest + Fiter",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rändthema",
+      "cls": "pseudo",
+      "split": "Ränd + Thema",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Sandmturm",
+      "cls": "pseudo",
+      "split": "Sandm + Turm",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schachrbett",
+      "cls": "pseudo",
+      "split": "Schachr + Bett",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schiffbarkaitsgrenze",
+      "cls": "pseudo",
+      "split": "Schiffbar + kait·s· + Grenze",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Schlagwört",
+      "cls": "pseudo",
+      "split": "Schlag + Wört",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schlüsselkidn",
+      "cls": "pseudo",
+      "split": "Schlüssel + Kidn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schneeballsysten",
+      "cls": "pseudo",
+      "split": "Schnee + ballsy + Sten",
+      "evidence": "analyzer analyzer name"
+     },
+     {
+      "word": "Schottladn",
+      "cls": "pseudo",
+      "split": "Schott + Ladn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schubkräft",
+      "cls": "pseudo",
+      "split": "Schub + Kräft",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schulzeugns",
+      "cls": "pseudo",
+      "split": "Schul + Zeugns",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schwabenladn",
+      "cls": "pseudo",
+      "split": "Schwaben + Ladn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Seersalz",
+      "cls": "pseudo",
+      "split": "Seer + Salz",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Sehsonn",
+      "cls": "pseudo",
+      "split": "Seh + Sonn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Sensation",
+      "cls": "noncompound",
+      "split": "Sens + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Sesseleiste",
+      "cls": "pseudo",
+      "split": "Sesse + Leiste",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Singulärwert",
+      "cls": "noncompound",
+      "split": "Singulär + Wert",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Sitzredakter",
+      "cls": "pseudo",
+      "split": "Sitz + red + Akter",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Sjammtischdimension",
+      "cls": "pseudo",
+      "split": "Sjammtisch + Dimension",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Softwaerentwicklungsprozess",
+      "cls": "pseudo",
+      "split": "Soft + waer + Entwicklungsprozess",
+      "evidence": "compounds analyzer analyzer"
+     },
+     {
+      "word": "Sommerabond",
+      "cls": "pseudo",
+      "split": "Sommera + Bond",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Sonnnestrahl",
+      "cls": "pseudo",
+      "split": "Sonnne + Strahl",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Speicher",
+      "cls": "noncompound",
+      "split": "Spei + Cher",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Speirepilz",
+      "cls": "pseudo",
+      "split": "Speire + Pilz",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Speirwerfer",
+      "cls": "pseudo",
+      "split": "Speir + Werfer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Sportelrherz",
+      "cls": "pseudo",
+      "split": "Spor + telr + Herz",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Sprachapruf",
+      "cls": "pseudo",
+      "split": "Sprach + Apruf",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Sprochlehre",
+      "cls": "pseudo",
+      "split": "Sproch + Lehre",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Stadtlebne",
+      "cls": "pseudo",
+      "split": "Stadt + Lebne",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Stofftreislauf",
+      "cls": "pseudo",
+      "split": "Stofft + rei·s· + Lauf",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Straßenkidn",
+      "cls": "pseudo",
+      "split": "Straßen + Kidn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Stresalz",
+      "cls": "pseudo",
+      "split": "Stre + Salz",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Supraleiter",
+      "cls": "noncompound",
+      "split": "Supra + Leiter",
+      "evidence": "compounds analyzer"
+     },
+     {
+      "word": "Säidenstraße",
+      "cls": "pseudo",
+      "split": "Säiden + Straße",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Säunetier",
+      "cls": "pseudo",
+      "split": "Säune + Tier",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Technologie",
+      "cls": "noncompound",
+      "split": "Techno + Logie",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Teilzuitstelle",
+      "cls": "pseudo",
+      "split": "Teil + zuit + Stelle",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Telegraphie",
+      "cls": "noncompound",
+      "split": "Tele + Graphie",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Telephon",
+      "cls": "noncompound",
+      "split": "Tele + Phon",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Teleskop",
+      "cls": "noncompound",
+      "split": "Tele + Skop",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Temperatuänderung",
+      "cls": "pseudo",
+      "split": "Tempera + Tuänderung",
+      "evidence": "corpus analyzer"
+     },
+     {
+      "word": "Tonatube",
+      "cls": "pseudo",
+      "split": "Tona + Tube",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Vakuumröhren",
+      "cls": "noncompound",
+      "split": "Vakuum + Röhren",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Verkaufstaum",
+      "cls": "pseudo",
+      "split": "Verkauf + Staum",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Vielilebchen",
+      "cls": "pseudo",
+      "split": "Vieli + leb + Chen",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Visitation",
+      "cls": "noncompound",
+      "split": "Visit + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Vorgangspassi",
+      "cls": "pseudo",
+      "split": "Vor + gangs + Passi",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Vorsitzende",
+      "cls": "noncompound",
+      "split": "Vor + Sitzende",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Vorsitzender",
+      "cls": "noncompound",
+      "split": "Vor + Sitzender",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Vrennlinie",
+      "cls": "pseudo",
+      "split": "Vrenn + Linie",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wachdkerze",
+      "cls": "pseudo",
+      "split": "Wachd + Kerze",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wasseaufnahme",
+      "cls": "pseudo",
+      "split": "Wasse + Aufnahme",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wassegas",
+      "cls": "pseudo",
+      "split": "Wasse + Gas",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wassekanister",
+      "cls": "pseudo",
+      "split": "Wasse + Kanister",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wasservorkommne",
+      "cls": "pseudo",
+      "split": "Wasser + vor + Kommne",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Weichen",
+      "cls": "noncompound",
+      "split": "Wei + Chen",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Weihnacht",
+      "cls": "noncompound",
+      "split": "Weih + Nacht",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Weihnachten",
+      "cls": "noncompound",
+      "split": "Weih + Nachten",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wertberiff",
+      "cls": "pseudo",
+      "split": "Wertbe + Riff",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Wichteln",
+      "cls": "noncompound",
+      "split": "Wich + Teln",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wäschoständer",
+      "cls": "pseudo",
+      "split": "Wäsch·o· + Ständer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wörtsache",
+      "cls": "pseudo",
+      "split": "Wört + Sache",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zahlnesystem",
+      "cls": "pseudo",
+      "split": "Zahlne + System",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zahlnetheorie",
+      "cls": "pseudo",
+      "split": "Zahlne + Theorie",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zehntscheun",
+      "cls": "pseudo",
+      "split": "Zehnt + Scheun",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zentrifuge",
+      "cls": "noncompound",
+      "split": "Zentri + Fuge",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zidnlegierung",
+      "cls": "pseudo",
+      "split": "Zidn + Legierung",
+      "evidence": "compounds analyzer"
+     },
+     {
+      "word": "Zivilisation",
+      "cls": "noncompound",
+      "split": "Zivilis + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Zuitroman",
+      "cls": "pseudo",
+      "split": "Zuit + Roman",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zusämmenspiel",
+      "cls": "pseudo",
+      "split": "Zusä + mmen + Spiel",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Zwischen",
+      "cls": "noncompound",
+      "split": "Zwis + Chen",
+      "evidence": "compounds compounds"
+     }
+    ],
+    "fp_all": 238
+   }
+  },
+  "dev": {
+   "before": {
+    "n": 5722,
+    "tp": 1254,
+    "fp": 45,
+    "fn": 905,
+    "tn": 3518,
+    "metrics": {
+     "precision": 0.9654,
+     "recall": 0.5808,
+     "specificity": 0.9874,
+     "f1": 0.7253,
+     "mcc": 0.6575
+    },
+    "ci": {
+     "precision": [
+      0.9552,
+      0.9748
+     ],
+     "recall": [
+      0.56,
+      0.6012
+     ],
+     "specificity": [
+      0.9836,
+      0.9909
+     ],
+     "f1": [
+      0.7083,
+      0.7417
+     ],
+     "mcc": [
+      0.6407,
+      0.6748
+     ]
+    }
+   },
+   "after": {
+    "n": 5722,
+    "tp": 1755,
+    "fp": 133,
+    "fn": 404,
+    "tn": 3430,
+    "metrics": {
+     "precision": 0.9296,
+     "recall": 0.8129,
+     "specificity": 0.9627,
+     "f1": 0.8673,
+     "mcc": 0.7995
+    },
+    "ci": {
+     "precision": [
+      0.9182,
+      0.9399
+     ],
+     "recall": [
+      0.7958,
+      0.8293
+     ],
+     "specificity": [
+      0.9561,
+      0.9683
+     ],
+     "f1": [
+      0.8562,
+      0.8784
+     ],
+     "mcc": [
+      0.7839,
+      0.815
+     ]
+    }
+   },
+   "diff": {
+    "differ": 589,
+    "only_a_right": 501,
+    "only_b_right": 88,
+    "precision": {
+     "delta": -0.0358,
+     "ci": [
+      -0.0457,
+      -0.0263
+     ]
+    },
+    "recall": {
+     "delta": 0.2321,
+     "ci": [
+      0.2137,
+      0.249
+     ]
+    },
+    "specificity": {
+     "delta": -0.0247,
+     "ci": [
+      -0.0301,
+      -0.0197
+     ]
+    },
+    "f1": {
+     "delta": 0.142,
+     "ci": [
+      0.1278,
+      0.1555
+     ]
+    },
+    "mcc": {
+     "delta": 0.142,
+     "ci": [
+      0.1255,
+      0.157
+     ]
+    }
+   },
+   "added": {
+    "compound": {
+     "in_corpus": 233,
+     "no_corpus": 268
+    },
+    "noncompound": {
+     "in_corpus": 25,
+     "no_corpus": 0
+    },
+    "pseudo": {
+     "in_corpus": 0,
+     "no_corpus": 63
+    }
+   },
+   "examples": {
+    "tp": [
+     {
+      "word": "Abstoßungsreaktion",
+      "cls": "compound",
+      "split": "Abstoß + ungs + Reaktion",
+      "evidence": "analyzer compounds analyzer"
+     },
+     {
+      "word": "Lungenödem",
+      "cls": "compound",
+      "split": "Lungen + Ödem",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Hüftbein",
+      "cls": "compound",
+      "split": "Hüft + Bein",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Genitalverstümmelung",
+      "cls": "compound",
+      "split": "Geni + tal + Verstümmelung",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Kohlenhydrathaushalt",
+      "cls": "compound",
+      "split": "Kohlenhydrat + haus + Halt",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Schleckzeug",
+      "cls": "compound",
+      "split": "Schleck + Zeug",
+      "evidence": "corpus analyzer"
+     },
+     {
+      "word": "Zinndioxid",
+      "cls": "compound",
+      "split": "Zinn + Dioxid",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Abtropfsieb",
+      "cls": "compound",
+      "split": "Abtropf + Sieb",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Stutzuhr",
+      "cls": "compound",
+      "split": "Stutz + Uhr",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schmierpapier",
+      "cls": "compound",
+      "split": "Schmier + Papier",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Oxidationskatalyse",
+      "cls": "compound",
+      "split": "Oxidations + Katalyse",
+      "evidence": "analyzer corpus"
+     },
+     {
+      "word": "Isotopenverhältnis",
+      "cls": "compound",
+      "split": "Isotopen + Verhältnis",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Mangandioxid",
+      "cls": "compound",
+      "split": "Mangan + Dioxid",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Hofschranze",
+      "cls": "compound",
+      "split": "Hof + Schranze",
+      "evidence": "analyzer analyzer"
+     }
+    ],
+    "fp": [
+     {
+      "word": "Abfallkerb",
+      "cls": "pseudo",
+      "split": "Abfall + Kerb",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Abflutzeit",
+      "cls": "pseudo",
+      "split": "Abflut + Zeit",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Alpahteilchen",
+      "cls": "pseudo",
+      "split": "Alpah + teil + Chen",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Aquareinpflanze",
+      "cls": "pseudo",
+      "split": "Aqua + rein + Pflanze",
+      "evidence": "compounds analyzer analyzer"
+     },
+     {
+      "word": "Arseniküsser",
+      "cls": "pseudo",
+      "split": "Arseni + Küsser",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Außneohr",
+      "cls": "pseudo",
+      "split": "Außne + Ohr",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Bewährungystrafe",
+      "cls": "pseudo",
+      "split": "Bewährungy + Strafe",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Blinklicht",
+      "cls": "noncompound",
+      "split": "Blink + Licht",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Brotböcker",
+      "cls": "pseudo",
+      "split": "Brot + Böcker",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Buchstaben",
+      "cls": "noncompound",
+      "split": "Buch + Staben",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Bädenfrost",
+      "cls": "pseudo",
+      "split": "Bäden + Frost",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Börsengagn",
+      "cls": "pseudo",
+      "split": "Börsen + Gagn",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Büchsentacher",
+      "cls": "pseudo",
+      "split": "Büchs + ent + Acher",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Büchvorstellung",
+      "cls": "pseudo",
+      "split": "Büch + vor + Stellung",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Büdenvereisung",
+      "cls": "pseudo",
+      "split": "Büden + Vereisung",
+      "evidence": "analyzer corpus"
+     },
+     {
+      "word": "Bünnschicht",
+      "cls": "pseudo",
+      "split": "Bünn + Schicht",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Datieverknüpfung",
+      "cls": "pseudo",
+      "split": "Datie + Verknüpfung",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Eichhörnchen",
+      "cls": "noncompound",
+      "split": "Eich + hör·n· + Chen",
+      "evidence": "analyzer analyzer compounds"
+     },
+     {
+      "word": "Elfetbeinküste",
+      "cls": "pseudo",
+      "split": "Elfet + bein + Küste",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Fahrschure",
+      "cls": "pseudo",
+      "split": "Fahr + Schure",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fallchschreibung",
+      "cls": "pseudo",
+      "split": "Fallch + Schreibung",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fermutöl",
+      "cls": "pseudo",
+      "split": "Fer + Mutöl",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Frauneproblem",
+      "cls": "pseudo",
+      "split": "Fraune + Problem",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Fühlerbortse",
+      "cls": "pseudo",
+      "split": "Fühl + erb + Ortse",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Gegend",
+      "cls": "noncompound",
+      "split": "Geg + End",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Gemeinschaftsgefehl",
+      "cls": "pseudo",
+      "split": "Gemein + schaftsge + Fehl",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Großhänder",
+      "cls": "pseudo",
+      "split": "Groß + Händer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Hausagestellter",
+      "cls": "pseudo",
+      "split": "Hausa + Gestellter",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Heimwerker",
+      "cls": "noncompound",
+      "split": "Heim + Werker",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Heizleiter",
+      "cls": "noncompound",
+      "split": "Heiz + Leiter",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Herstellungskostn",
+      "cls": "pseudo",
+      "split": "Herstell + ungs + Kostn",
+      "evidence": "analyzer compounds analyzer"
+     },
+     {
+      "word": "Hypochlorit",
+      "cls": "noncompound",
+      "split": "Hypo + Chlorit",
+      "evidence": "compounds compounds"
+     },
+     {
+      "word": "Häusrblock",
+      "cls": "pseudo",
+      "split": "Häusr + Block",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kamerad",
+      "cls": "noncompound",
+      "split": "Kame + Rad",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kettnehund",
+      "cls": "pseudo",
+      "split": "Kettne + Hund",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Klsterbrauerei",
+      "cls": "pseudo",
+      "split": "Klster + Brauerei",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kminzimmer",
+      "cls": "pseudo",
+      "split": "Kmin + Zimmer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kompensation",
+      "cls": "noncompound",
+      "split": "Kompens + Ation",
+      "evidence": "corpus compounds"
+     },
+     {
+      "word": "Konformation",
+      "cls": "noncompound",
+      "split": "Konform + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Kornaschule",
+      "cls": "pseudo",
+      "split": "Korna + Schule",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kugelager",
+      "cls": "pseudo",
+      "split": "Kugel + Ager",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kundnedienst",
+      "cls": "pseudo",
+      "split": "Kundne + Dienst",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Kurpentschrift",
+      "cls": "pseudo",
+      "split": "Kurp + ent + Schrift",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Lebkuchen",
+      "cls": "noncompound",
+      "split": "Leb + Kuchen",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Malonsäure",
+      "cls": "noncompound",
+      "split": "Malon + Säure",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Matthäus",
+      "cls": "noncompound",
+      "split": "Matt + Häus",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Messopcer",
+      "cls": "pseudo",
+      "split": "Mess·o· + Pcer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Militerfahrzeug",
+      "cls": "pseudo",
+      "split": "Militer + fahr + Zeug",
+      "evidence": "corpus analyzer analyzer"
+     },
+     {
+      "word": "Mittelstrecken",
+      "cls": "noncompound",
+      "split": "Mittel + Strecken",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Naturgischichte",
+      "cls": "pseudo",
+      "split": "Naturgi + Schichte",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Netzardesse",
+      "cls": "pseudo",
+      "split": "Netzar + Desse",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Obendrot",
+      "cls": "pseudo",
+      "split": "Obend + Rot",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Oberchenkelknochen",
+      "cls": "pseudo",
+      "split": "Oberch + enkel + Knochen",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Obgenschuss",
+      "cls": "pseudo",
+      "split": "Obgen + Schuss",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Oktaeder",
+      "cls": "noncompound",
+      "split": "Okta + Eder",
+      "evidence": "compounds name"
+     },
+     {
+      "word": "Organisation",
+      "cls": "noncompound",
+      "split": "Organis + Ation",
+      "evidence": "analyzer compounds"
+     },
+     {
+      "word": "Oxidation",
+      "cls": "noncompound",
+      "split": "Oxid + Ation",
+      "evidence": "compounds compounds"
+     },
+     {
+      "word": "Physiologie",
+      "cls": "noncompound",
+      "split": "Physio + Logie",
+      "evidence": "compounds compounds"
+     },
+     {
+      "word": "Pistazien",
+      "cls": "noncompound",
+      "split": "Pist + Azien",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Posaunencher",
+      "cls": "pseudo",
+      "split": "Posaunen + Cher",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Purpurreher",
+      "cls": "pseudo",
+      "split": "Purpur + Reher",
+      "evidence": "compounds analyzer"
+     },
+     {
+      "word": "Radfaherin",
+      "cls": "pseudo",
+      "split": "Radfa + Herin",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Radpsort",
+      "cls": "pseudo",
+      "split": "Radps + Ort",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rechtswissenschafn",
+      "cls": "pseudo",
+      "split": "Rechts + wissen + Schafn",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Redesnart",
+      "cls": "pseudo",
+      "split": "Redesn + Art",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rehinstadt",
+      "cls": "pseudo",
+      "split": "Rehin + Stadt",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rinshaus",
+      "cls": "pseudo",
+      "split": "Rins + Haus",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rnenrad",
+      "cls": "pseudo",
+      "split": "Rnen + Rad",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Rufdbrief",
+      "cls": "pseudo",
+      "split": "Rufd + Brief",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Runneschrift",
+      "cls": "pseudo",
+      "split": "Runne + Schrift",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Schlauberer",
+      "cls": "pseudo",
+      "split": "Schlau + Berer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Seemanrsgarn",
+      "cls": "pseudo",
+      "split": "See + manrs + Garn",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Sesserschmied",
+      "cls": "pseudo",
+      "split": "Sesser + Schmied",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Sitzplutz",
+      "cls": "pseudo",
+      "split": "Sitzp + Lutz",
+      "evidence": "analyzer name"
+     },
+     {
+      "word": "Straßenmalr",
+      "cls": "pseudo",
+      "split": "Straßen + Malr",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Strenenblume",
+      "cls": "pseudo",
+      "split": "Strenen + Blume",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Säugling",
+      "cls": "noncompound",
+      "split": "Säug + Ling",
+      "evidence": "compounds name"
+     },
+     {
+      "word": "Tagasausflug",
+      "cls": "pseudo",
+      "split": "Taga + saus + Flug",
+      "evidence": "analyzer analyzer analyzer"
+     },
+     {
+      "word": "Tausend",
+      "cls": "noncompound",
+      "split": "Taus + End",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Textilien",
+      "cls": "noncompound",
+      "split": "Texti + Lien",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Transformator",
+      "cls": "noncompound",
+      "split": "Trans + forma + Tor",
+      "evidence": "compounds analyzer analyzer"
+     },
+     {
+      "word": "Tuerart",
+      "cls": "pseudo",
+      "split": "Tuer + Art",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Türknekoffer",
+      "cls": "pseudo",
+      "split": "Türkne + Koffer",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Wasmeruhr",
+      "cls": "pseudo",
+      "split": "Wasmer + Uhr",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Weggefahrte",
+      "cls": "pseudo",
+      "split": "Weg + Gefahrte",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Widerrufs",
+      "cls": "noncompound",
+      "split": "Wider + Rufs",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zahnkaies",
+      "cls": "pseudo",
+      "split": "Zahn + Kaies",
+      "evidence": "analyzer analyzer"
+     },
+     {
+      "word": "Zwinkern",
+      "cls": "noncompound",
+      "split": "Zwin + Kern",
+      "evidence": "compounds analyzer"
+     }
+    ],
+    "fp_all": 88
+   }
+  }
+ },
+ "stage5": {
+  "params": {
+   "typo_z": 1.0,
+   "typo_routes": [
+    "scan"
+   ],
+   "typo_tail": true,
+   "hint_z": 2.0
+  },
+  "test": {
+   "before": {
+    "n": 12658,
+    "tp": 3860,
+    "fp": 328,
+    "fn": 880,
+    "tn": 7590,
+    "metrics": {
+     "precision": 0.9217,
+     "recall": 0.8143,
+     "specificity": 0.9586,
+     "f1": 0.8647,
+     "mcc": 0.795
+    },
+    "ci": {
+     "precision": [
+      0.9133,
+      0.9295
+     ],
+     "recall": [
+      0.8032,
+      0.8257
+     ],
+     "specificity": [
+      0.954,
+      0.9628
+     ],
+     "f1": [
+      0.8569,
+      0.8719
+     ],
+     "mcc": [
+      0.7835,
+      0.8056
+     ]
+    }
+   },
+   "after": {
+    "n": 12658,
+    "tp": 3839,
+    "fp": 189,
+    "fn": 901,
+    "tn": 7729,
+    "metrics": {
+     "precision": 0.9531,
+     "recall": 0.8099,
+     "specificity": 0.9761,
+     "f1": 0.8757,
+     "mcc": 0.8168
+    },
+    "ci": {
+     "precision": [
+      0.9463,
+      0.9591
+     ],
+     "recall": [
+      0.7986,
+      0.8215
+     ],
+     "specificity": [
+      0.9727,
+      0.9792
+     ],
+     "f1": [
+      0.8677,
+      0.8832
+     ],
+     "mcc": [
+      0.8062,
+      0.8272
+     ]
+    }
+   },
+   "diff": {
+    "differ": 160,
+    "only_a_right": 139,
+    "only_b_right": 21,
+    "precision": {
+     "delta": 0.0314,
+     "ci": [
+      0.0266,
+      0.0367
+     ]
+    },
+    "recall": {
+     "delta": -0.0044,
+     "ci": [
+      -0.0064,
+      -0.0028
+     ]
+    },
+    "specificity": {
+     "delta": 0.0176,
+     "ci": [
+      0.0147,
+      0.0205
+     ]
+    },
+    "f1": {
+     "delta": 0.011,
+     "ci": [
+      0.0085,
+      0.0136
+     ]
+    },
+    "mcc": {
+     "delta": 0.0217,
+     "ci": [
+      0.0174,
+      0.026
+     ]
+    }
+   },
+   "only": {
+    "page": {
+     "n": 12658,
+     "tp": 3839,
+     "fp": 189,
+     "fn": 901,
+     "tn": 7729,
+     "metrics": {
+      "precision": 0.9531,
+      "recall": 0.8099,
+      "specificity": 0.9761,
+      "f1": 0.8757,
+      "mcc": 0.8168
+     },
+     "diff": {
+      "differ": 160,
+      "only_a_right": 139,
+      "only_b_right": 21,
+      "precision": {
+       "delta": 0.0314,
+       "ci": [
+        0.0263,
+        0.0367
+       ]
+      },
+      "recall": {
+       "delta": -0.0044,
+       "ci": [
+        -0.0064,
+        -0.0027
+       ]
+      },
+      "specificity": {
+       "delta": 0.0176,
+       "ci": [
+        0.0147,
+        0.0206
+       ]
+      },
+      "f1": {
+       "delta": 0.011,
+       "ci": [
+        0.0085,
+        0.0135
+       ]
+      },
+      "mcc": {
+       "delta": 0.0217,
+       "ci": [
+        0.0173,
+        0.0262
+       ]
+      }
+     },
+     "moved": {
+      "compound": 21,
+      "noncompound": 1,
+      "pseudo": 138
+     }
+    },
+    "no_tail": {
+     "n": 12658,
+     "tp": 3840,
+     "fp": 199,
+     "fn": 900,
+     "tn": 7719,
+     "metrics": {
+      "precision": 0.9507,
+      "recall": 0.8101,
+      "specificity": 0.9749,
+      "f1": 0.8748,
+      "mcc": 0.8151
+     },
+     "diff": {
+      "differ": 149,
+      "only_a_right": 129,
+      "only_b_right": 20,
+      "precision": {
+       "delta": 0.029,
+       "ci": [
+        0.0241,
+        0.0341
+       ]
+      },
+      "recall": {
+       "delta": -0.0042,
+       "ci": [
+        -0.0062,
+        -0.0025
+       ]
+      },
+      "specificity": {
+       "delta": 0.0163,
+       "ci": [
+        0.0136,
+        0.0191
+       ]
+      },
+      "f1": {
+       "delta": 0.0101,
+       "ci": [
+        0.0078,
+        0.0126
+       ]
+      },
+      "mcc": {
+       "delta": 0.02,
+       "ci": [
+        0.016,
+        0.0245
+       ]
+      }
+     },
+     "moved": {
+      "compound": 20,
+      "noncompound": 1,
+      "pseudo": 128
+     }
+    },
+    "scan_1.5": {
+     "n": 12658,
+     "tp": 3852,
+     "fp": 219,
+     "fn": 888,
+     "tn": 7699,
+     "metrics": {
+      "precision": 0.9462,
+      "recall": 0.8127,
+      "specificity": 0.9723,
+      "f1": 0.8744,
+      "mcc": 0.8134
+     },
+     "diff": {
+      "differ": 117,
+      "only_a_right": 109,
+      "only_b_right": 8,
+      "precision": {
+       "delta": 0.0245,
+       "ci": [
+        0.0199,
+        0.0292
+       ]
+      },
+      "recall": {
+       "delta": -0.0017,
+       "ci": [
+        -0.003,
+        -0.0006
+       ]
+      },
+      "specificity": {
+       "delta": 0.0138,
+       "ci": [
+        0.0112,
+        0.0164
+       ]
+      },
+      "f1": {
+       "delta": 0.0097,
+       "ci": [
+        0.0075,
+        0.0119
+       ]
+      },
+      "mcc": {
+       "delta": 0.0183,
+       "ci": [
+        0.0145,
+        0.0224
+       ]
+      }
+     },
+     "moved": {
+      "compound": 8,
+      "noncompound": 0,
+      "pseudo": 109
+     }
+    },
+    "scan_2.0": {
+     "n": 12658,
+     "tp": 3854,
+     "fp": 243,
+     "fn": 886,
+     "tn": 7675,
+     "metrics": {
+      "precision": 0.9407,
+      "recall": 0.8131,
+      "specificity": 0.9693,
+      "f1": 0.8722,
+      "mcc": 0.8093
+     },
+     "diff": {
+      "differ": 91,
+      "only_a_right": 85,
+      "only_b_right": 6,
+      "precision": {
+       "delta": 0.019,
+       "ci": [
+        0.015,
+        0.023
+       ]
+      },
+      "recall": {
+       "delta": -0.0013,
+       "ci": [
+        -0.0023,
+        -0.0004
+       ]
+      },
+      "specificity": {
+       "delta": 0.0107,
+       "ci": [
+        0.0085,
+        0.0131
+       ]
+      },
+      "f1": {
+       "delta": 0.0075,
+       "ci": [
+        0.0056,
+        0.0094
+       ]
+      },
+      "mcc": {
+       "delta": 0.0143,
+       "ci": [
+        0.0109,
+        0.0176
+       ]
+      }
+     },
+     "moved": {
+      "compound": 6,
+      "noncompound": 0,
+      "pseudo": 85
+     }
+    },
+    "all_1.0": {
+     "n": 12658,
+     "tp": 3750,
+     "fp": 178,
+     "fn": 990,
+     "tn": 7740,
+     "metrics": {
+      "precision": 0.9547,
+      "recall": 0.7911,
+      "specificity": 0.9775,
+      "f1": 0.8653,
+      "mcc": 0.8042
+     },
+     "diff": {
+      "differ": 260,
+      "only_a_right": 150,
+      "only_b_right": 110,
+      "precision": {
+       "delta": 0.033,
+       "ci": [
+        0.0278,
+        0.0387
+       ]
+      },
+      "recall": {
+       "delta": -0.0232,
+       "ci": [
+        -0.0273,
+        -0.0189
+       ]
+      },
+      "specificity": {
+       "delta": 0.0189,
+       "ci": [
+        0.0162,
+        0.022
+       ]
+      },
+      "f1": {
+       "delta": 0.0006,
+       "ci": [
+        -0.0028,
+        0.0041
+       ]
+      },
+      "mcc": {
+       "delta": 0.0091,
+       "ci": [
+        0.0041,
+        0.0147
+       ]
+      }
+     },
+     "moved": {
+      "compound": 110,
+      "noncompound": 5,
+      "pseudo": 145
+     }
+    },
+    "all_2.0": {
+     "n": 12658,
+     "tp": 3824,
+     "fp": 238,
+     "fn": 916,
+     "tn": 7680,
+     "metrics": {
+      "precision": 0.9414,
+      "recall": 0.8068,
+      "specificity": 0.9699,
+      "f1": 0.8689,
+      "mcc": 0.8052
+     },
+     "diff": {
+      "differ": 126,
+      "only_a_right": 90,
+      "only_b_right": 36,
+      "precision": {
+       "delta": 0.0197,
+       "ci": [
+        0.0157,
+        0.0239
+       ]
+      },
+      "recall": {
+       "delta": -0.0076,
+       "ci": [
+        -0.0102,
+        -0.0052
+       ]
+      },
+      "specificity": {
+       "delta": 0.0114,
+       "ci": [
+        0.0091,
+        0.0138
+       ]
+      },
+      "f1": {
+       "delta": 0.0042,
+       "ci": [
+        0.002,
+        0.0066
+       ]
+      },
+      "mcc": {
+       "delta": 0.0102,
+       "ci": [
+        0.0064,
+        0.0141
+       ]
+      }
+     },
+     "moved": {
+      "compound": 36,
+      "noncompound": 1,
+      "pseudo": 89
+     }
+    }
+   },
+   "pseudo_before": 186,
+   "pseudo_after": 48,
+   "pseudo_all": 4107,
+   "hinted": {
+    "compound": 30,
+    "noncompound": 1,
+    "pseudo": 4
+   },
+   "examples": {
+    "lost": [
+     {
+      "word": "Albertaner",
+      "cls": "compound",
+      "split": "Alber + Taner",
+      "near": "albertiner",
+      "near_z": 1.28,
+      "edit": "sub"
+     },
+     {
+      "word": "Aschlauch",
+      "cls": "compound",
+      "split": "Asch + Lauch",
+      "near": "schlauch",
+      "near_z": 3.71,
+      "edit": "del"
+     },
+     {
+      "word": "Braunerz",
+      "cls": "compound",
+      "split": "Braun + Erz",
+      "near": "brauners",
+      "near_z": 1.43,
+      "edit": "sub"
+     },
+     {
+      "word": "Durchschlagsspannung",
+      "cls": "compound",
+      "split": "Durch + schlag·s· + Spannung",
+      "near": "durchschlagspannung",
+      "near_z": 1.02,
+      "edit": "del"
+     },
+     {
+      "word": "Erdwolf",
+      "cls": "compound",
+      "split": "Erd + Wolf",
+      "near": "erdolf",
+      "near_z": 2.31,
+      "edit": "del"
+     },
+     {
+      "word": "Flitzkacke",
+      "cls": "compound",
+      "split": "Flitz + Kacke",
+      "near": "flitzekacke",
+      "near_z": 1.21,
+      "edit": "ins"
+     },
+     {
+      "word": "Färbmittel",
+      "cls": "compound",
+      "split": "Färb + Mittel",
+      "near": "färbemittel",
+      "near_z": 2.08,
+      "edit": "ins"
+     },
+     {
+      "word": "Gespenstschrecke",
+      "cls": "compound",
+      "split": "Gespenst + Schrecke",
+      "near": "gespenstschrecken",
+      "near_z": 1.08,
+      "edit": "ins"
+     },
+     {
+      "word": "Habtachtstellung",
+      "cls": "compound",
+      "split": "Habt + acht + Stellung",
+      "near": "habachtstellung",
+      "near_z": 1.28,
+      "edit": "del"
+     },
+     {
+      "word": "Hausbesetzerin",
+      "cls": "compound",
+      "split": "Haus + Besetzerin",
+      "near": "hausbesitzerin",
+      "near_z": 2.1,
+      "edit": "sub"
+     },
+     {
+      "word": "Hilfswilliger",
+      "cls": "compound",
+      "split": "Hilfs + will + Iger",
+      "near": "hilfswilligen",
+      "near_z": 1.2,
+      "edit": "sub"
+     },
+     {
+      "word": "Kragstein",
+      "cls": "compound",
+      "split": "Krag + Stein",
+      "near": "fragstein",
+      "near_z": 1.06,
+      "edit": "sub"
+     },
+     {
+      "word": "Lokomotivführerin",
+      "cls": "compound",
+      "split": "Lokomotiv + Führerin",
+      "near": "lokomotivführern",
+      "near_z": 1.15,
+      "edit": "del"
+     },
+     {
+      "word": "Schandblatt",
+      "cls": "compound",
+      "split": "Schand + Blatt",
+      "near": "schundblatt",
+      "near_z": 1.92,
+      "edit": "sub"
+     },
+     {
+      "word": "Schwerstverbrechen",
+      "cls": "compound",
+      "split": "Schwerst + Verbrechen",
+      "near": "schwerstverbrecher",
+      "near_z": 1.2,
+      "edit": "sub"
+     },
+     {
+      "word": "Schwerstverletzter",
+      "cls": "compound",
+      "split": "Schwers + tver + Letzter",
+      "near": "schwerstverletzten",
+      "near_z": 1.43,
+      "edit": "sub"
+     },
+     {
+      "word": "Spagettieis",
+      "cls": "compound",
+      "split": "Spagetti + Eis",
+      "near": "spaghettieis",
+      "near_z": 1.42,
+      "edit": "ins"
+     },
+     {
+      "word": "Tagestouristin",
+      "cls": "compound",
+      "split": "Tages + Touristin",
+      "near": "tagestouristen",
+      "near_z": 1.95,
+      "edit": "sub"
+     },
+     {
+      "word": "Triefnase",
+      "cls": "compound",
+      "split": "Trief + Nase",
+      "near": "triefnass",
+      "near_z": 1.21,
+      "edit": "sub"
+     },
+     {
+      "word": "Untertagbau",
+      "cls": "compound",
+      "split": "Unter + tag + Bau",
+      "near": "untertagebau",
+      "near_z": 1.45,
+      "edit": "ins"
+     },
+     {
+      "word": "Wesfall",
+      "cls": "compound",
+      "split": "Wes + Fall",
+      "near": "wegfall",
+      "near_z": 3.59,
+      "edit": "sub"
+     }
+    ],
+    "real": [
+     {
+      "word": "Entfeuchter",
+      "cls": "noncompound",
+      "split": "Ent + Feuchter",
+      "near": "entfeuchten",
+      "near_z": 1.18,
+      "edit": "sub"
+     }
+    ],
+    "made": [
+     {
+      "word": "Sehsonn",
+      "cls": "pseudo",
+      "split": "Seh + Sonn",
+      "near": "sehsinn",
+      "near_z": 1.82,
+      "edit": "sub"
+     },
+     {
+      "word": "Bidegast",
+      "cls": "pseudo",
+      "split": "Bide + Gast",
+      "near": "badegast",
+      "near_z": 2.22,
+      "edit": "sub"
+     },
+     {
+      "word": "Nommerreifen",
+      "cls": "pseudo",
+      "split": "Nomm·er· + Reifen",
+      "near": "sommerreifen",
+      "near_z": 2.87,
+      "edit": "sub"
+     },
+     {
+      "word": "Tonatube",
+      "cls": "pseudo",
+      "split": "Tona + Tube",
+      "near": "tontaube",
+      "near_z": 1.03,
+      "edit": "swap"
+     },
+     {
+      "word": "Komplexvebindung",
+      "cls": "pseudo",
+      "split": "Komplex + vebi·n· + Dung",
+      "near": "komplexverbindung",
+      "near_z": 1.08,
+      "edit": "ins"
+     },
+     {
+      "word": "Gusseisn",
+      "cls": "pseudo",
+      "split": "Guss + Eisn",
+      "near": "gusseisen",
+      "near_z": 3.01,
+      "edit": "ins"
+     },
+     {
+      "word": "Schwabenladn",
+      "cls": "pseudo",
+      "split": "Schwaben + Ladn",
+      "near": "schwabenland",
+      "near_z": 2.64,
+      "edit": "swap"
+     },
+     {
+      "word": "Almmbraten",
+      "cls": "pseudo",
+      "split": "Almm + Braten",
+      "near": "lammbraten",
+      "near_z": 1.68,
+      "edit": "swap"
+     },
+     {
+      "word": "Schneeballsysten",
+      "cls": "pseudo",
+      "split": "Schnee + ballsy + Sten",
+      "near": "schneeballsystem",
+      "near_z": 2.55,
+      "edit": "sub"
+     },
+     {
+      "word": "Schachrbett",
+      "cls": "pseudo",
+      "split": "Schachr + Bett",
+      "near": "schachbrett",
+      "near_z": 2.73,
+      "edit": "swap"
+     },
+     {
+      "word": "Ackerbofen",
+      "cls": "pseudo",
+      "split": "Ackerb + Ofen",
+      "near": "ackerboden",
+      "near_z": 2.21,
+      "edit": "sub"
+     },
+     {
+      "word": "Speirwerfer",
+      "cls": "pseudo",
+      "split": "Speir + Werfer",
+      "near": "speerwerfer",
+      "near_z": 2.1,
+      "edit": "sub"
+     },
+     {
+      "word": "Bankschaletr",
+      "cls": "pseudo",
+      "split": "Banks + Chaletr",
+      "near": "bankschalter",
+      "near_z": 1.91,
+      "edit": "swap"
+     },
+     {
+      "word": "Schlüsselkidn",
+      "cls": "pseudo",
+      "split": "Schlüssel + Kidn",
+      "near": "schlüsselkind",
+      "near_z": 1.39,
+      "edit": "swap"
+     }
+    ],
+    "left": [
+     {
+      "word": "Europrat",
+      "split": "Europ + Rat",
+      "route": "stats",
+      "hint": "europarat"
+     },
+     {
+      "word": "Drogendeauftragter",
+      "split": "Drog + ende + Auftragter",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Kernwaffemtechnik",
+      "split": "Kern + waffem + Technik",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Nasemlaut",
+      "split": "Nasem + Laut",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Sprachapruf",
+      "split": "Sprach + Apruf",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Leberdeeneration",
+      "split": "Leb + erdeene + Ration",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Pfautabue",
+      "split": "Pfau + Tabue",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Löcheleitung",
+      "split": "Löche + Leitung",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Sjammtischdimension",
+      "split": "Sjammtisch + Dimension",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Entwicklungsfakter",
+      "split": "Entwicklungs + Fakter",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Sesseleiste",
+      "split": "Sesse + Leiste",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Bionenstachel",
+      "split": "Bionen + Stachel",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Klippdachp",
+      "split": "Klipp + Dachp",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Malerbänd",
+      "split": "Maler + Bänd",
+      "route": "scan",
+      "hint": ""
+     }
+    ]
+   }
+  },
+  "dev": {
+   "before": {
+    "n": 5722,
+    "tp": 1755,
+    "fp": 133,
+    "fn": 404,
+    "tn": 3430,
+    "metrics": {
+     "precision": 0.9296,
+     "recall": 0.8129,
+     "specificity": 0.9627,
+     "f1": 0.8673,
+     "mcc": 0.7995
+    },
+    "ci": {
+     "precision": [
+      0.9182,
+      0.9399
+     ],
+     "recall": [
+      0.7958,
+      0.8293
+     ],
+     "specificity": [
+      0.9561,
+      0.9683
+     ],
+     "f1": [
+      0.8562,
+      0.8784
+     ],
+     "mcc": [
+      0.7839,
+      0.815
+     ]
+    }
+   },
+   "after": {
+    "n": 5722,
+    "tp": 1749,
+    "fp": 78,
+    "fn": 410,
+    "tn": 3485,
+    "metrics": {
+     "precision": 0.9573,
+     "recall": 0.8101,
+     "specificity": 0.9781,
+     "f1": 0.8776,
+     "mcc": 0.8195
+    },
+    "ci": {
+     "precision": [
+      0.9473,
+      0.966
+     ],
+     "recall": [
+      0.7929,
+      0.8255
+     ],
+     "specificity": [
+      0.973,
+      0.9825
+     ],
+     "f1": [
+      0.8665,
+      0.8881
+     ],
+     "mcc": [
+      0.8047,
+      0.8344
+     ]
+    }
+   },
+   "diff": {
+    "differ": 61,
+    "only_a_right": 55,
+    "only_b_right": 6,
+    "precision": {
+     "delta": 0.0278,
+     "ci": [
+      0.0207,
+      0.0354
+     ]
+    },
+    "recall": {
+     "delta": -0.0028,
+     "ci": [
+      -0.0052,
+      -0.0009
+     ]
+    },
+    "specificity": {
+     "delta": 0.0154,
+     "ci": [
+      0.0115,
+      0.0198
+     ]
+    },
+    "f1": {
+     "delta": 0.0103,
+     "ci": [
+      0.0069,
+      0.0137
+     ]
+    },
+    "mcc": {
+     "delta": 0.02,
+     "ci": [
+      0.014,
+      0.0263
+     ]
+    }
+   },
+   "only": {
+    "page": {
+     "n": 5722,
+     "tp": 1749,
+     "fp": 78,
+     "fn": 410,
+     "tn": 3485,
+     "metrics": {
+      "precision": 0.9573,
+      "recall": 0.8101,
+      "specificity": 0.9781,
+      "f1": 0.8776,
+      "mcc": 0.8195
+     },
+     "diff": {
+      "differ": 61,
+      "only_a_right": 55,
+      "only_b_right": 6,
+      "precision": {
+       "delta": 0.0278,
+       "ci": [
+        0.0209,
+        0.0354
+       ]
+      },
+      "recall": {
+       "delta": -0.0028,
+       "ci": [
+        -0.0054,
+        -0.0009
+       ]
+      },
+      "specificity": {
+       "delta": 0.0154,
+       "ci": [
+        0.0116,
+        0.0196
+       ]
+      },
+      "f1": {
+       "delta": 0.0103,
+       "ci": [
+        0.007,
+        0.0138
+       ]
+      },
+      "mcc": {
+       "delta": 0.02,
+       "ci": [
+        0.0144,
+        0.026
+       ]
+      }
+     },
+     "moved": {
+      "compound": 6,
+      "noncompound": 0,
+      "pseudo": 55
+     }
+    },
+    "no_tail": {
+     "n": 5722,
+     "tp": 1749,
+     "fp": 78,
+     "fn": 410,
+     "tn": 3485,
+     "metrics": {
+      "precision": 0.9573,
+      "recall": 0.8101,
+      "specificity": 0.9781,
+      "f1": 0.8776,
+      "mcc": 0.8195
+     },
+     "diff": {
+      "differ": 61,
+      "only_a_right": 55,
+      "only_b_right": 6,
+      "precision": {
+       "delta": 0.0278,
+       "ci": [
+        0.0205,
+        0.0353
+       ]
+      },
+      "recall": {
+       "delta": -0.0028,
+       "ci": [
+        -0.0051,
+        -0.0009
+       ]
+      },
+      "specificity": {
+       "delta": 0.0154,
+       "ci": [
+        0.0115,
+        0.0196
+       ]
+      },
+      "f1": {
+       "delta": 0.0103,
+       "ci": [
+        0.0068,
+        0.0138
+       ]
+      },
+      "mcc": {
+       "delta": 0.02,
+       "ci": [
+        0.0139,
+        0.0261
+       ]
+      }
+     },
+     "moved": {
+      "compound": 6,
+      "noncompound": 0,
+      "pseudo": 55
+     }
+    },
+    "scan_1.5": {
+     "n": 5722,
+     "tp": 1752,
+     "fp": 89,
+     "fn": 407,
+     "tn": 3474,
+     "metrics": {
+      "precision": 0.9517,
+      "recall": 0.8115,
+      "specificity": 0.975,
+      "f1": 0.876,
+      "mcc": 0.8161
+     },
+     "diff": {
+      "differ": 47,
+      "only_a_right": 44,
+      "only_b_right": 3,
+      "precision": {
+       "delta": 0.0221,
+       "ci": [
+        0.0158,
+        0.0287
+       ]
+      },
+      "recall": {
+       "delta": -0.0014,
+       "ci": [
+        -0.0028,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0123,
+       "ci": [
+        0.0089,
+        0.016
+       ]
+      },
+      "f1": {
+       "delta": 0.0087,
+       "ci": [
+        0.006,
+        0.0117
+       ]
+      },
+      "mcc": {
+       "delta": 0.0166,
+       "ci": [
+        0.0118,
+        0.0221
+       ]
+      }
+     },
+     "moved": {
+      "compound": 3,
+      "noncompound": 0,
+      "pseudo": 44
+     }
+    },
+    "scan_2.0": {
+     "n": 5722,
+     "tp": 1754,
+     "fp": 99,
+     "fn": 405,
+     "tn": 3464,
+     "metrics": {
+      "precision": 0.9466,
+      "recall": 0.8124,
+      "specificity": 0.9722,
+      "f1": 0.8744,
+      "mcc": 0.8128
+     },
+     "diff": {
+      "differ": 35,
+      "only_a_right": 34,
+      "only_b_right": 1,
+      "precision": {
+       "delta": 0.017,
+       "ci": [
+        0.0117,
+        0.0235
+       ]
+      },
+      "recall": {
+       "delta": -0.0005,
+       "ci": [
+        -0.0018,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0095,
+       "ci": [
+        0.0065,
+        0.0132
+       ]
+      },
+      "f1": {
+       "delta": 0.0071,
+       "ci": [
+        0.0046,
+        0.01
+       ]
+      },
+      "mcc": {
+       "delta": 0.0133,
+       "ci": [
+        0.0089,
+        0.0185
+       ]
+      }
+     },
+     "moved": {
+      "compound": 1,
+      "noncompound": 0,
+      "pseudo": 34
+     }
+    },
+    "all_1.0": {
+     "n": 5722,
+     "tp": 1711,
+     "fp": 73,
+     "fn": 448,
+     "tn": 3490,
+     "metrics": {
+      "precision": 0.9591,
+      "recall": 0.7925,
+      "specificity": 0.9795,
+      "f1": 0.8679,
+      "mcc": 0.8078
+     },
+     "diff": {
+      "differ": 104,
+      "only_a_right": 60,
+      "only_b_right": 44,
+      "precision": {
+       "delta": 0.0295,
+       "ci": [
+        0.0218,
+        0.0379
+       ]
+      },
+      "recall": {
+       "delta": -0.0204,
+       "ci": [
+        -0.0265,
+        -0.0145
+       ]
+      },
+      "specificity": {
+       "delta": 0.0168,
+       "ci": [
+        0.0125,
+        0.0215
+       ]
+      },
+      "f1": {
+       "delta": 0.0006,
+       "ci": [
+        -0.0045,
+        0.0058
+       ]
+      },
+      "mcc": {
+       "delta": 0.0083,
+       "ci": [
+        0.0003,
+        0.0165
+       ]
+      }
+     },
+     "moved": {
+      "compound": 44,
+      "noncompound": 4,
+      "pseudo": 56
+     }
+    },
+    "all_2.0": {
+     "n": 5722,
+     "tp": 1742,
+     "fp": 96,
+     "fn": 417,
+     "tn": 3467,
+     "metrics": {
+      "precision": 0.9478,
+      "recall": 0.8069,
+      "specificity": 0.9731,
+      "f1": 0.8717,
+      "mcc": 0.8096
+     },
+     "diff": {
+      "differ": 50,
+      "only_a_right": 37,
+      "only_b_right": 13,
+      "precision": {
+       "delta": 0.0182,
+       "ci": [
+        0.0128,
+        0.0243
+       ]
+      },
+      "recall": {
+       "delta": -0.006,
+       "ci": [
+        -0.0094,
+        -0.0028
+       ]
+      },
+      "specificity": {
+       "delta": 0.0104,
+       "ci": [
+        0.0073,
+        0.0137
+       ]
+      },
+      "f1": {
+       "delta": 0.0043,
+       "ci": [
+        0.0011,
+        0.0077
+       ]
+      },
+      "mcc": {
+       "delta": 0.0101,
+       "ci": [
+        0.0049,
+        0.0155
+       ]
+      }
+     },
+     "moved": {
+      "compound": 13,
+      "noncompound": 2,
+      "pseudo": 35
+     }
+    }
+   },
+   "pseudo_before": 64,
+   "pseudo_after": 9,
+   "pseudo_all": 1893,
+   "hinted": {
+    "compound": 12,
+    "noncompound": 2,
+    "pseudo": 1
+   },
+   "examples": {
+    "lost": [
+     {
+      "word": "Bessarabiendeutscher",
+      "cls": "compound",
+      "split": "Bess + arabien + Deutscher",
+      "near": "bessarabiendeutschen",
+      "near_z": 1.04,
+      "edit": "sub"
+     },
+     {
+      "word": "Elbenkönigin",
+      "cls": "compound",
+      "split": "Elben + Königin",
+      "near": "elfenkönigin",
+      "near_z": 1.66,
+      "edit": "sub"
+     },
+     {
+      "word": "Harnrohre",
+      "cls": "compound",
+      "split": "Harn + Rohre",
+      "near": "harnröhre",
+      "near_z": 2.77,
+      "edit": "sub"
+     },
+     {
+      "word": "Lippfisch",
+      "cls": "compound",
+      "split": "Lipp + Fisch",
+      "near": "lippisch",
+      "near_z": 1.42,
+      "edit": "del"
+     },
+     {
+      "word": "Rennradfahrerin",
+      "cls": "compound",
+      "split": "Renn + rad + Fahrerin",
+      "near": "rennradfahrern",
+      "near_z": 1.39,
+      "edit": "del"
+     },
+     {
+      "word": "Wellenreiher",
+      "cls": "compound",
+      "split": "Wellen + Reiher",
+      "near": "wellenreiter",
+      "near_z": 1.91,
+      "edit": "sub"
+     }
+    ],
+    "real": [],
+    "made": [
+     {
+      "word": "Kurpentschrift",
+      "cls": "pseudo",
+      "split": "Kurp + ent + Schrift",
+      "near": "kurrentschrift",
+      "near_z": 1.87,
+      "edit": "sub"
+     },
+     {
+      "word": "Aquareinpflanze",
+      "cls": "pseudo",
+      "split": "Aqua + rein + Pflanze",
+      "near": "aquarienpflanze",
+      "near_z": 1.31,
+      "edit": "swap"
+     },
+     {
+      "word": "Häusrblock",
+      "cls": "pseudo",
+      "split": "Häusr + Block",
+      "near": "häuserblock",
+      "near_z": 2.39,
+      "edit": "ins"
+     },
+     {
+      "word": "Netzardesse",
+      "cls": "pseudo",
+      "split": "Netzar + Desse",
+      "near": "netzadresse",
+      "near_z": 1.04,
+      "edit": "swap"
+     },
+     {
+      "word": "Radfaherin",
+      "cls": "pseudo",
+      "split": "Radfa + Herin",
+      "near": "radfahrerin",
+      "near_z": 2.93,
+      "edit": "ins"
+     },
+     {
+      "word": "Frauneproblem",
+      "cls": "pseudo",
+      "split": "Fraune + Problem",
+      "near": "frauenproblem",
+      "near_z": 1.81,
+      "edit": "swap"
+     },
+     {
+      "word": "Elfetbeinküste",
+      "cls": "pseudo",
+      "split": "Elfet + bein + Küste",
+      "near": "elfenbeinküste",
+      "near_z": 3.17,
+      "edit": "sub"
+     },
+     {
+      "word": "Kundnedienst",
+      "cls": "pseudo",
+      "split": "Kundne + Dienst",
+      "near": "kundendienst",
+      "near_z": 3.11,
+      "edit": "swap"
+     },
+     {
+      "word": "Rufdbrief",
+      "cls": "pseudo",
+      "split": "Rufd + Brief",
+      "near": "rundbrief",
+      "near_z": 2.6,
+      "edit": "sub"
+     },
+     {
+      "word": "Alpahteilchen",
+      "cls": "pseudo",
+      "split": "Alpah + teil + Chen",
+      "near": "alphateilchen",
+      "near_z": 1.45,
+      "edit": "swap"
+     },
+     {
+      "word": "Kugelager",
+      "cls": "pseudo",
+      "split": "Kugel + Ager",
+      "near": "kugellager",
+      "near_z": 2.45,
+      "edit": "ins"
+     },
+     {
+      "word": "Kornaschule",
+      "cls": "pseudo",
+      "split": "Korna + Schule",
+      "near": "koranschule",
+      "near_z": 2.08,
+      "edit": "swap"
+     },
+     {
+      "word": "Abflutzeit",
+      "cls": "pseudo",
+      "split": "Abflut + Zeit",
+      "near": "abflugzeit",
+      "near_z": 1.63,
+      "edit": "sub"
+     },
+     {
+      "word": "Messopcer",
+      "cls": "pseudo",
+      "split": "Mess·o· + Pcer",
+      "near": "messopfer",
+      "near_z": 1.89,
+      "edit": "sub"
+     }
+    ],
+    "left": [
+     {
+      "word": "Arseniküsser",
+      "split": "Arseni + Küsser",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Laufpiss",
+      "split": "Lauf + Piss",
+      "route": "stats",
+      "hint": "laufpass"
+     },
+     {
+      "word": "Brotböcker",
+      "split": "Brot + Böcker",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Strenenblume",
+      "split": "Strenen + Blume",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Büdenvereisung",
+      "split": "Büden + Vereisung",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Fermutöl",
+      "split": "Fer + Mutöl",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Datieverknüpfung",
+      "split": "Datie + Verknüpfung",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Fühlerbortse",
+      "split": "Fühl + erb + Ortse",
+      "route": "scan",
+      "hint": ""
+     },
+     {
+      "word": "Türknekoffer",
+      "split": "Türkne + Koffer",
+      "route": "scan",
+      "hint": ""
+     }
+    ]
+   }
+  }
+ },
+ "stage6": {
+  "params": {
+   "loan": "strict",
+   "syllable": true
+  },
+  "test": {
+   "before": {
+    "n": 12658,
+    "tp": 3839,
+    "fp": 189,
+    "fn": 901,
+    "tn": 7729,
+    "metrics": {
+     "precision": 0.9531,
+     "recall": 0.8099,
+     "specificity": 0.9761,
+     "f1": 0.8757,
+     "mcc": 0.8168
+    },
+    "ci": {
+     "precision": [
+      0.9463,
+      0.9591
+     ],
+     "recall": [
+      0.7986,
+      0.8215
+     ],
+     "specificity": [
+      0.9727,
+      0.9792
+     ],
+     "f1": [
+      0.8677,
+      0.8832
+     ],
+     "mcc": [
+      0.8062,
+      0.8272
+     ]
+    }
+   },
+   "after": {
+    "n": 12658,
+    "tp": 3836,
+    "fp": 146,
+    "fn": 904,
+    "tn": 7772,
+    "metrics": {
+     "precision": 0.9633,
+     "recall": 0.8093,
+     "specificity": 0.9816,
+     "f1": 0.8796,
+     "mcc": 0.8243
+    },
+    "ci": {
+     "precision": [
+      0.9576,
+      0.969
+     ],
+     "recall": [
+      0.7974,
+      0.8204
+     ],
+     "specificity": [
+      0.9785,
+      0.9844
+     ],
+     "f1": [
+      0.8721,
+      0.8864
+     ],
+     "mcc": [
+      0.8144,
+      0.8342
+     ]
+    }
+   },
+   "diff": {
+    "differ": 46,
+    "only_a_right": 43,
+    "only_b_right": 3,
+    "precision": {
+     "delta": 0.0103,
+     "ci": [
+      0.0073,
+      0.0135
+     ]
+    },
+    "recall": {
+     "delta": -0.0006,
+     "ci": [
+      -0.0015,
+      0.0
+     ]
+    },
+    "specificity": {
+     "delta": 0.0054,
+     "ci": [
+      0.0038,
+      0.0071
+     ]
+    },
+    "f1": {
+     "delta": 0.0039,
+     "ci": [
+      0.0026,
+      0.0054
+     ]
+    },
+    "mcc": {
+     "delta": 0.0075,
+     "ci": [
+      0.0052,
+      0.0101
+     ]
+    }
+   },
+   "only": {
+    "page": {
+     "n": 12658,
+     "tp": 3836,
+     "fp": 146,
+     "fn": 904,
+     "tn": 7772,
+     "metrics": {
+      "precision": 0.9633,
+      "recall": 0.8093,
+      "specificity": 0.9816,
+      "f1": 0.8796,
+      "mcc": 0.8243
+     },
+     "diff": {
+      "differ": 46,
+      "only_a_right": 43,
+      "only_b_right": 3,
+      "precision": {
+       "delta": 0.0103,
+       "ci": [
+        0.0074,
+        0.0133
+       ]
+      },
+      "recall": {
+       "delta": -0.0006,
+       "ci": [
+        -0.0015,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0054,
+       "ci": [
+        0.0039,
+        0.0071
+       ]
+      },
+      "f1": {
+       "delta": 0.0039,
+       "ci": [
+        0.0027,
+        0.0053
+       ]
+      },
+      "mcc": {
+       "delta": 0.0075,
+       "ci": [
+        0.0053,
+        0.0099
+       ]
+      }
+     },
+     "moved": {
+      "compound": 3,
+      "noncompound": 43,
+      "pseudo": 0
+     }
+    },
+    "loan_only": {
+     "n": 12658,
+     "tp": 3838,
+     "fp": 156,
+     "fn": 902,
+     "tn": 7762,
+     "metrics": {
+      "precision": 0.9609,
+      "recall": 0.8097,
+      "specificity": 0.9803,
+      "f1": 0.8789,
+      "mcc": 0.8227
+     },
+     "diff": {
+      "differ": 34,
+      "only_a_right": 33,
+      "only_b_right": 1,
+      "precision": {
+       "delta": 0.0079,
+       "ci": [
+        0.0054,
+        0.0107
+       ]
+      },
+      "recall": {
+       "delta": -0.0002,
+       "ci": [
+        -0.0006,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0042,
+       "ci": [
+        0.0029,
+        0.0057
+       ]
+      },
+      "f1": {
+       "delta": 0.0032,
+       "ci": [
+        0.0021,
+        0.0043
+       ]
+      },
+      "mcc": {
+       "delta": 0.006,
+       "ci": [
+        0.004,
+        0.0082
+       ]
+      }
+     },
+     "moved": {
+      "compound": 1,
+      "noncompound": 33,
+      "pseudo": 0
+     }
+    },
+    "syllable_only": {
+     "n": 12658,
+     "tp": 3837,
+     "fp": 167,
+     "fn": 903,
+     "tn": 7751,
+     "metrics": {
+      "precision": 0.9583,
+      "recall": 0.8095,
+      "specificity": 0.9789,
+      "f1": 0.8776,
+      "mcc": 0.8205
+     },
+     "diff": {
+      "differ": 24,
+      "only_a_right": 22,
+      "only_b_right": 2,
+      "precision": {
+       "delta": 0.0052,
+       "ci": [
+        0.0032,
+        0.0074
+       ]
+      },
+      "recall": {
+       "delta": -0.0004,
+       "ci": [
+        -0.0011,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0028,
+       "ci": [
+        0.0017,
+        0.0039
+       ]
+      },
+      "f1": {
+       "delta": 0.0019,
+       "ci": [
+        0.001,
+        0.0029
+       ]
+      },
+      "mcc": {
+       "delta": 0.0038,
+       "ci": [
+        0.0021,
+        0.0054
+       ]
+      }
+     },
+     "moved": {
+      "compound": 2,
+      "noncompound": 22,
+      "pseudo": 0
+     }
+    },
+    "broad": {
+     "n": 12658,
+     "tp": 3831,
+     "fp": 139,
+     "fn": 909,
+     "tn": 7779,
+     "metrics": {
+      "precision": 0.965,
+      "recall": 0.8082,
+      "specificity": 0.9824,
+      "f1": 0.8797,
+      "mcc": 0.8248
+     },
+     "diff": {
+      "differ": 58,
+      "only_a_right": 50,
+      "only_b_right": 8,
+      "precision": {
+       "delta": 0.0119,
+       "ci": [
+        0.0086,
+        0.0151
+       ]
+      },
+      "recall": {
+       "delta": -0.0017,
+       "ci": [
+        -0.0029,
+        -0.0006
+       ]
+      },
+      "specificity": {
+       "delta": 0.0063,
+       "ci": [
+        0.0046,
+        0.008
+       ]
+      },
+      "f1": {
+       "delta": 0.004,
+       "ci": [
+        0.0026,
+        0.0056
+       ]
+      },
+      "mcc": {
+       "delta": 0.008,
+       "ci": [
+        0.0054,
+        0.0107
+       ]
+      }
+     },
+     "moved": {
+      "compound": 8,
+      "noncompound": 50,
+      "pseudo": 0
+     }
+    }
+   },
+   "why": {
+    "loan": {
+     "compound": 1,
+     "noncompound": 33,
+     "pseudo": 0
+    },
+    "syllable": {
+     "compound": 2,
+     "noncompound": 10,
+     "pseudo": 0
+    }
+   },
+   "headwords": {
+    "compound": {
+     "all": 4740,
+     "listed": 647,
+     "passing": 490
+    },
+    "noncompound": {
+     "all": 3811,
+     "listed": 3205,
+     "passing": 86
+    },
+    "pseudo": {
+     "all": 4107,
+     "listed": 0,
+     "passing": 0
+    }
+   },
+   "renamed": {
+    "compound": 2,
+    "noncompound": 668,
+    "pseudo": 0
+   },
+   "resplit": {
+    "compound": 6,
+    "noncompound": 2,
+    "pseudo": 0
+   },
+   "left_real": 98,
+   "examples": {
+    "lost": [
+     {
+      "word": "Eileiter",
+      "cls": "compound",
+      "split": "Eil + Eiter",
+      "reason": "syllable",
+      "syll": "Ei·lei·ter"
+     },
+     {
+      "word": "Freibeuter",
+      "cls": "compound",
+      "split": "Frei + Beuter",
+      "reason": "loan",
+      "syll": "Frei·beu·ter"
+     },
+     {
+      "word": "Weltverbesserer",
+      "cls": "compound",
+      "split": "Welt + verb + Esserer",
+      "reason": "syllable",
+      "syll": "Welt·ver·bes·se·rer"
+     }
+    ],
+    "real": [
+     {
+      "word": "Aquamarin",
+      "cls": "noncompound",
+      "split": "Aqua + Marin",
+      "reason": "loan",
+      "syll": "Aqua·ma·rin"
+     },
+     {
+      "word": "Ballast",
+      "cls": "noncompound",
+      "split": "Ball + Ast",
+      "reason": "loan",
+      "syll": "Bal·last"
+     },
+     {
+      "word": "Bariton",
+      "cls": "noncompound",
+      "split": "Bari + Ton",
+      "reason": "loan",
+      "syll": "Ba·ri·ton"
+     },
+     {
+      "word": "Bedienstete",
+      "cls": "noncompound",
+      "split": "Bedien + Stete",
+      "reason": "syllable",
+      "syll": "Be·diens·te·te"
+     },
+     {
+      "word": "Benediktiner",
+      "cls": "noncompound",
+      "split": "Benedikt + Iner",
+      "reason": "syllable",
+      "syll": "Be·ne·dik·ti·ner"
+     },
+     {
+      "word": "Bestseller",
+      "cls": "noncompound",
+      "split": "Best·s· + Eller",
+      "reason": "loan",
+      "syll": "Best·sel·ler"
+     },
+     {
+      "word": "Dattel",
+      "cls": "noncompound",
+      "split": "Dat + Tel",
+      "reason": "loan",
+      "syll": "Dat·tel"
+     },
+     {
+      "word": "Fabrikation",
+      "cls": "noncompound",
+      "split": "Fabrik + Ation",
+      "reason": "syllable",
+      "syll": "Fa·b·ri·ka·ti·on"
+     },
+     {
+      "word": "Generation",
+      "cls": "noncompound",
+      "split": "Gen·e· + Ration",
+      "reason": "loan",
+      "syll": "Ge·ne·ra·ti·on"
+     },
+     {
+      "word": "Holunder",
+      "cls": "noncompound",
+      "split": "Hol + Under",
+      "reason": "syllable",
+      "syll": "Ho·lun·der"
+     },
+     {
+      "word": "Ideologe",
+      "cls": "noncompound",
+      "split": "Ide·o· + Loge",
+      "reason": "loan",
+      "syll": "Ideo·lo·ge"
+     },
+     {
+      "word": "Interessen",
+      "cls": "noncompound",
+      "split": "Inter + Essen",
+      "reason": "loan",
+      "syll": ""
+     },
+     {
+      "word": "Kapuziner",
+      "cls": "noncompound",
+      "split": "Kapuz + Iner",
+      "reason": "loan",
+      "syll": "Ka·pu·zi·ner"
+     },
+     {
+      "word": "Klarinette",
+      "cls": "noncompound",
+      "split": "Klari + Nette",
+      "reason": "loan",
+      "syll": "Kla·ri·net·te"
+     },
+     {
+      "word": "Kleister",
+      "cls": "noncompound",
+      "split": "Klei + Ster",
+      "reason": "syllable",
+      "syll": "Kleis·ter"
+     },
+     {
+      "word": "Kloster",
+      "cls": "noncompound",
+      "split": "Klo + Ster",
+      "reason": "loan",
+      "syll": "Klos·ter"
+     },
+     {
+      "word": "Kommunion",
+      "cls": "noncompound",
+      "split": "komm + Union",
+      "reason": "loan",
+      "syll": "Kom·mu·ni·on"
+     },
+     {
+      "word": "Konsumenten",
+      "cls": "noncompound",
+      "split": "Konsum + Enten",
+      "reason": "loan",
+      "syll": ""
+     },
+     {
+      "word": "Kontakt",
+      "cls": "noncompound",
+      "split": "Kont + Akt",
+      "reason": "loan",
+      "syll": "Kon·takt"
+     },
+     {
+      "word": "Kontamination",
+      "cls": "noncompound",
+      "split": "Kont + amin + Ation",
+      "reason": "loan",
+      "syll": "Kon·ta·mi·na·ti·on"
+     },
+     {
+      "word": "Kontraktion",
+      "cls": "noncompound",
+      "split": "Kontr + Aktion",
+      "reason": "loan",
+      "syll": "Kon·trak·ti·on"
+     },
+     {
+      "word": "Kontrolle",
+      "cls": "noncompound",
+      "split": "Kont + Rolle",
+      "reason": "loan",
+      "syll": "Kon·t·rol·le"
+     },
+     {
+      "word": "Kranich",
+      "cls": "noncompound",
+      "split": "Kran + Ich",
+      "reason": "syllable",
+      "syll": "Kra·nich"
+     },
+     {
+      "word": "Legende",
+      "cls": "noncompound",
+      "split": "Leg + Ende",
+      "reason": "loan",
+      "syll": "Le·gen·de"
+     },
+     {
+      "word": "Magazin",
+      "cls": "noncompound",
+      "split": "Mag + Azin",
+      "reason": "syllable",
+      "syll": "Ma·ga·zin"
+     },
+     {
+      "word": "Marionette",
+      "cls": "noncompound",
+      "split": "Mario + Nette",
+      "reason": "loan",
+      "syll": "Ma·ri·o·net·te"
+     },
+     {
+      "word": "Modulation",
+      "cls": "noncompound",
+      "split": "Modul + Ation",
+      "reason": "syllable",
+      "syll": "Mo·du·la·ti·on"
+     },
+     {
+      "word": "Monopol",
+      "cls": "noncompound",
+      "split": "Mono + Pol",
+      "reason": "loan",
+      "syll": "Mo·no·pol"
+     },
+     {
+      "word": "Operation",
+      "cls": "noncompound",
+      "split": "Oper + Ation",
+      "reason": "loan",
+      "syll": "Ope·ra·ti·on"
+     },
+     {
+      "word": "Pathologie",
+      "cls": "noncompound",
+      "split": "Path·o· + Logie",
+      "reason": "loan",
+      "syll": "Pa·tho·lo·gie"
+     },
+     {
+      "word": "Philosophie",
+      "cls": "noncompound",
+      "split": "Phil·o· + Sophie",
+      "reason": "loan",
+      "syll": "Phi·lo·so·phie"
+     },
+     {
+      "word": "Quadrat",
+      "cls": "noncompound",
+      "split": "Quad + Rat",
+      "reason": "loan",
+      "syll": "Qua·d·rat"
+     },
+     {
+      "word": "Redakteur",
+      "cls": "noncompound",
+      "split": "Red + Akteur",
+      "reason": "loan",
+      "syll": "Re·dak·teur"
+     },
+     {
+      "word": "Schokolade",
+      "cls": "noncompound",
+      "split": "Schoko + Lade",
+      "reason": "loan",
+      "syll": "Scho·ko·la·de"
+     },
+     {
+      "word": "Sensation",
+      "cls": "noncompound",
+      "split": "Sens + Ation",
+      "reason": "loan",
+      "syll": "Sen·sa·ti·on"
+     },
+     {
+      "word": "Speicher",
+      "cls": "noncompound",
+      "split": "Spei + Cher",
+      "reason": "loan",
+      "syll": "Spei·cher"
+     },
+     {
+      "word": "Studenten",
+      "cls": "noncompound",
+      "split": "Stud + Enten",
+      "reason": "loan",
+      "syll": ""
+     },
+     {
+      "word": "Teleskop",
+      "cls": "noncompound",
+      "split": "Tele + Skop",
+      "reason": "loan",
+      "syll": "Te·le·s·kop"
+     },
+     {
+      "word": "Transport",
+      "cls": "noncompound",
+      "split": "Trans + Port",
+      "reason": "loan",
+      "syll": "Trans·port"
+     },
+     {
+      "word": "Uniform",
+      "cls": "noncompound",
+      "split": "Uni + Form",
+      "reason": "loan",
+      "syll": "Uni·form"
+     },
+     {
+      "word": "Zentrifuge",
+      "cls": "noncompound",
+      "split": "Zentri + Fuge",
+      "reason": "loan",
+      "syll": "Zen·t·ri·fu·ge"
+     },
+     {
+      "word": "Zinnober",
+      "cls": "noncompound",
+      "split": "Zinn + Ober",
+      "reason": "syllable",
+      "syll": "Zin·no·ber"
+     },
+     {
+      "word": "Zivilisation",
+      "cls": "noncompound",
+      "split": "Zivilis + Ation",
+      "reason": "syllable",
+      "syll": "Zi·vi·li·sa·ti·on"
+     }
+    ],
+    "resplit": [
+     {
+      "word": "Brechungsindex",
+      "cls": "compound",
+      "before": "Brech + ungs + Index",
+      "after": "Brechungs + Index",
+      "syll": "Bre·chungs·in·dex"
+     },
+     {
+      "word": "Eiderente",
+      "cls": "compound",
+      "before": "Eide + Rente",
+      "after": "Eider + Ente",
+      "syll": "Ei·der·en·te"
+     },
+     {
+      "word": "Fallensteller",
+      "cls": "compound",
+      "before": "Fallens + Teller",
+      "after": "Fallen + Steller",
+      "syll": "Fal·len·stel·ler"
+     },
+     {
+      "word": "Magellanstraße",
+      "cls": "compound",
+      "before": "Mag + ellan + Straße",
+      "after": "Magellan + Straße",
+      "syll": "Ma·gel·lan·stra·ße"
+     },
+     {
+      "word": "Schriftsteller",
+      "cls": "compound",
+      "before": "Schrift + Teller",
+      "after": "Schrift + Steller",
+      "syll": "Schrift·stel·ler"
+     },
+     {
+      "word": "Teenager",
+      "cls": "compound",
+      "before": "Tee + Nager",
+      "after": "Teen + Ager",
+      "syll": "Teen·ager"
+     },
+     {
+      "word": "Vorsitzende",
+      "cls": "noncompound",
+      "before": "Vor + sitz + Ende",
+      "after": "Vor + Sitzende",
+      "syll": "Vor·sit·zen·de"
+     },
+     {
+      "word": "Vorsitzender",
+      "cls": "noncompound",
+      "before": "Vor + sitz + Ender",
+      "after": "Vor + Sitzender",
+      "syll": "Vor·sit·zen·der"
+     }
+    ],
+    "left": [
+     {
+      "word": "Rücktritt",
+      "split": "Rück + Tritt",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Stegreif",
+      "split": "Steg + Reif",
+      "route": "analyzer",
+      "listed": true
+     },
+     {
+      "word": "Mitternacht",
+      "split": "Mitter + Nacht",
+      "route": "scan",
+      "listed": true
+     },
+     {
+      "word": "Wichteln",
+      "split": "Wich + Teln",
+      "route": "scan",
+      "listed": true
+     },
+     {
+      "word": "Malstift",
+      "split": "Mal + Stift",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Gleitkomma",
+      "split": "Gleit + Komma",
+      "route": "scan",
+      "listed": false
+     },
+     {
+      "word": "Rechtschreiben",
+      "split": "Recht + Schreiben",
+      "route": "analyzer",
+      "listed": true
+     },
+     {
+      "word": "Altware",
+      "split": "Alt + Ware",
+      "route": "stats",
+      "listed": false
+     },
+     {
+      "word": "Zwischen",
+      "split": "Zwis + Chen",
+      "route": "scan",
+      "listed": false
+     },
+     {
+      "word": "Telephon",
+      "split": "Tele + Phon",
+      "route": "scan",
+      "listed": false
+     },
+     {
+      "word": "Gegenstand",
+      "split": "Gegen + Stand",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Rasterkraft",
+      "split": "Raster + Kraft",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Buchstabe",
+      "split": "Buch + Stabe",
+      "route": "scan",
+      "listed": true
+     },
+     {
+      "word": "Mutterseele",
+      "split": "Mutter + Seele",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Falkland",
+      "split": "Falk + Land",
+      "route": "stats",
+      "listed": false
+     },
+     {
+      "word": "Kontrast",
+      "split": "Kont + Rast",
+      "route": "scan",
+      "listed": true
+     },
+     {
+      "word": "Gammastrahlen",
+      "split": "Gamma + Strahlen",
+      "route": "scan",
+      "listed": false
+     },
+     {
+      "word": "Doppellaut",
+      "split": "Doppel + laut",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Biologie",
+      "split": "Bio + Logie",
+      "route": "scan",
+      "listed": true
+     },
+     {
+      "word": "Supraleiter",
+      "split": "Supra + Leiter",
+      "route": "scan",
+      "listed": true
+     }
+    ]
+   }
+  },
+  "dev": {
+   "before": {
+    "n": 5722,
+    "tp": 1749,
+    "fp": 78,
+    "fn": 410,
+    "tn": 3485,
+    "metrics": {
+     "precision": 0.9573,
+     "recall": 0.8101,
+     "specificity": 0.9781,
+     "f1": 0.8776,
+     "mcc": 0.8195
+    },
+    "ci": {
+     "precision": [
+      0.9473,
+      0.966
+     ],
+     "recall": [
+      0.7929,
+      0.8255
+     ],
+     "specificity": [
+      0.973,
+      0.9825
+     ],
+     "f1": [
+      0.8665,
+      0.8881
+     ],
+     "mcc": [
+      0.8047,
+      0.8344
+     ]
+    }
+   },
+   "after": {
+    "n": 5722,
+    "tp": 1749,
+    "fp": 62,
+    "fn": 410,
+    "tn": 3501,
+    "metrics": {
+     "precision": 0.9658,
+     "recall": 0.8101,
+     "specificity": 0.9826,
+     "f1": 0.8811,
+     "mcc": 0.8261
+    },
+    "ci": {
+     "precision": [
+      0.9568,
+      0.9741
+     ],
+     "recall": [
+      0.7933,
+      0.825
+     ],
+     "specificity": [
+      0.9779,
+      0.9868
+     ],
+     "f1": [
+      0.8702,
+      0.8912
+     ],
+     "mcc": [
+      0.8116,
+      0.8402
+     ]
+    }
+   },
+   "diff": {
+    "differ": 16,
+    "only_a_right": 16,
+    "only_b_right": 0,
+    "precision": {
+     "delta": 0.0085,
+     "ci": [
+      0.0047,
+      0.0126
+     ]
+    },
+    "recall": {
+     "delta": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "specificity": {
+     "delta": 0.0045,
+     "ci": [
+      0.0025,
+      0.0067
+     ]
+    },
+    "f1": {
+     "delta": 0.0035,
+     "ci": [
+      0.002,
+      0.0052
+     ]
+    },
+    "mcc": {
+     "delta": 0.0066,
+     "ci": [
+      0.0037,
+      0.0097
+     ]
+    }
+   },
+   "only": {
+    "page": {
+     "n": 5722,
+     "tp": 1749,
+     "fp": 62,
+     "fn": 410,
+     "tn": 3501,
+     "metrics": {
+      "precision": 0.9658,
+      "recall": 0.8101,
+      "specificity": 0.9826,
+      "f1": 0.8811,
+      "mcc": 0.8261
+     },
+     "diff": {
+      "differ": 16,
+      "only_a_right": 16,
+      "only_b_right": 0,
+      "precision": {
+       "delta": 0.0085,
+       "ci": [
+        0.0047,
+        0.0126
+       ]
+      },
+      "recall": {
+       "delta": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0045,
+       "ci": [
+        0.0025,
+        0.0068
+       ]
+      },
+      "f1": {
+       "delta": 0.0035,
+       "ci": [
+        0.002,
+        0.0053
+       ]
+      },
+      "mcc": {
+       "delta": 0.0066,
+       "ci": [
+        0.0037,
+        0.0099
+       ]
+      }
+     },
+     "moved": {
+      "compound": 0,
+      "noncompound": 16,
+      "pseudo": 0
+     }
+    },
+    "loan_only": {
+     "n": 5722,
+     "tp": 1749,
+     "fp": 68,
+     "fn": 410,
+     "tn": 3495,
+     "metrics": {
+      "precision": 0.9626,
+      "recall": 0.8101,
+      "specificity": 0.9809,
+      "f1": 0.8798,
+      "mcc": 0.8236
+     },
+     "diff": {
+      "differ": 10,
+      "only_a_right": 10,
+      "only_b_right": 0,
+      "precision": {
+       "delta": 0.0053,
+       "ci": [
+        0.0026,
+        0.0085
+       ]
+      },
+      "recall": {
+       "delta": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0028,
+       "ci": [
+        0.0014,
+        0.0045
+       ]
+      },
+      "f1": {
+       "delta": 0.0022,
+       "ci": [
+        0.0011,
+        0.0036
+       ]
+      },
+      "mcc": {
+       "delta": 0.0041,
+       "ci": [
+        0.002,
+        0.0066
+       ]
+      }
+     },
+     "moved": {
+      "compound": 0,
+      "noncompound": 10,
+      "pseudo": 0
+     }
+    },
+    "syllable_only": {
+     "n": 5722,
+     "tp": 1749,
+     "fp": 70,
+     "fn": 410,
+     "tn": 3493,
+     "metrics": {
+      "precision": 0.9615,
+      "recall": 0.8101,
+      "specificity": 0.9804,
+      "f1": 0.8793,
+      "mcc": 0.8228
+     },
+     "diff": {
+      "differ": 8,
+      "only_a_right": 8,
+      "only_b_right": 0,
+      "precision": {
+       "delta": 0.0042,
+       "ci": [
+        0.0016,
+        0.0073
+       ]
+      },
+      "recall": {
+       "delta": 0.0,
+       "ci": [
+        0.0,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0022,
+       "ci": [
+        0.0008,
+        0.0039
+       ]
+      },
+      "f1": {
+       "delta": 0.0018,
+       "ci": [
+        0.0007,
+        0.0031
+       ]
+      },
+      "mcc": {
+       "delta": 0.0033,
+       "ci": [
+        0.0012,
+        0.0057
+       ]
+      }
+     },
+     "moved": {
+      "compound": 0,
+      "noncompound": 8,
+      "pseudo": 0
+     }
+    },
+    "broad": {
+     "n": 5722,
+     "tp": 1747,
+     "fp": 60,
+     "fn": 412,
+     "tn": 3503,
+     "metrics": {
+      "precision": 0.9668,
+      "recall": 0.8092,
+      "specificity": 0.9832,
+      "f1": 0.881,
+      "mcc": 0.8262
+     },
+     "diff": {
+      "differ": 20,
+      "only_a_right": 18,
+      "only_b_right": 2,
+      "precision": {
+       "delta": 0.0095,
+       "ci": [
+        0.0054,
+        0.0143
+       ]
+      },
+      "recall": {
+       "delta": -0.0009,
+       "ci": [
+        -0.0023,
+        0.0
+       ]
+      },
+      "specificity": {
+       "delta": 0.0051,
+       "ci": [
+        0.0028,
+        0.0076
+       ]
+      },
+      "f1": {
+       "delta": 0.0034,
+       "ci": [
+        0.0014,
+        0.0056
+       ]
+      },
+      "mcc": {
+       "delta": 0.0067,
+       "ci": [
+        0.0034,
+        0.0105
+       ]
+      }
+     },
+     "moved": {
+      "compound": 2,
+      "noncompound": 18,
+      "pseudo": 0
+     }
+    }
+   },
+   "why": {
+    "loan": {
+     "compound": 0,
+     "noncompound": 10,
+     "pseudo": 0
+    },
+    "syllable": {
+     "compound": 0,
+     "noncompound": 6,
+     "pseudo": 0
+    }
+   },
+   "headwords": {
+    "compound": {
+     "all": 2159,
+     "listed": 290,
+     "passing": 207
+    },
+    "noncompound": {
+     "all": 1670,
+     "listed": 1411,
+     "passing": 38
+    },
+    "pseudo": {
+     "all": 1893,
+     "listed": 0,
+     "passing": 0
+    }
+   },
+   "renamed": {
+    "compound": 1,
+    "noncompound": 308,
+    "pseudo": 0
+   },
+   "resplit": {
+    "compound": 2,
+    "noncompound": 0,
+    "pseudo": 0
+   },
+   "left_real": 53,
+   "examples": {
+    "lost": [],
+    "real": [
+     {
+      "word": "Burgunder",
+      "cls": "noncompound",
+      "split": "Burg + Under",
+      "reason": "syllable",
+      "syll": "Bur·gun·der"
+     },
+     {
+      "word": "Gegend",
+      "cls": "noncompound",
+      "split": "Geg + End",
+      "reason": "syllable",
+      "syll": "Ge·gend"
+     },
+     {
+      "word": "Kamerad",
+      "cls": "noncompound",
+      "split": "Kame + Rad",
+      "reason": "loan",
+      "syll": "Ka·me·rad"
+     },
+     {
+      "word": "Kombination",
+      "cls": "noncompound",
+      "split": "Kombi + Nation",
+      "reason": "loan",
+      "syll": "Kom·bi·na·ti·on"
+     },
+     {
+      "word": "Kompensation",
+      "cls": "noncompound",
+      "split": "Kompens + Ation",
+      "reason": "loan",
+      "syll": "Kom·pen·sa·ti·on"
+     },
+     {
+      "word": "Lebkuchen",
+      "cls": "noncompound",
+      "split": "Leb + Kuchen",
+      "reason": "loan",
+      "syll": "Leb·ku·chen"
+     },
+     {
+      "word": "Mangrove",
+      "cls": "noncompound",
+      "split": "Man + Grove",
+      "reason": "loan",
+      "syll": "Man·gro·ve"
+     },
+     {
+      "word": "Marschall",
+      "cls": "noncompound",
+      "split": "Marsch + All",
+      "reason": "syllable",
+      "syll": "Mar·schall"
+     },
+     {
+      "word": "Minister",
+      "cls": "noncompound",
+      "split": "Mini + Ster",
+      "reason": "syllable",
+      "syll": "Mi·nis·ter"
+     },
+     {
+      "word": "Organisation",
+      "cls": "noncompound",
+      "split": "Organis + Ation",
+      "reason": "loan",
+      "syll": "Or·ga·ni·sa·ti·on"
+     },
+     {
+      "word": "Paragraph",
+      "cls": "noncompound",
+      "split": "Para + Graph",
+      "reason": "loan",
+      "syll": "Pa·ra·graph"
+     },
+     {
+      "word": "Pistazien",
+      "cls": "noncompound",
+      "split": "Pist + Azien",
+      "reason": "loan",
+      "syll": ""
+     },
+     {
+      "word": "Samstag",
+      "cls": "noncompound",
+      "split": "Sam·s· + Tag",
+      "reason": "loan",
+      "syll": "Sams·tag"
+     },
+     {
+      "word": "Tausend",
+      "cls": "noncompound",
+      "split": "Taus + End",
+      "reason": "syllable",
+      "syll": "Tau·send"
+     },
+     {
+      "word": "Transformator",
+      "cls": "noncompound",
+      "split": "Trans + forma + Tor",
+      "reason": "loan",
+      "syll": "Trans·for·ma·tor"
+     },
+     {
+      "word": "Verbraucher",
+      "cls": "noncompound",
+      "split": "Verb + Raucher",
+      "reason": "syllable",
+      "syll": "Ver·brau·cher"
+     }
+    ],
+    "resplit": [
+     {
+      "word": "Kriegsversehrter",
+      "cls": "compound",
+      "before": "Kriegs + verseh + Rter",
+      "after": "Kriegs + Versehrter",
+      "syll": "Kriegs·ver·sehr·ter"
+     },
+     {
+      "word": "Personenschützer",
+      "cls": "compound",
+      "before": "Pers + onen + Schützer",
+      "after": "Personen + Schützer",
+      "syll": "Per·so·nen·schüt·zer"
+     }
+    ],
+    "left": [
+     {
+      "word": "Rückzug",
+      "split": "Rück + Zug",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Superoxid",
+      "split": "Super + Oxid",
+      "route": "stats",
+      "listed": false
+     },
+     {
+      "word": "Mittelstrecken",
+      "split": "Mittel + Strecken",
+      "route": "scan",
+      "listed": false
+     },
+     {
+      "word": "Wahnsinn",
+      "split": "Wahn + Sinn",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Millionstel",
+      "split": "Million·s· + Tel",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Hyperschall",
+      "split": "Hyper + Schall",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Rückschein",
+      "split": "rück + Schein",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Blinklicht",
+      "split": "Blink + Licht",
+      "route": "scan",
+      "listed": false
+     },
+     {
+      "word": "Torband",
+      "split": "Tor + Band",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Umweltverträglichkeit",
+      "split": "Umwelt + Verträglichkeit",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Heizleiter",
+      "split": "Heiz + Leiter",
+      "route": "scan",
+      "listed": false
+     },
+     {
+      "word": "Rücklauf",
+      "split": "Rück + Lauf",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Fehlstelle",
+      "split": "fehl + Stelle",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Mittsommer",
+      "split": "Mitt + Sommer",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Gegenwart",
+      "split": "Gegen + Wart",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Mehrnährstoff",
+      "split": "Mehr + Nähr + Stoff",
+      "route": "stats",
+      "listed": false
+     },
+     {
+      "word": "Heimwerker",
+      "split": "Heim + Werker",
+      "route": "scan",
+      "listed": true
+     },
+     {
+      "word": "Gabelschlüssel",
+      "split": "Gabel + Schlüssel",
+      "route": "analyzer",
+      "listed": false
+     },
+     {
+      "word": "Fastnacht",
+      "split": "Fast + Nacht",
+      "route": "stats",
+      "listed": true
+     },
+     {
+      "word": "Futterzusatz",
+      "split": "Futter + Zusatz",
+      "route": "analyzer",
+      "listed": false
+     }
+    ]
+   }
+  }
+ },
+ "boundary": {
+  "ok": {
+   "같음": 3460,
+   "더 잘게 나눔": 223,
+   "덜 나눔": 79,
+   "어긋남": 74,
+   "알 수 없음": 0
+  },
+  "bad": {
+   "같음": 134,
+   "더 잘게 나눔": 17,
+   "덜 나눔": 1,
+   "어긋남": 12,
+   "알 수 없음": 0
+  }
+ },
+ "boundary_all": {
+  "ok": {
+   "같음": 10589,
+   "더 잘게 나눔": 331,
+   "덜 나눔": 203,
+   "어긋남": 113,
+   "알 수 없음": 0
+  },
+  "bad": {
+   "같음": 287,
+   "더 잘게 나눔": 27,
+   "덜 나눔": 10,
+   "어긋남": 21,
+   "알 수 없음": 0
+  }
+ },
+ "sensitivity": [
+  {
+   "name": "기본: 네 출처 중 둘 이상, 불확실은 제외",
+   "n": 4434,
+   "tp": 3853,
+   "fp": 252,
+   "fn": 156,
+   "tn": 173,
+   "metrics": {
+    "precision": 0.9386,
+    "recall": 0.9611,
+    "specificity": 0.4071,
+    "f1": 0.9497,
+    "mcc": 0.4135
+   },
+   "excluded": 178
+  },
+  {
+   "name": "불확실을 양성으로",
+   "n": 4612,
+   "tp": 3936,
+   "fp": 252,
+   "fn": 251,
+   "tn": 173,
+   "metrics": {
+    "precision": 0.9398,
+    "recall": 0.9401,
+    "specificity": 0.4071,
+    "f1": 0.9399,
+    "mcc": 0.3475
+   },
+   "excluded": 0
+  },
+  {
+   "name": "불확실을 음성으로",
+   "n": 4612,
+   "tp": 3853,
+   "fp": 335,
+   "fn": 156,
+   "tn": 268,
+   "metrics": {
+    "precision": 0.92,
+    "recall": 0.9611,
+    "specificity": 0.4444,
+    "f1": 0.9401,
+    "mcc": 0.4732
+   },
+   "excluded": 0
+  },
+  {
+   "name": "독일어판 Wiktionary(W) 빼고 셋 중 둘 이상",
+   "n": 4340,
+   "tp": 3751,
+   "fp": 258,
+   "fn": 130,
+   "tn": 201,
+   "metrics": {
+    "precision": 0.9356,
+    "recall": 0.9665,
+    "specificity": 0.4379,
+    "f1": 0.9508,
+    "mcc": 0.4686
+   },
+   "excluded": 272
+  },
+  {
+   "name": "영어판 Wiktionary(E) 빼고 셋 중 둘 이상",
+   "n": 4298,
+   "tp": 3690,
+   "fp": 277,
+   "fn": 138,
+   "tn": 193,
+   "metrics": {
+    "precision": 0.9302,
+    "recall": 0.9639,
+    "specificity": 0.4106,
+    "f1": 0.9468,
+    "mcc": 0.4385
+   },
+   "excluded": 314
+  },
+  {
+   "name": "Hunspell 하나만 (품사 검사 없음)",
+   "n": 4612,
+   "tp": 3833,
+   "fp": 355,
+   "fn": 162,
+   "tn": 262,
+   "metrics": {
+    "precision": 0.9152,
+    "recall": 0.9594,
+    "specificity": 0.4246,
+    "f1": 0.9368,
+    "mcc": 0.4525
+   },
+   "excluded": 0
+  }
+ ],
+ "strata": {
+  "입력 부류": [
+   {
+    "key": "실제 합성어",
+    "n": 11463,
+    "tp": 11131,
+    "fp": 46,
+    "fn": 262,
+    "tn": 24,
+    "metrics": {
+     "precision": 0.9959,
+     "recall": 0.977,
+     "specificity": 0.3429,
+     "f1": 0.9864,
+     "mcc": 0.1598
+    },
+    "excluded": 118
+   },
+   {
+    "key": "없는 말",
+    "n": 220,
+    "tp": 1,
+    "fp": 182,
+    "fn": 0,
+    "tn": 37,
+    "metrics": {
+     "precision": 0.0055,
+     "recall": 1.0,
+     "specificity": 0.1689,
+     "f1": 0.0109,
+     "mcc": 0.0304
+    },
+    "excluded": 3
+   },
+   {
+    "key": "합성어가 아닌 낱말",
+    "n": 298,
+    "tp": 93,
+    "fp": 31,
+    "fn": 51,
+    "tn": 123,
+    "metrics": {
+     "precision": 0.75,
+     "recall": 0.6458,
+     "specificity": 0.7987,
+     "f1": 0.694,
+     "mcc": 0.4507
+    },
+    "excluded": 91
+   }
+  ],
+  "요소 수": [
+   {
+    "key": "2",
+    "n": 10665,
+    "tp": 10003,
+    "fp": 188,
+    "fn": 294,
+    "tn": 180,
+    "metrics": {
+     "precision": 0.9816,
+     "recall": 0.9714,
+     "specificity": 0.4891,
+     "f1": 0.9765,
+     "mcc": 0.4079
+    },
+    "excluded": 170
+   },
+   {
+    "key": "3 이상",
+    "n": 1316,
+    "tp": 1222,
+    "fp": 71,
+    "fn": 19,
+    "tn": 4,
+    "metrics": {
+     "precision": 0.9451,
+     "recall": 0.9847,
+     "specificity": 0.0533,
+     "f1": 0.9645,
+     "mcc": 0.0673
+    },
+    "excluded": 42
+   }
+  ],
+  "연결요소": [
+   {
+    "key": "없음",
+    "n": 8854,
+    "tp": 8183,
+    "fp": 239,
+    "fn": 265,
+    "tn": 167,
+    "metrics": {
+     "precision": 0.9716,
+     "recall": 0.9686,
+     "specificity": 0.4113,
+     "f1": 0.9701,
+     "mcc": 0.3689
+    },
+    "excluded": 189
+   },
+   {
+    "key": "있음",
+    "n": 3127,
+    "tp": 3042,
+    "fp": 20,
+    "fn": 48,
+    "tn": 17,
+    "metrics": {
+     "precision": 0.9935,
+     "recall": 0.9845,
+     "specificity": 0.4595,
+     "f1": 0.9889,
+     "mcc": 0.3365
+    },
+    "excluded": 23
+   }
+  ],
+  "낱말 길이": [
+   {
+    "key": "13–16자",
+    "n": 3272,
+    "tp": 3151,
+    "fp": 58,
+    "fn": 54,
+    "tn": 9,
+    "metrics": {
+     "precision": 0.9819,
+     "recall": 0.9832,
+     "specificity": 0.1343,
+     "f1": 0.9825,
+     "mcc": 0.1211
+    },
+    "excluded": 49
+   },
+   {
+    "key": "17자 이상",
+    "n": 1576,
+    "tp": 1511,
+    "fp": 36,
+    "fn": 23,
+    "tn": 6,
+    "metrics": {
+     "precision": 0.9767,
+     "recall": 0.985,
+     "specificity": 0.1429,
+     "f1": 0.9809,
+     "mcc": 0.1532
+    },
+    "excluded": 21
+   },
+   {
+    "key": "8자 이하",
+    "n": 1289,
+    "tp": 1053,
+    "fp": 32,
+    "fn": 78,
+    "tn": 126,
+    "metrics": {
+     "precision": 0.9705,
+     "recall": 0.931,
+     "specificity": 0.7975,
+     "f1": 0.9504,
+     "mcc": 0.6546
+    },
+    "excluded": 63
+   },
+   {
+    "key": "9–12자",
+    "n": 5844,
+    "tp": 5510,
+    "fp": 133,
+    "fn": 158,
+    "tn": 43,
+    "metrics": {
+     "precision": 0.9764,
+     "recall": 0.9721,
+     "specificity": 0.2443,
+     "f1": 0.9743,
+     "mcc": 0.203
+    },
+    "excluded": 79
+   }
+  ],
+  "낱말 빈도(zipf)": [
+   {
+    "key": "0 (말뭉치에 없음)",
+    "n": 2775,
+    "tp": 2464,
+    "fp": 210,
+    "fn": 59,
+    "tn": 42,
+    "metrics": {
+     "precision": 0.9215,
+     "recall": 0.9766,
+     "specificity": 0.1667,
+     "f1": 0.9482,
+     "mcc": 0.2198
+    },
+    "excluded": 45
+   },
+   {
+    "key": "0–2",
+    "n": 3419,
+    "tp": 3312,
+    "fp": 9,
+    "fn": 88,
+    "tn": 10,
+    "metrics": {
+     "precision": 0.9973,
+     "recall": 0.9741,
+     "specificity": 0.5263,
+     "f1": 0.9856,
+     "mcc": 0.223
+    },
+    "excluded": 49
+   },
+   {
+    "key": "2–3",
+    "n": 4214,
+    "tp": 4083,
+    "fp": 23,
+    "fn": 78,
+    "tn": 30,
+    "metrics": {
+     "precision": 0.9944,
+     "recall": 0.9813,
+     "specificity": 0.566,
+     "f1": 0.9878,
+     "mcc": 0.386
+    },
+    "excluded": 39
+   },
+   {
+    "key": "3 초과",
+    "n": 1573,
+    "tp": 1366,
+    "fp": 17,
+    "fn": 88,
+    "tn": 102,
+    "metrics": {
+     "precision": 0.9877,
+     "recall": 0.9395,
+     "specificity": 0.8571,
+     "f1": 0.963,
+     "mcc": 0.6464
+    },
+    "excluded": 79
+   }
+  ],
+  "합성어 사전 등재": [
+   {
+    "key": "없음",
+    "n": 4434,
+    "tp": 3853,
+    "fp": 252,
+    "fn": 156,
+    "tn": 173,
+    "metrics": {
+     "precision": 0.9386,
+     "recall": 0.9611,
+     "specificity": 0.4071,
+     "f1": 0.9497,
+     "mcc": 0.4135
+    },
+    "excluded": 178
+   },
+   {
+    "key": "있음",
+    "n": 7547,
+    "tp": 7372,
+    "fp": 7,
+    "fn": 157,
+    "tn": 11,
+    "metrics": {
+     "precision": 0.9991,
+     "recall": 0.9791,
+     "specificity": 0.6111,
+     "f1": 0.989,
+     "mcc": 0.1952
+    },
+    "excluded": 34
+   }
+  ]
+ },
+ "examples": {
+  "fp": [
+   {
+    "word": "Neutrneneinfang",
+    "cls": "pseudo",
+    "split": "Neut + rnen + Einfang",
+    "gold": "nonword nonword real",
+    "evidence": "analyzer analyzer compounds",
+    "reason": "typo"
+   },
+   {
+    "word": "Studenten",
+    "cls": "noncompound",
+    "split": "Stud + Enten",
+    "gold": "nonword real",
+    "evidence": "name analyzer",
+    "reason": "loan"
+   },
+   {
+    "word": "Arterienverkalkung",
+    "cls": "compound",
+    "split": "Arte + rien + Verkalkung",
+    "gold": "real nonword real",
+    "evidence": "analyzer analyzer corpus",
+    "reason": "ok"
+   },
+   {
+    "word": "Seersalz",
+    "cls": "pseudo",
+    "split": "Seer + Salz",
+    "gold": "nonword real",
+    "evidence": "analyzer analyzer",
+    "reason": "typo"
+   },
+   {
+    "word": "Fußnotönapparat",
+    "cls": "pseudo",
+    "split": "Fußn·o· + Tönapparat",
+    "gold": "nonword nonword",
+    "evidence": "analyzer analyzer",
+    "reason": "typo"
+   },
+   {
+    "word": "Polizeibeamti",
+    "cls": "pseudo",
+    "split": "Polizeibe + Amti",
+    "gold": "nonword nonword",
+    "evidence": "analyzer analyzer",
+    "reason": "typo"
+   },
+   {
+    "word": "Temperatuänderung",
+    "cls": "pseudo",
+    "split": "Tempera + Tuänderung",
+    "gold": "uncertain nonword",
+    "evidence": "corpus analyzer",
+    "reason": "typo"
+   },
+   {
+    "word": "Generalvitar",
+    "cls": "pseudo",
+    "split": "General + Vitar",
+    "gold": "real nonword",
+    "evidence": "analyzer analyzer",
+    "reason": "typo"
+   },
+   {
+    "word": "Mietwohung",
+    "cls": "pseudo",
+    "split": "Mietwo + Hung",
+    "gold": "nonword uncertain",
+    "evidence": "analyzer name",
+    "reason": "typo"
+   },
+   {
+    "word": "Sprachapruf",
+    "cls": "pseudo",
+    "split": "Sprach + Apruf",
+    "gold": "real nonword",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Theatreautor",
+    "cls": "pseudo",
+    "split": "Theatre + Autor",
+    "gold": "nonword real",
+    "evidence": "name analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Vrennlinie",
+    "cls": "pseudo",
+    "split": "Vrenn + Linie",
+    "gold": "nonword real",
+    "evidence": "analyzer analyzer",
+    "reason": "typo"
+   }
+  ],
+  "fn": [
+   {
+    "word": "Neuprägung",
+    "cls": "noncompound",
+    "split": "Neu + Prägung",
+    "gold": "real real",
+    "evidence": "analyzer analyzer",
+    "reason": "suffix"
+   },
+   {
+    "word": "Nuttenficker",
+    "cls": "compound",
+    "split": "Nutte·n· + Ficker",
+    "gold": "real real",
+    "evidence": "- compounds",
+    "reason": "element"
+   },
+   {
+    "word": "Hochspringerin",
+    "cls": "noncompound",
+    "split": "Hoch + Springerin",
+    "gold": "real real",
+    "evidence": "analyzer -",
+    "reason": "element"
+   },
+   {
+    "word": "Bananenbieger",
+    "cls": "compound",
+    "split": "Banane·n· + Bieger",
+    "gold": "real real",
+    "evidence": "analyzer -",
+    "reason": "element"
+   },
+   {
+    "word": "Schafgarbe",
+    "cls": "compound",
+    "split": "Schaf + Garbe",
+    "gold": "real real",
+    "evidence": "analyzer -",
+    "reason": "element"
+   },
+   {
+    "word": "Kriegsgewinnler",
+    "cls": "compound",
+    "split": "Krieg·s· + Gewinnler",
+    "gold": "real real",
+    "evidence": "analyzer -",
+    "reason": "element"
+   },
+   {
+    "word": "Bleistiftanspitzer",
+    "cls": "compound",
+    "split": "Blei + Stift + Anspitzer",
+    "gold": "real real real",
+    "evidence": "analyzer analyzer -",
+    "reason": "element"
+   },
+   {
+    "word": "Schottland",
+    "cls": "compound",
+    "split": "Schott + Land",
+    "gold": "real real",
+    "evidence": "analyzer analyzer",
+    "reason": "proper"
+   },
+   {
+    "word": "Stabhochspringerin",
+    "cls": "compound",
+    "split": "Stab + Hoch + Springerin",
+    "gold": "real real real",
+    "evidence": "analyzer analyzer -",
+    "reason": "element"
+   },
+   {
+    "word": "Ludwigshafen",
+    "cls": "compound",
+    "split": "Ludwig·s· + Hafen",
+    "gold": "real real",
+    "evidence": "name analyzer",
+    "reason": "proper"
+   },
+   {
+    "word": "Friedmann",
+    "cls": "compound",
+    "split": "Fried + Mann",
+    "gold": "real real",
+    "evidence": "analyzer analyzer",
+    "reason": "proper"
+   },
+   {
+    "word": "Programm",
+    "cls": "noncompound",
+    "split": "Pro + Gramm",
+    "gold": "real real",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   }
+  ],
+  "noncompound_ok": [
+   {
+    "word": "Enthärtung",
+    "cls": "noncompound",
+    "split": "Ent + Härtung",
+    "gold": "noncompound",
+    "evidence": "analyzer corpus",
+    "reason": "ok"
+   },
+   {
+    "word": "Darlehen",
+    "cls": "noncompound",
+    "split": "Dar + Lehen",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Vorsitzender",
+    "cls": "noncompound",
+    "split": "Vor + Sitzender",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Eisenstein",
+    "cls": "noncompound",
+    "split": "Eisen + Stein",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Telephon",
+    "cls": "noncompound",
+    "split": "Tele + Phon",
+    "gold": "noncompound",
+    "evidence": "analyzer compounds",
+    "reason": "ok"
+   },
+   {
+    "word": "Kipphebel",
+    "cls": "noncompound",
+    "split": "kipp + Hebel",
+    "gold": "noncompound",
+    "evidence": "analyzer compounds",
+    "reason": "ok"
+   },
+   {
+    "word": "Jahrzehnte",
+    "cls": "noncompound",
+    "split": "Jahr + Zehnte",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Hüftgelenk",
+    "cls": "noncompound",
+    "split": "Hüft + Gelenk",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Buchstabe",
+    "cls": "noncompound",
+    "split": "Buch + Stabe",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Altware",
+    "cls": "noncompound",
+    "split": "Alt + Ware",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Supraleiter",
+    "cls": "noncompound",
+    "split": "Supra + Leiter",
+    "gold": "noncompound",
+    "evidence": "compounds analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Spargel",
+    "cls": "noncompound",
+    "split": "Spar + Gel",
+    "gold": "noncompound",
+    "evidence": "analyzer compounds",
+    "reason": "ok"
+   }
+  ],
+  "plain_ok_named": [],
+  "b_fp": [
+   {
+    "word": "Tuchware",
+    "cls": "noncompound",
+    "split": "Tuch + Ware",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Fünfstroland",
+    "cls": "pseudo",
+    "split": "Fünfst + Roland",
+    "gold": "pseudo",
+    "evidence": "analyzer name",
+    "reason": "ok"
+   },
+   {
+    "word": "Bargeldbezug",
+    "cls": "noncompound",
+    "split": "Bar + Geld + Bezug",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Weichen",
+    "cls": "noncompound",
+    "split": "Wei + Chen",
+    "gold": "noncompound",
+    "evidence": "analyzer compounds",
+    "reason": "ok"
+   },
+   {
+    "word": "Niederlegung",
+    "cls": "noncompound",
+    "split": "Nieder + Legung",
+    "gold": "noncompound",
+    "evidence": "analyzer compounds",
+    "reason": "ok"
+   },
+   {
+    "word": "Mindesthaltbarkeit",
+    "cls": "noncompound",
+    "split": "Mindest + Haltbarkeit",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Enthärtung",
+    "cls": "noncompound",
+    "split": "Ent + Härtung",
+    "gold": "noncompound",
+    "evidence": "analyzer corpus",
+    "reason": "ok"
+   },
+   {
+    "word": "Singulärwert",
+    "cls": "noncompound",
+    "split": "Singulär + Wert",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Hüftgelenk",
+    "cls": "noncompound",
+    "split": "Hüft + Gelenk",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Visitation",
+    "cls": "noncompound",
+    "split": "Visit + Ation",
+    "gold": "noncompound",
+    "evidence": "analyzer compounds",
+    "reason": "ok"
+   },
+   {
+    "word": "Vorsitzender",
+    "cls": "noncompound",
+    "split": "Vor + Sitzender",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   },
+   {
+    "word": "Kontrast",
+    "cls": "noncompound",
+    "split": "Kont + Rast",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "ok"
+   }
+  ],
+  "b_fn": [
+   {
+    "word": "Grabbeltisch",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "simplex"
+   },
+   {
+    "word": "Unterglasur",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "derived"
+   },
+   {
+    "word": "Styropor",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "simplex"
+   },
+   {
+    "word": "Kaventsmann",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "unknown"
+   },
+   {
+    "word": "Leadgitarre",
+    "cls": "compound",
+    "split": "Lead + Gitarre",
+    "gold": "compound",
+    "evidence": "- analyzer",
+    "reason": "element"
+   },
+   {
+    "word": "Palladiumhydrid",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "unknown"
+   },
+   {
+    "word": "Titanborid",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "unknown"
+   },
+   {
+    "word": "Germaniumsulfid",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "unknown"
+   },
+   {
+    "word": "Schwefelhalogenid",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "unknown"
+   },
+   {
+    "word": "Schuhanzieher",
+    "cls": "compound",
+    "split": "Schuh + Anzieher",
+    "gold": "compound",
+    "evidence": "analyzer -",
+    "reason": "element"
+   },
+   {
+    "word": "Scandiumchlorid",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "unknown"
+   },
+   {
+    "word": "Unterstrich",
+    "cls": "compound",
+    "split": "",
+    "gold": "compound",
+    "evidence": "",
+    "reason": "prefix"
+   }
+  ],
+  "whole_cut": [
+   {
+    "word": "Sedenfaden",
+    "cls": "pseudo",
+    "split": "Sed·en· + Faden",
+    "gold": "pseudo",
+    "evidence": "name analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Nieren",
+    "cls": "noncompound",
+    "split": "Nie + Ren",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Rommel",
+    "cls": "noncompound",
+    "split": "Rom + Mel",
+    "gold": "noncompound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   },
+   {
+    "word": "Wendel",
+    "cls": "noncompound",
+    "split": "Wen + Del",
+    "gold": "noncompound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   },
+   {
+    "word": "Internet",
+    "cls": "noncompound",
+    "split": "Inter + Net",
+    "gold": "noncompound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   },
+   {
+    "word": "Stress",
+    "cls": "noncompound",
+    "split": "Str + Ess",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Formel",
+    "cls": "noncompound",
+    "split": "For + Mel",
+    "gold": "noncompound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   },
+   {
+    "word": "Prothese",
+    "cls": "noncompound",
+    "split": "Pro + These",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Wendung",
+    "cls": "noncompound",
+    "split": "Wen + Dung",
+    "gold": "noncompound",
+    "evidence": "analyzer compounds",
+    "reason": "short"
+   },
+   {
+    "word": "Newton",
+    "cls": "noncompound",
+    "split": "New + Ton",
+    "gold": "noncompound",
+    "evidence": "name analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Christus",
+    "cls": "noncompound",
+    "split": "Chris + Tus",
+    "gold": "noncompound",
+    "evidence": "name name",
+    "reason": "short"
+   },
+   {
+    "word": "Prinzessin",
+    "cls": "noncompound",
+    "split": "Prinz·es· + Sin",
+    "gold": "noncompound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   }
+  ],
+  "whole_lost": [
+   {
+    "word": "Siebtel",
+    "cls": "compound",
+    "split": "Sieb + Tel",
+    "gold": "compound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   },
+   {
+    "word": "Demonstrativpronomen",
+    "cls": "compound",
+    "split": "Demonstrativ + Pro + Nomen",
+    "gold": "compound",
+    "evidence": "analyzer analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Bitterspat",
+    "cls": "compound",
+    "split": "Bitter·s· + Pat",
+    "gold": "compound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   },
+   {
+    "word": "Fliegerass",
+    "cls": "compound",
+    "split": "Flieger + Ass",
+    "gold": "compound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Wenfall",
+    "cls": "compound",
+    "split": "Wen + Fall",
+    "gold": "compound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Fürsprecher",
+    "cls": "compound",
+    "split": "Für + Sprecher",
+    "gold": "compound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Elektrodenpotential",
+    "cls": "compound",
+    "split": "Elektro + Den + Potential",
+    "gold": "compound",
+    "evidence": "analyzer analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Fürsorge",
+    "cls": "compound",
+    "split": "Für + Sorge",
+    "gold": "compound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Karoass",
+    "cls": "compound",
+    "split": "Karo + Ass",
+    "gold": "compound",
+    "evidence": "compounds analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Bernstein",
+    "cls": "compound",
+    "split": "Ber·n· + Stein",
+    "gold": "compound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Wemfall",
+    "cls": "compound",
+    "split": "Wem + Fall",
+    "gold": "compound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Kreuzass",
+    "cls": "compound",
+    "split": "Kreuz + Ass",
+    "gold": "compound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   }
+  ],
+  "plain_cut_named": [
+   {
+    "word": "Programm",
+    "cls": "noncompound",
+    "split": "Pro + Gramm",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Strand",
+    "cls": "noncompound",
+    "split": "Str + And",
+    "gold": "noncompound",
+    "evidence": "analyzer name",
+    "reason": "short"
+   },
+   {
+    "word": "Wermut",
+    "cls": "noncompound",
+    "split": "Wer + Mut",
+    "gold": "noncompound",
+    "evidence": "analyzer analyzer",
+    "reason": "short"
+   },
+   {
+    "word": "Sandale",
+    "cls": "noncompound",
+    "split": "San + Dale",
+    "gold": "noncompound",
+    "evidence": "name name",
+    "reason": "short"
+   }
+  ]
+ }
+}

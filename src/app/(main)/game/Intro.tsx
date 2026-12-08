@@ -1,5 +1,6 @@
 "use client";
 
+import { EvalPanel } from "./EvalPanel";
 import type { Entry } from "./history";
 import { gradeOf } from "./grades";
 
@@ -17,8 +18,8 @@ const MARQUEE_WORDS = [
 
 const STEPS = [
   { n: "1", title: "단어 투입", text: "독일어 명사를 넣어요" },
-  { n: "2", title: "블록 분해", text: "lemma 단위로 쪼개요" },
-  { n: "3", title: "짜임 비교", text: "영·한과 블록을 맞춰 봐요" },
+  { n: "2", title: "분해 · 판정", text: "쪼개 보고, 합성어인지 판정해요" },
+  { n: "3", title: "짜임 비교", text: "합성어이면 영·한과 블록을 맞춰 봐요" },
 ];
 
 export function Intro({
@@ -62,7 +63,7 @@ export function Intro({
           <span className="h1-line pop">상성 진단소</span>
         </h1>
         <p className="lead">
-          독일어 단어를 쪼개 놓고, 영어·한국어 대응어는 <strong>어떻게 만들어졌는지</strong>
+          독일어 단어를 쪼개 보고 <strong>정말 합성어인지 판정</strong>해요. 합성어이면 영어·한국어 대응어가 <strong>어떻게 만들어졌는지</strong>
           <br className="lead-br" /> 블록으로 맞춰 설명해 드려요. 짜임 점수는 참고로 함께 보여 드려요.
         </p>
       </div>
@@ -128,6 +129,8 @@ export function Intro({
           </li>
         ))}
       </ol>
+
+      <EvalPanel />
 
       {collection.length > 0 && (
         <div className="dex">

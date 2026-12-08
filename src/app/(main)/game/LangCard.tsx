@@ -4,7 +4,6 @@ import { Fragment, useId, useState, type ReactNode } from "react";
 import { isGuess } from "@/lib/score";
 import { DEFAULT_MARGIN } from "@/lib/select";
 import type { Decomposition, ScoreBreakdown, TargetResult } from "@/lib/schema";
-import { FreqPanel, type BlockFreq } from "./BlockFreq";
 import { BlockLanes } from "./BlockLanes";
 import { gradeOf, LANG_CODE, LANG_LABEL, LANG_TONE, PARTS, STATS } from "./grades";
 import { useCountUp } from "./useCountUp";
@@ -88,7 +87,6 @@ export function LangCard({
   score,
   index,
   switcher,
-  freq,
 }: {
   de: Decomposition;
   target: TargetResult;
@@ -96,8 +94,6 @@ export function LangCard({
   index: number;
   /** 카드 왼쪽 위에 놓는 언어 전환 버튼([영/한]) */
   switcher?: ReactNode;
-  /** 독일어 블록을 눌러 단어 트리의 합성 빈도를 보는 상태 (언어를 바꿔도 유지되게 Result 가 들고 있다) */
-  freq?: BlockFreq;
 }) {
   const [open, setOpen] = useState(true);
   const grade = gradeOf(score.total);
@@ -128,9 +124,7 @@ export function LangCard({
           ) : (
             <>
               <p className="board-title">블록 맞추기 <span className="de-tag">Bausteine</span> · 위: 독일어 / 아래: {LANG_LABEL[target.lang]}</p>
-              {freq && de.morphemes.some((_, i) => freq.canPick(i)) && <p className="freq-hint">독일어 블록을 누르면 단어 트리에서 이 합성이 얼마나 흔한지 볼 수 있어요.</p>}
-              <BlockLanes de={de} target={target.decomposition} score={score} freq={freq} />
-              {freq && <FreqPanel freq={freq} de={de} />}
+              <BlockLanes de={de} target={target.decomposition} score={score} />
 
               {(target.comment || score.structureNotes.length > 0 || score.meaningNotes.length > 0) && (
                 <p className="bubble">

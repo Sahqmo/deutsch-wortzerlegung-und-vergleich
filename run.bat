@@ -3,10 +3,10 @@ setlocal
 chcp 65001 >nul
 title German Compound Clinic - dev server
 
-rem One launcher, one window: NLP service (8000) + German word tree (8001) + web server (3000), all run by dev-all.mjs.
-rem   http://localhost:3000          compound clinic (block click -> compound frequency uses the German word tree)
-rem   http://localhost:3000/tree     German word tree
-rem The English word tree (/tree-en, 8002) is not started. If needed, run tree_en\run-tree-en-service.bat yourself.
+rem One launcher, one window: NLP service (8000) + split verdict service (8003) + web server (3000), all run by dev-all.mjs.
+rem   http://localhost:3000          compound clinic (split + verdict: are all parts real German words? + evaluation panel)
+rem The word trees (/tree 8001, /tree-en 8002) are paused: not started here, and their pages redirect to the main page.
+rem   To bring the German tree back: set TREE_ENABLED = true in dev-all.mjs and in next.config.mjs.
 rem Anything that is already running is left alone (no second copy, so no endless restart loop).
 rem Always run from the folder this file lives in (works with non-ASCII paths).
 cd /d "%~dp0"
@@ -60,7 +60,7 @@ if not errorlevel 1 (
   start "" /b cmd /c "timeout /t 8 /nobreak >nul & start "" http://localhost:3000"
 )
 
-echo All servers run in this one window. Logs are tagged [nlp] [tree] [web].
+echo All servers run in this one window. Logs are tagged [nlp] [verify] [web].
 echo Code changes (web and Python) are applied instantly - no restart needed.
 echo Press Ctrl+C or close this window to stop everything.
 echo.

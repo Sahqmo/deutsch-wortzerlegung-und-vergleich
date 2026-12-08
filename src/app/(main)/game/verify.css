@@ -1,0 +1,149 @@
+/* 분해 판정 카드(Verdict.tsx)와 평가 결과 패널(EvalPanel.tsx). 색·선·글꼴은 globals.css 의 토큰만 쓴다 */
+
+/* ───────── 판정 카드 ───────── */
+.vf-card {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  display: grid;
+  gap: 10px;
+  text-align: left;
+}
+.slot + .vf-card { margin-top: 16px; }
+.vf-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.vf-head .board-title { margin: 0; }
+
+/* 상태는 색만으로 말하지 않는다: 기호(✓ ✕ –)와 글자를 함께 쓴다 */
+.vf-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--vf-tone);
+  background: color-mix(in srgb, var(--vf-tone) 16%, var(--paper));
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+.vf-badge[data-verdict="ok"] { --vf-tone: var(--t-mint); }
+.vf-badge[data-verdict="bad"] { --vf-tone: var(--red); }
+.vf-badge[data-verdict="none"] { --vf-tone: var(--t-gray); }
+.vf-badge[data-verdict="loan"] { --vf-tone: var(--t-sky); }
+
+.vf-line { margin: 0; font-size: 0.92rem; }
+.vf-sub { margin: 0; font-size: 0.76rem; color: var(--muted); }
+
+.vf-els { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.vf-el {
+  display: grid;
+  grid-template-columns: 1.3em minmax(4.5em, max-content) 1fr;
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--vf-tone);
+  border-radius: 8px;
+}
+.vf-el[data-ok="true"] { --vf-tone: var(--t-mint); }
+.vf-el[data-ok="false"] { --vf-tone: var(--red); }
+.vf-el-mark { font-weight: 800; }
+.vf-el-text { font-weight: 700; overflow-wrap: anywhere; }
+.vf-el-link { margin-left: 4px; font-size: 0.8em; font-weight: 500; color: var(--muted); }
+.vf-el-why { font-size: 0.8rem; color: var(--muted); }
+/* 화면에는 안 보이고 화면 낭독기만 읽는 글 */
+.vf-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ───────── 평가 결과 패널 ───────── */
+.vf-eval { margin-top: 28px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); text-align: left; }
+.vf-eval > summary { cursor: pointer; padding: 12px 16px; font-weight: 700; font-size: 0.92rem; }
+.vf-eval > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 12px; }
+.vf-eval-body { padding: 4px 16px 18px; display: grid; gap: 20px; }
+.vf-eval-body > section { display: grid; gap: 8px; min-width: 0; }
+.vf-h { margin: 0; font-size: 0.86rem; font-weight: 700; }
+.vf-lead { margin: 0; font-size: 0.92rem; }
+
+.vf-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--muted); }
+.vf-pick select { max-width: 100%; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; }
+.vf-pick select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* confusion matrix: 칸의 진하기 = 그 줄(정답)에서 차지하는 비율. 한 색상만 쓰고, 수는 칸마다 글자로 적는다 */
+.vf-cm { width: 100%; border-collapse: separate; border-spacing: 2px; table-layout: fixed; }
+.vf-cm th { padding: 4px 6px; font-size: 0.76rem; font-weight: 600; color: var(--muted); text-align: center; }
+.vf-cm th[scope="row"] { width: 30%; text-align: right; }
+.vf-cm td {
+  padding: 12px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+  background: color-mix(in srgb, var(--c1) var(--vf-mix, 0%), var(--paper));
+}
+.vf-cm-tag { display: block; font-size: 0.72rem; font-weight: 700; }
+.vf-cm-n { display: block; font-family: var(--font-din); font-size: 1.7rem; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.vf-cm-share { display: block; font-size: 0.72rem; color: color-mix(in srgb, var(--ink) 78%, transparent); }
+
+.vf-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px; }
+.vf-tile { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.vf-tile-label { font-size: 0.76rem; font-weight: 600; color: var(--muted); }
+.vf-tile-value { font-family: var(--font-din); font-size: 1.6rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.vf-tile-note { font-size: 0.7rem; color: var(--muted); }
+
+.vf-table-wrap { overflow-x: auto; }
+.vf-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+.vf-table th, .vf-table td { padding: 5px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vf-table th:first-child, .vf-table td:first-child { text-align: left; white-space: normal; }
+.vf-table thead th { font-size: 0.74rem; font-weight: 600; color: var(--muted); }
+.vf-table tr[data-me="true"] td { font-weight: 700; background: color-mix(in srgb, var(--gold) 16%, var(--paper)); }
+
+.vf-list { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: 0.8rem; color: color-mix(in srgb, var(--ink) 85%, transparent); }
+.vf-list b { overflow-wrap: anywhere; }
+.vf-check { display: grid; gap: 6px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.vf-check .vf-h { font-size: 0.8rem; }
+/* 입력한 낱말의 칸(TP · FP · FN · TN). 맞고 틀림은 색만으로 말하지 않는다: 기호와 글자를 함께 쓴다 */
+.vf-cell {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--vf-tone);
+  background: color-mix(in srgb, var(--vf-tone) 16%, var(--paper));
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.vf-cell[data-right="true"] { --vf-tone: var(--t-mint); }
+.vf-cell[data-right="false"] { --vf-tone: var(--red); }
+.vf-eval > summary .vf-cell { margin-left: 8px; }
+/* 칸별 낱말 목록: 낱말을 누르면 새 탭에서 그 낱말을 판정한다 */
+.vf-words { border: 1px solid var(--line); border-radius: 10px; }
+.vf-words > summary { cursor: pointer; padding: 8px 12px; font-size: 0.82rem; font-weight: 700; }
+.vf-words > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
+.vf-words-body { padding: 0 12px 12px; display: grid; gap: 8px; }
+.vf-word-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.vf-word-list a {
+  display: inline-block;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.8rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.vf-word-list a:hover { border-color: var(--ink); }
+.vf-word-list a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.vf-word-list a[data-src="human"] { border-style: dashed; border-color: var(--ink); }
+.vf-word-list .vf-flag { margin-left: 4px; }
+.vf-cm td[data-mine="true"] { border: 3px solid var(--ink); padding: 10px 4px; }
+.vf-cm-here { display: block; font-size: 0.72rem; font-weight: 700; }
+.vf-key { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: 0.9rem; }
+.vf-key b { overflow-wrap: anywhere; }
+.vf-flag { color: var(--muted); font-size: 0.78em; }
+/* 평가 패널 안에서 접어 두는 ‘참고’ 구역 (자동 정답으로 잰 결과) */
+.vf-aux { border: 1px solid var(--line); border-radius: 10px; }
+.vf-aux > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: 0.84rem; color: var(--muted); }
+.vf-aux > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
+.vf-aux .vf-eval-body { padding: 4px 14px 14px; }

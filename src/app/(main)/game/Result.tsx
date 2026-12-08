@@ -2,11 +2,13 @@
 
 import { Fragment, useState } from "react";
 import type { AnalyzeResponse } from "@/lib/schema";
-import { useBlockFreq } from "./BlockFreq";
+import { EvalPanel } from "./EvalPanel";
 import { LANG_LABEL, LANG_SHORT } from "./grades";
 import { LangCard } from "./LangCard";
+import { CALL_LABEL, VerdictCard, callOf, type VerdictLoad } from "./Verdict";
 
-export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () => void }) {
+
+export function Result({ data, verdict, onAgain }: { data: AnalyzeResponse; verdict: VerdictLoad | null; onAgain: () => void }) {
   const { analysis, scores, source } = data;
   // 순위는 없다. 언어는 서비스가 준 순서(영어, 한국어) 그대로 보여 준다.
   const cards = analysis.targets.flatMap((t) => {
@@ -18,12 +20,12 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
   // 언어별 칸을 따로 두지 않고 한 칸에 하나씩 보여 준다. 칸 왼쪽 위 [영/한] 으로 바꾼다.
   const [picked, setPicked] = useState(0);
   const current = cards[Math.min(picked, cards.length - 1)];
-  const freq = useBlockFreq(analysis.de);
 
   async function copy() {
     const lines = [
       `독일어 합성어 상성 진단소 · 재미용 탐색 지표`,
       `「${analysis.de.word}」 (${analysis.de.morphemes.map((m) => m.lemma).join(" + ")})`,
+      ...(verdict?.status === "ok" ? [`합성어 판정: ${CALL_LABEL[callOf(verdict.data)]}`] : []),
       ...found.map((c) => `${LANG_LABEL[c.target.lang]} ${c.target.decomposition.word} (짜임 점수 ${c.score.total}%, 참고용)`),
       `${location.origin}/?w=${encodeURIComponent(analysis.de.word)}`,
     ];
@@ -58,6 +60,9 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
         )}
       </div>
 
+      {/* 이 낱말이 정말 합성어인가: 나눈 요소가 모두 실제 독일어 단어이고 핵어가 명사인가 + 낱말 전체 검사 (판정 서비스) */}
+      {verdict && <VerdictCard load={verdict} />}
+
       {found.length > 0 ? (
         <p className="muted">독일어 요소와 대응어의 요소를 블록으로 맞춰 봤어요. 칸 왼쪽 위 [영/한] 으로 언어를 바꿔 볼 수 있고, 점수는 참고용이라 맨 아래에 접어 두었어요.</p>
       ) : (
@@ -71,7 +76,6 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
             target={current.target}
             score={current.score}
             index={0}
-            freq={freq}
             switcher={
               cards.length > 1 && (
                 <div className="lang-switch" role="group" aria-label="보여 줄 언어 고르기">
@@ -106,6 +110,8 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
         </div>
       )}
 
+      <EvalPanel verdict={verdict?.status === "ok" ? verdict.data : null} />
+
       <div className="actions">
         <button type="button" className="btn btn-primary" onClick={onAgain}>
           ↺ 다른 단어로 다시
@@ -116,9 +122,7 @@ export function Result({ data, onAgain }: { data: AnalyzeResponse; onAgain: () =
       </div>
 
       <p className="fineprint">
-        <span className="de-tag">Hinweis</span>{" "}
-        {source === "demo" ? "미리 준비된 예시 결과예요. " : ""}
-        번역기와 사전 라이브러리로 자동 분석한 재미용 추정치예요. 분해와 대응어는 틀릴 수 있고, 점수는 아직 검증하지 않은 탐색 지표예요. 점수는 구조 50점(짜임 종류 · 요소 대응 · 핵심어 자리 · 접사 평행 · 순서)과 의미 50점(핵심어 뜻 · 수식어 뜻)을 더한 값이에요(배점도 정해 둔 값이고, 해당 없는 항목의 배점은 같은 쪽 다른 항목에 나눠 줘요). 번역 근거 없이 자리만 보고 짝지은 요소는 의미 점수에 넣지 않았고, 통째로 합쳐진 짝은 요소끼리 뜻을 나눠 셌고, 토박이력은 참고용이라 총점에 넣지 않았어요. 한자어는 쪼개는 방법이 여럿이라, 후보 중 점수가 가장 높은 분석을 골라 보여줘요.
+        <span className="de-tag">Hinweis</span> {source === "demo" ? "미리 준비된 예시 결과예요. " : ""}분해와 대응어는 틀릴 수 있어요. 짜임 점수는 아직 검증하지 않은 탐색 지표라서 참고용으로만 봐 주세요.
       </p>
     </section>
   );

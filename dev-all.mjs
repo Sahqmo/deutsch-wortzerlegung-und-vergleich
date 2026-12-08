@@ -1,6 +1,7 @@
-// 한 창에서 모든 서버를 띄운다: 분석 서비스(8000) + 독일어 단어 트리(8001) + 웹 서버(3000).
+// 한 창에서 모든 서버를 띄운다: 분석 서비스(8000) + 분해 판정 서비스(8003) + 웹 서버(3000).
+// 독일어 단어 트리(8001)는 잠시 닫아 두었다: 아래 TREE_ENABLED 를 true 로 바꾸면 다시 함께 뜬다 (next.config.mjs 의 TREE_ENABLED 도 함께).
 // run.bat 이 준비(설치 확인)를 마친 뒤 `node dev-all.mjs` 로 부른다. 새 패키지 없이 Node 기본 기능만 쓴다.
-//  - 로그는 한 창에 [nlp] [tree] [web] 머리말을 붙여 섞어 보여준다.
+//  - 로그는 한 창에 [nlp] [verify] [web] 머리말을 붙여 섞어 보여준다.
 //  - 이미 그 포트에서 돌고 있는 서버는 건너뛴다(두 번 실행해도 겹치지 않는다).
 //  - 하나가 멈추면 3초 뒤 다시 켠다. 그 사이 다른 프로그램이 포트를 잡았으면 다시 켜지 않는다.
 //  - Ctrl+C 나 창 닫기로 전부 함께 끝난다.
@@ -14,8 +15,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PY = path.join(ROOT, "nlp", ".venv", "Scripts", "python.exe");
 const RESTART_MS = 3000;
+const TREE_ENABLED = false; // 단어 트리(/tree)를 잠시 닫아 두는 동안 false. 이미 떠 있는 8001 은 건드리지 않는다
 
-const COLORS = { nlp: 36, tree: 32, web: 35 }; // 청록·초록·자주
+const COLORS = { nlp: 36, tree: 32, verify: 34, web: 35 }; // 청록·초록·파랑·자주
 const tag = (name) => `\x1b[${COLORS[name] ?? 37}m[${name}]\x1b[0m`;
 const say = (msg) => console.log(`\x1b[33m[run]\x1b[0m ${msg}`);
 
@@ -28,12 +30,20 @@ const SERVICES = [
     args: ["-m", "uvicorn", "server:app", "--host", "127.0.0.1", "--port", "8000", "--reload"],
   },
   {
+    name: "verify",
+    port: 8003,
+    cwd: path.join(ROOT, "verify"),
+    cmd: PY,
+    args: ["-m", "uvicorn", "verify_server:app", "--host", "127.0.0.1", "--port", "8003", "--reload"],
+  },
+  {
     name: "tree",
     port: 8001,
+    disabled: !TREE_ENABLED,
     cwd: path.join(ROOT, "tree"),
     cmd: PY,
     args: ["-m", "uvicorn", "tree_server:app", "--host", "127.0.0.1", "--port", "8001", "--reload"],
-    // 인덱스가 없으면 띄우지 않고 만드는 법을 알려 준다(메인 진단은 트리 없이도 돈다. 블록 클릭 빈도와 /tree 만 안 된다)
+    // 인덱스가 없으면 띄우지 않고 만드는 법을 알려 준다(메인 진단은 트리 없이도 돈다. /tree 만 안 된다)
     missing: () =>
       existsSync(path.join(ROOT, "tree", "tree.sqlite"))
         ? null
@@ -123,6 +133,7 @@ process.on("SIGHUP", stopAll); // 창을 닫을 때
 
 let started = 0;
 for (const svc of SERVICES) {
+  if (svc.disabled) continue;
   const why = svc.missing?.();
   if (why) {
     say(`\x1b[31m${why}\x1b[0m`);

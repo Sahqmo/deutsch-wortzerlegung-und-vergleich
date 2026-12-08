@@ -1,0 +1,401 @@
+﻿번호,낱말,부분,빈도 구간,zipf,평가 목록,Wiktionary 구분,페이지 판정,까닭,페이지의 분해
+1,Stammesgesellschaft,dev,드묾,1.54,없음,compound,ok,ok,Stamm + Gesellschaft
+2,Neurotransmitter,dev,드묾,2.56,없음,compound,none,simplex,
+3,Oberleitungsschaden,dev,드묾,1.6,없음,compound,ok,ok,Ober + Leitung + Schaden
+4,Jakobsmuschel,dev,드묾,2.08,test,compound,ok,ok,Jakob + Muschel
+5,Eistee,dev,보통,3.1,test,compound,ok,ok,Eis + Tee
+6,Häufigkeit,dev,보통,3.66,dev,derivation,bad,suffix,
+7,Titelträgerin,dev,드묾,1.65,없음,derivation,none,unverified,
+8,Vorwahlkampf,dev,드묾,2.16,없음,simple,ok,ok,Vorwahl + Kampf
+9,Infraschall,dev,드묾,2.42,없음,simple,none,simplex,
+10,Triceratops,dev,드묾,1.87,없음,compound,none,simplex,
+11,Bewacher,dev,드묾,2.56,없음,derivation,bad,suffix,
+12,Mitgefangener,dev,드묾,1.64,없음,derivation,bad,suffix,
+13,Partnerschaft,dev,흔함,4.09,test,derivation,bad,suffix,
+14,Lichtung,dev,보통,3.08,test,simple,bad,suffix,Lich + Tung
+15,Eigelb,dev,드묾,2.89,test,compound,none,simplex,
+16,Ranzen,dev,드묾,2.79,dev,simple,bad,short,Ran + Zen
+17,Kronzeugin,dev,드묾,2.02,없음,derivation,none,derived,
+18,Tauglichkeit,dev,드묾,2.93,없음,derivation,bad,suffix,
+19,Indiskretion,dev,드묾,2.4,없음,compound,none,simplex,
+20,Mammutaufgabe,dev,드묾,2.26,없음,derivation,ok,ok,Mammut + Aufgabe
+21,Beamtin,dev,보통,3.01,test,derivation,bad,prefix,
+22,Gegenpapst,dev,드묾,2.04,없음,compound,ok,ok,Gegen + Papst
+23,Naira,dev,드묾,1.71,없음,simple,none,simplex,
+24,Passionsblume,dev,드묾,1.65,없음,compound,ok,ok,Passion + Blume
+25,Reich,dev,흔함,4.93,test,derivation,none,simplex,
+26,Zoologe,dev,드묾,2.48,없음,compound,ok,ok,Zoo + Loge
+27,Tetralogie,dev,드묾,2.34,없음,simple,none,simplex,
+28,Krauter,dev,드묾,2.19,없음,derivation,bad,suffix,
+29,Hyäne,dev,드묾,2.42,없음,simple,none,simplex,
+30,Anruf,dev,흔함,4.27,test,simple,bad,prefix,
+31,Wörterbuch,dev,흔함,3.9,test,compound,ok,ok,Wörter + Buch
+32,Akazie,dev,드묾,2.43,없음,simple,none,simplex,
+33,Quatsch,dev,흔함,4.32,없음,derivation,none,simplex,
+34,Verwandte,dev,흔함,4.06,없음,simple,none,derived,
+35,Altöl,dev,드묾,2.33,없음,compound,none,simplex,
+36,Wachhaus,dev,드묾,1.95,없음,compound,ok,ok,wach + Haus
+37,Hallstattzeit,dev,드묾,2.1,없음,compound,ok,ok,hall + statt + Zeit
+38,Reduzierung,dev,보통,3.77,test,derivation,bad,suffix,
+39,Silber,dev,흔함,4.52,dev,simple,none,simplex,
+40,Ironman,dev,보통,3.32,없음,compound,bad,element,Iron + Man
+41,Geschwisterlichkeit,dev,드묾,1.53,없음,derivation,bad,suffix,
+42,Eminenz,dev,드묾,2.75,없음,simple,none,simplex,
+43,Extasy,dev,드묾,1.86,없음,simple,none,simplex,
+44,Ölmagnat,dev,드묾,1.58,없음,compound,none,simplex,
+45,Ausrede,dev,흔함,3.83,없음,derivation,bad,prefix,
+46,Tannin,dev,드묾,2.4,없음,simple,bad,suffix,
+47,Diabetikerin,dev,드묾,1.77,없음,derivation,bad,suffix,
+48,Illit,dev,드묾,1.56,없음,simple,none,simplex,
+49,Anmarsch,dev,보통,3.08,없음,derivation,bad,prefix,
+50,Beute,dev,흔함,4.16,dev,derivation,none,simplex,
+51,Podologie,dev,드묾,1.85,없음,simple,none,simplex,
+52,Operette,dev,보통,3.18,없음,simple,none,simplex,
+53,Disposition,dev,보통,3.55,없음,simple,none,simplex,
+54,Erkundung,dev,보통,3.27,없음,derivation,bad,suffix,
+55,Zeugnis,dev,흔함,3.92,test,derivation,bad,suffix,
+56,Ölgeschäft,dev,드묾,2.13,없음,compound,none,simplex,
+57,Stalinist,dev,드묾,1.73,없음,derivation,bad,proper,Stalin + Ist
+58,Blässe,dev,드묾,2.51,없음,derivation,none,simplex,
+59,Restitution,dev,드묾,2.75,없음,simple,none,simplex,
+60,Manöver,dev,보통,3.61,없음,compound,none,simplex,
+61,Ringen,dev,흔함,4.0,없음,simple,none,simplex,
+62,Steigeisen,dev,드묾,2.24,없음,compound,ok,ok,steig + Eisen
+63,Rauch,dev,흔함,4.17,test,simple,none,simplex,
+64,Mafioso,dev,드묾,2.62,없음,simple,none,simplex,
+65,Nutznießer,dev,드묾,2.98,없음,derivation,none,derived,
+66,Lügner,dev,보통,3.68,없음,derivation,none,derived,
+67,Lesefähigkeit,dev,드묾,2.17,test,simple,ok,ok,Les + Fähigkeit
+68,Erzeugerin,dev,드묾,1.59,없음,derivation,bad,suffix,
+69,Amtseinsetzung,dev,드묾,1.76,없음,compound,ok,ok,Amt + Einsetzung
+70,Götze,dev,보통,3.75,test,simple,bad,proper,
+71,Urbanität,dev,드묾,2.53,없음,derivation,bad,suffix,
+72,Tunichtgut,dev,드묾,2.02,없음,compound,none,simplex,
+73,Brackwasser,dev,드묾,2.27,없음,compound,none,simplex,
+74,Sünde,dev,흔함,3.94,test,simple,none,simplex,
+75,Leiter,dev,흔함,4.72,test,derivation,bad,suffix,
+76,Hangar,dev,보통,3.05,없음,compound,bad,head,Han + Gar
+77,Terroristin,dev,드묾,2.67,dev,derivation,none,derived,
+78,Meuchelmörder,dev,드묾,2.17,test,compound,none,simplex,
+79,Romantik,dev,흔함,3.92,없음,simple,bad,short,Rom + Antik
+80,Knöllchen,dev,보통,3.0,test,simple,none,simplex,
+81,Historikerin,dev,드묾,2.89,없음,derivation,bad,suffix,
+82,Klimaziel,dev,드묾,2.04,없음,compound,ok,ok,Klima + Ziel
+83,Osterei,dev,드묾,2.47,없음,compound,bad,suffix,
+84,Rivalität,dev,보통,3.27,없음,derivation,none,derived,
+85,Pfiffikus,dev,드묾,1.94,없음,derivation,none,simplex,
+86,Fondue,dev,드묾,2.86,test,simple,none,simplex,
+87,Ferner,dev,흔함,4.41,없음,simple,bad,proper,
+88,Verbform,dev,드묾,2.23,없음,compound,ok,ok,Verb + Form
+89,Possessivpronomen,dev,드묾,2.02,test,compound,none,simplex,
+90,Fahrlehrerin,dev,드묾,1.62,없음,derivation,none,unverified,
+91,Crowdfunding,dev,보통,3.39,없음,compound,none,simplex,
+92,Fahrrad,dev,흔함,4.48,dev,compound,ok,ok,fahr + Rad
+93,Webanwendung,dev,드묾,2.33,없음,compound,ok,ok,Web + Anwendung
+94,Ramen,dev,드묾,2.86,없음,simple,none,simplex,
+95,Tortilla,dev,드묾,2.61,없음,simple,none,simplex,
+96,Gastronomin,dev,드묾,1.66,없음,derivation,bad,suffix,
+97,Vorschusslorbeeren,dev,드묾,2.2,없음,compound,none,simplex,
+98,Mittwoch,dev,흔함,4.69,dev,compound,bad,element,Mitt + Woch
+99,Schenkel,dev,보통,3.41,없음,compound,bad,proper,Sch + Enkel
+100,Madame,dev,흔함,3.87,없음,simple,none,simplex,
+101,Nelkenöl,test,드묾,1.71,없음,compound,none,simplex,
+102,Abguss,test,드묾,2.35,없음,compound,bad,prefix,
+103,Knacki,test,드묾,2.48,없음,simple,none,simplex,
+104,Beschneider,test,드묾,1.58,없음,derivation,bad,prefix,
+105,Nagelprobe,test,드묾,1.88,없음,compound,ok,ok,Nagel + Probe
+106,Pinakothek,test,드묾,2.8,없음,compound,none,simplex,
+107,Nießbrauch,test,드묾,2.2,없음,compound,none,simplex,
+108,Vergünstigung,test,드묾,2.53,없음,derivation,none,derived,
+109,Überlegenheit,test,보통,3.71,test,derivation,bad,suffix,
+110,Webserver,test,드묾,2.85,없음,compound,ok,ok,Web + Server
+111,Fasson,test,드묾,2.27,없음,simple,none,simplex,
+112,Unterstützerin,test,드묾,2.42,없음,derivation,bad,suffix,
+113,Alarmbereitschaft,test,드묾,2.96,없음,derivation,ok,ok,Alarm + Bereitschaft
+114,Turban,test,드묾,2.97,없음,simple,none,simplex,
+115,Lapislazuli,test,드묾,2.37,없음,compound,none,simplex,
+116,Beton,test,흔함,3.94,dev,simple,bad,prefix,
+117,Shopping,test,흔함,3.85,test,simple,bad,element,Shop + Ping
+118,Android,test,흔함,4.37,없음,compound,none,simplex,
+119,Unterseekabel,test,드묾,1.69,없음,compound,none,simplex,
+120,Feminist,test,드묾,2.93,없음,derivation,none,derived,
+121,Überfischung,test,드묾,2.49,없음,derivation,none,derived,
+122,Blackberry,test,보통,3.31,없음,simple,bad,element,Black + Berry
+123,Metadaten,test,보통,3.18,없음,compound,ok,ok,Meta + Daten
+124,Schlemihl,test,드묾,1.93,없음,simple,none,simplex,
+125,Nichtraucherin,test,드묾,1.89,없음,derivation,bad,suffix,Nicht + Raucherin
+126,Denkungsart,test,드묾,1.78,없음,simple,none,simplex,
+127,Schmieröl,test,드묾,2.22,dev,compound,none,simplex,
+128,Langzeitstudie,test,드묾,2.56,없음,compound,ok,ok,Langzeit + Studie
+129,Überkompensation,test,드묾,1.91,없음,compound,bad,prefix,
+130,Geschichtlichkeit,test,드묾,2.12,없음,derivation,bad,suffix,
+131,Eisprung,test,드묾,2.68,없음,compound,none,simplex,
+132,Ölgesellschaft,test,드묾,2.12,없음,compound,none,simplex,
+133,Cairn,test,드묾,1.84,없음,simple,none,simplex,
+134,Sketch,test,보통,3.41,없음,simple,none,simplex,
+135,Cyclohexan,test,드묾,1.76,없음,compound,none,simplex,
+136,Verdickung,test,드묾,2.49,dev,derivation,none,derived,
+137,Konklave,test,드묾,2.54,없음,compound,none,simplex,
+138,Ampel,test,흔함,3.97,없음,compound,none,simplex,
+139,Offense,test,보통,3.06,없음,simple,bad,element,Off + Ense
+140,Seismologie,test,드묾,1.55,없음,simple,none,simplex,
+141,Bekundung,test,드묾,2.14,없음,derivation,bad,suffix,
+142,Buffo,test,드묾,1.97,없음,simple,none,simplex,
+143,Zuführung,test,드묾,2.84,없음,derivation,bad,prefix,
+144,Atomismus,test,드묾,1.64,없음,simple,bad,suffix,
+145,Widerspruch,test,흔함,4.29,없음,compound,bad,prefix,
+146,Sehender,test,드묾,1.89,없음,simple,none,unverified,
+147,Anthroposophie,test,드묾,2.64,없음,simple,none,simplex,
+148,Hochkaräter,test,드묾,2.31,없음,simple,none,simplex,
+149,Wortwechsel,test,드묾,2.61,없음,compound,ok,ok,Wort + Wechsel
+150,Scheißjob,test,드묾,2.27,없음,derivation,ok,ok,scheiß + Job
+151,Wölkchen,test,드묾,2.63,없음,derivation,none,derived,
+152,Demagoge,test,드묾,2.18,없음,simple,none,simplex,
+153,Reiskocher,test,드묾,2.29,test,compound,ok,ok,reis + Kocher
+154,Aktualität,test,보통,3.43,없음,simple,none,simplex,
+155,Kantate,test,드묾,2.97,test,simple,none,simplex,
+156,Morast,test,드묾,2.7,없음,simple,none,simplex,
+157,Berlinerin,test,드묾,2.79,없음,derivation,bad,suffix,
+158,Kopist,test,드묾,2.04,없음,derivation,none,derived,
+159,Spaten,test,보통,3.24,test,simple,bad,element,Spa + Ten
+160,Manna,test,드묾,2.62,없음,compound,none,simplex,
+161,Bürge,test,드묾,2.81,없음,derivation,none,simplex,
+162,Planetarium,test,보통,3.0,없음,derivation,none,derived,
+163,Ukulele,test,드묾,2.82,없음,compound,none,simplex,
+164,Veganer,test,보통,3.74,없음,derivation,bad,element,Vega + Ner
+165,Vulkan,test,보통,3.69,test,simple,bad,proper,
+166,Astrophysikerin,test,드묾,1.53,없음,simple,bad,suffix,
+167,Stammwähler,test,드묾,2.1,없음,compound,ok,ok,Stamm + Wähler
+168,Lüster,test,드묾,2.05,없음,simple,none,simplex,
+169,Parlamentarierin,test,드묾,1.9,없음,derivation,bad,suffix,Parlament + Arierin
+170,Schiffbarkeit,test,드묾,1.84,dev,derivation,bad,suffix,
+171,Ellenbogengesellschaft,test,드묾,1.55,test,compound,ok,ok,Elle + Bogen + Gesellschaft
+172,Verdunstung,test,드묾,2.79,없음,derivation,none,derived,
+173,Geophysiker,test,드묾,2.25,없음,derivation,bad,suffix,
+174,Verwaltung,test,흔함,4.71,dev,derivation,bad,suffix,
+175,Verhältnis,test,흔함,4.66,dev,derivation,none,derived,
+176,Roastbeef,test,드묾,2.45,없음,simple,none,simplex,
+177,Norddeutscher,test,드묾,2.97,없음,compound,ok,ok,Nord + Deutscher
+178,Demenz,test,보통,3.73,test,simple,none,simplex,
+179,Zwang,test,흔함,4.12,dev,simple,none,simplex,
+180,Schurkerei,test,드묾,1.72,없음,derivation,none,derived,
+181,Erstauflage,test,드묾,2.72,없음,compound,ok,ok,Erst + Auflage
+182,Waldorfschule,test,보통,3.0,없음,compound,ok,ok,Waldorf + Schule
+183,Seilschaft,test,드묾,2.43,없음,derivation,bad,suffix,
+184,Auswanderer,test,보통,3.24,없음,derivation,bad,prefix,
+185,Tropus,test,드묾,1.54,없음,simple,none,simplex,
+186,Angehörige,test,흔함,4.12,test,simple,none,simplex,
+187,Fischchen,test,드묾,2.19,test,simple,bad,suffix,
+188,Empfindsamkeit,test,드묾,2.52,없음,derivation,bad,suffix,
+189,Attacke,test,흔함,3.88,dev,derivation,none,simplex,
+190,Klassenlehrerin,test,드묾,2.86,없음,derivation,none,unverified,
+191,Ölfleck,test,드묾,1.7,없음,compound,none,simplex,
+192,Rentnerin,test,보통,3.24,없음,derivation,bad,suffix,
+193,Schwyzerdütsch,test,드묾,1.95,없음,simple,none,simplex,
+194,Astronomie,test,보통,3.52,없음,compound,none,simplex,
+195,Handtäschchen,test,드묾,1.66,없음,simple,none,derived,
+196,Sämann,test,드묾,2.19,test,compound,none,simplex,
+197,Mathematiker,test,보통,3.57,없음,derivation,bad,suffix,
+198,Denke,test,흔함,5.25,없음,simple,none,simplex,
+199,Anpassung,test,흔함,4.07,없음,derivation,bad,suffix,
+200,Beschäftigte,test,흔함,4.17,없음,derivation,none,simplex,
+201,Pulverfass,test,드묾,2.78,test,compound,ok,ok,Pulver + Fass
+202,Langsamkeit,test,드묾,2.84,없음,derivation,none,derived,
+203,Helferlein,test,드묾,2.27,없음,derivation,bad,suffix,
+204,Mohammedaner,test,드묾,2.4,없음,simple,none,simplex,
+205,Mittäter,test,드묾,2.98,test,compound,bad,prefix,
+206,Palmsonntag,test,드묾,2.76,없음,compound,ok,ok,Palm + Sonntag
+207,Punsch,test,보통,3.11,없음,simple,none,simplex,
+208,Parther,test,드묾,2.3,없음,simple,ok,ok,Part + Her
+209,Sechsganggetriebe,test,드묾,1.93,없음,simple,none,simplex,
+210,Mountainbiker,test,드묾,2.8,없음,derivation,ok,ok,Mountain + Biker
+211,Teletext,test,드묾,2.68,없음,derivation,ok,ok,Tel + Text
+212,Durchführbarkeit,test,드묾,2.17,없음,derivation,bad,suffix,
+213,Anhöhe,test,보통,3.22,없음,compound,bad,prefix,
+214,Himalaja,test,드묾,2.67,없음,simple,none,simplex,
+215,Mitgift,test,보통,3.09,test,compound,bad,prefix,
+216,Nymphomanie,test,드묾,1.66,없음,compound,none,simplex,
+217,Kirsche,test,보통,3.19,dev,simple,none,simplex,
+218,Jenisch,test,드묾,2.17,없음,simple,none,simplex,
+219,Aktie,test,흔함,4.07,dev,simple,none,simplex,
+220,Kreuzer,test,보통,3.62,test,simple,bad,proper,
+221,Sportspiel,test,드묾,1.77,없음,compound,ok,ok,Sport + Spiel
+222,Meisterschaft,test,흔함,4.24,dev,derivation,bad,suffix,
+223,Gebühr,test,흔함,3.89,test,derivation,none,simplex,
+224,Milliampere,test,드묾,1.67,없음,derivation,none,simplex,
+225,Geschlossenheit,test,보통,3.25,없음,derivation,bad,suffix,
+226,Überlichtgeschwindigkeit,test,드묾,1.85,없음,derivation,ok,ok,Überlicht + Geschwindigkeit
+227,Gegenspielerin,test,드묾,2.07,없음,derivation,ok,ok,Gegen + Spielerin
+228,Barkasse,test,드묾,2.23,없음,compound,ok,ok,Bar + Kasse
+229,Ölwechsel,test,드묾,2.64,없음,compound,none,simplex,
+230,Polster,test,보통,3.46,dev,simple,bad,proper,Pol + Ster
+231,Mandelöl,test,드묾,2.11,dev,compound,none,simplex,
+232,Butan,test,드묾,2.3,없음,derivation,none,derived,
+233,Transrapid,test,드묾,2.68,없음,compound,bad,proper,Trans + Rapid
+234,Betriebsklima,test,드묾,2.78,없음,simple,ok,ok,Betrieb + Klima
+235,Brachiosaurus,test,드묾,1.59,없음,simple,none,simplex,
+236,Schmeißfliege,test,드묾,1.67,dev,compound,ok,ok,schmeiß + Fliege
+237,Erwerb,test,흔함,3.96,dev,derivation,bad,prefix,
+238,Massenkarambolage,test,드묾,2.07,test,compound,ok,ok,Mass + Karambolage
+239,Friedrichstadt,test,드묾,2.77,없음,compound,ok,ok,Friedrich + Stadt
+240,Fahrschein,test,드묾,2.98,없음,compound,ok,ok,fahr + Schein
+241,Anarchistin,test,드묾,2.09,없음,derivation,bad,suffix,
+242,Hauptstreitpunkt,test,드묾,1.62,없음,derivation,ok,ok,Haupt + Streit + Punkt
+243,Stövchen,test,드묾,1.78,없음,derivation,none,simplex,
+244,Ferne,test,흔함,4.07,없음,derivation,none,simplex,
+245,Latte,test,흔함,3.83,test,simple,none,simplex,
+246,Insektenfresser,test,드묾,1.81,없음,compound,ok,ok,Insekten + Fresser
+247,Verurteilung,test,흔함,3.87,없음,derivation,bad,suffix,
+248,Organisator,test,보통,3.34,없음,derivation,none,derived,
+249,Umweg,test,보통,3.65,없음,derivation,bad,prefix,
+250,Deutschschweizer,test,드묾,2.35,없음,compound,ok,ok,Deutsch + Schweizer
+251,Limerick,test,드묾,2.36,없음,simple,none,simplex,
+252,Schreibmaschine,test,보통,3.17,test,compound,ok,ok,schreib + Maschine
+253,Weihnachtsmann,test,보통,3.67,test,compound,ok,ok,Weihnacht + Mann
+254,Kategorisierung,test,드묾,2.99,없음,derivation,bad,suffix,
+255,Kapellmeister,test,보통,3.07,dev,compound,none,simplex,
+256,Tonspur,test,드묾,2.9,test,compound,ok,ok,Ton + Spur
+257,Kaffer,test,드묾,1.94,없음,simple,none,simplex,
+258,Nationalratspräsidentin,test,드묾,2.16,없음,derivation,none,unverified,
+259,Linux,test,흔함,4.07,없음,compound,none,simplex,
+260,Pseudomonas,test,드묾,2.38,없음,simple,none,simplex,
+261,Umschließen,test,드묾,2.8,없음,simple,bad,prefix,
+262,Rollkommando,test,드묾,1.59,없음,compound,ok,ok,roll + Kommando
+263,Ölkrise,test,드묾,2.53,없음,compound,none,simplex,
+264,Petrischale,test,드묾,2.23,test,compound,ok,ok,Petri + Schale
+265,Klinik,test,흔함,4.44,test,simple,none,simplex,
+266,Seitan,test,드묾,2.31,없음,simple,bad,short,Sei + Tan
+267,Sinologie,test,드묾,2.22,없음,compound,none,simplex,
+268,Werber,test,보통,3.03,없음,derivation,bad,suffix,Wer + Ber
+269,Drittklässler,test,드묾,2.4,없음,derivation,none,derived,
+270,Geschwindigkeit,test,흔함,4.48,test,derivation,none,simplex,
+271,Rattenfänger,test,드묾,2.87,test,simple,none,simplex,
+272,Sozialrecht,test,드묾,2.93,없음,compound,ok,ok,Sozial + Recht
+273,Reinfall,test,드묾,2.82,없음,simple,ok,ok,Rein + Fall
+274,Zerrissenheit,test,드묾,2.78,없음,derivation,bad,suffix,
+275,Arbeiterkammer,test,드묾,2.92,없음,compound,ok,ok,Arbeiter + Kammer
+276,Briefchen,test,드묾,2.28,없음,derivation,bad,suffix,
+277,Osteria,test,드묾,2.3,없음,simple,none,simplex,
+278,Foltern,test,보통,3.23,없음,simple,none,simplex,
+279,Gedicht,test,흔함,4.11,test,derivation,bad,prefix,
+280,Sucre,test,드묾,2.74,없음,simple,none,simplex,
+281,Falkner,test,드묾,2.78,없음,simple,bad,element,Falk + Ner
+282,Strippenzieher,test,드묾,2.49,test,simple,none,simplex,
+283,Thrill,test,드묾,2.6,없음,simple,none,simplex,
+284,Regionalligist,test,드묾,2.43,없음,derivation,none,derived,
+285,Verdacht,test,흔함,4.37,test,simple,bad,prefix,
+286,Bismarckturm,test,드묾,2.0,없음,compound,ok,ok,Bismarck + Turm
+287,Lockerung,test,보통,3.21,없음,derivation,bad,suffix,Lock + Rung
+288,Schlafittchen,test,드묾,1.61,dev,compound,none,simplex,
+289,Wahlpflichtfach,test,드묾,2.28,없음,compound,ok,ok,Wahl + Pflicht + Fach
+290,Wohltätigkeit,test,드묾,2.81,dev,derivation,ok,ok,Wohl + Tätigkeit
+291,Kollagen,test,드묾,2.7,없음,compound,none,simplex,
+292,Personalerin,test,드묾,1.78,없음,derivation,none,derived,
+293,Rizinusöl,test,드묾,2.35,없음,compound,none,simplex,
+294,Kroatin,test,드묾,1.88,없음,derivation,none,derived,
+295,Company,test,흔함,3.86,없음,simple,bad,proper,Comp + Any
+296,Touchscreen,test,보통,3.21,없음,compound,bad,element,Touch + Screen
+297,Spaceshuttle,test,드묾,1.76,없음,compound,ok,ok,Space + Shuttle
+298,Koordinate,test,드묾,2.54,test,derivation,none,simplex,
+299,Regung,test,드묾,2.67,dev,derivation,bad,suffix,
+300,Abtastrate,test,드묾,1.91,없음,simple,none,simplex,
+301,Springreiterin,test,드묾,1.86,없음,derivation,none,unverified,
+302,Aberration,test,드묾,2.22,없음,compound,ok,ok,Aber + Ration
+303,Attraktivität,test,보통,3.59,없음,derivation,bad,suffix,
+304,Bieter,test,보통,3.18,없음,derivation,bad,suffix,
+305,Hendl,test,드묾,2.64,없음,simple,none,simplex,
+306,Überanstrengung,test,드묾,2.13,없음,derivation,bad,prefix,
+307,Jogging,test,드묾,2.8,dev,simple,none,simplex,
+308,Agrarwende,test,드묾,2.13,없음,compound,ok,ok,Agrar + Wende
+309,Meiler,test,드묾,2.55,없음,simple,none,simplex,
+310,Litze,test,드묾,2.01,없음,simple,none,simplex,
+311,Überlandbus,test,드묾,1.53,없음,compound,none,simplex,
+312,Leitwort,test,드묾,2.21,없음,compound,ok,ok,leit + Wort
+313,Steampunk,test,드묾,2.62,없음,compound,bad,element,Steam + Punk
+314,Manichäismus,test,드묾,1.98,없음,simple,none,simplex,
+315,Hauptbasis,test,드묾,1.56,없음,simple,ok,ok,Haupt + Basis
+316,Sausen,test,보통,3.05,없음,simple,bad,element,Sau + Sen
+317,Riegel,test,보통,3.69,없음,compound,none,simplex,
+318,Arbeitslose,test,보통,3.74,없음,simple,ok,ok,Arbeit + Lose
+319,Pastinake,test,드묾,1.68,없음,simple,none,simplex,
+320,Jordanier,test,드묾,2.13,없음,simple,none,simplex,
+321,Weichteile,test,드묾,2.64,dev,compound,none,unverified,
+322,Belgrader,test,드묾,2.58,없음,simple,none,simplex,
+323,Humanist,test,드묾,2.83,없음,simple,bad,suffix,Human + Ist
+324,Armseligkeit,test,드묾,1.67,없음,derivation,ok,ok,Arm + Seligkeit
+325,Planke,test,드묾,2.5,test,simple,none,simplex,
+326,Dyskalkulie,test,드묾,2.19,없음,derivation,none,simplex,
+327,Cougar,test,드묾,2.84,없음,simple,none,simplex,
+328,Erdgeschichte,test,드묾,2.73,dev,compound,none,simplex,
+329,Jakobsweg,test,보통,3.03,없음,compound,ok,ok,Jakob + Weg
+330,Beachvolleyball,test,보통,3.23,없음,compound,ok,ok,Beach + Volleyball
+331,Meineid,test,드묾,2.74,없음,derivation,ok,ok,Mein + Eid
+332,Taille,test,보통,3.28,test,derivation,none,simplex,
+333,Paroli,test,드묾,2.88,없음,simple,none,simplex,
+334,Stübchen,test,드묾,2.22,없음,derivation,none,derived,
+335,Erbrechen,test,보통,3.48,없음,simple,bad,prefix,
+336,Kosten,test,흔함,5.18,dev,simple,none,simplex,
+337,Körperflüssigkeit,test,드묾,2.09,test,simple,ok,ok,Körper + Flüssigkeit
+338,Hauptnahrungsmittel,test,드묾,1.98,없음,derivation,ok,ok,Haupt + Nahrung + Mittel
+339,League,test,흔함,4.63,없음,simple,bad,proper,
+340,Kommissar,test,흔함,3.98,없음,derivation,none,simplex,
+341,Liquidität,test,보통,3.26,없음,derivation,bad,suffix,
+342,Gnadenkirche,test,드묾,1.91,없음,compound,ok,ok,Gnade + Kirche
+343,Backfisch,test,드묾,2.42,dev,compound,ok,ok,back + Fisch
+344,Exekutor,test,드묾,1.55,없음,simple,none,simplex,
+345,Stammesführer,test,드묾,2.41,없음,compound,ok,ok,Stamm + Führer
+346,Volksaltar,test,드묾,1.5,없음,compound,ok,ok,Volk + Altar
+347,Atomsprengkopf,test,드묾,1.56,test,compound,none,simplex,
+348,Mitbürger,test,보통,3.7,없음,compound,bad,prefix,
+349,Radetzkymarsch,test,드묾,1.92,없음,compound,none,simplex,
+350,Knackwurst,test,드묾,1.85,test,compound,none,simplex,
+351,Angelhaken,test,드묾,2.42,test,compound,ok,ok,Angel + Haken
+352,Julfest,test,드묾,1.72,없음,compound,none,simplex,
+353,Passgeber,test,드묾,1.62,없음,simple,ok,ok,pass + Geber
+354,Selbstbehalt,test,드묾,2.57,없음,compound,none,simplex,
+355,Inspektor,test,보통,3.44,없음,simple,none,simplex,
+356,Weiterflug,test,드묾,2.26,없음,derivation,bad,prefix,Weiter + Flug
+357,Hygrometer,test,드묾,2.12,없음,compound,none,simplex,
+358,Fortentwicklung,test,드묾,2.81,없음,derivation,bad,prefix,Fort + Entwicklung
+359,Homöostase,test,드묾,1.98,없음,simple,none,simplex,
+360,Zwinge,test,보통,3.05,test,derivation,none,simplex,
+361,Verkühlung,test,드묾,1.7,없음,derivation,bad,prefix,
+362,Obrist,test,드묾,2.78,없음,simple,none,simplex,
+363,Rusch,test,드묾,2.49,없음,simple,none,simplex,
+364,Befürworterin,test,드묾,2.07,없음,derivation,bad,suffix,
+365,Anthropozän,test,드묾,2.12,없음,compound,none,simplex,
+366,Kricket,test,드묾,1.96,없음,simple,none,simplex,
+367,Ölschiefer,test,드묾,1.9,test,compound,none,simplex,
+368,Autobiografie,test,보통,3.11,없음,compound,ok,ok,Auto + Biografie
+369,Fleckvieh,test,드묾,1.92,없음,compound,ok,ok,Fleck + Vieh
+370,Polterabend,test,드묾,2.44,test,compound,none,simplex,
+371,Klemmer,test,드묾,2.26,없음,simple,bad,suffix,
+372,Manchester,test,흔함,3.99,없음,simple,bad,proper,Man + Chester
+373,Babysitting,test,드묾,2.2,없음,simple,ok,ok,Baby + Sitting
+374,Sadomasochismus,test,드묾,1.92,없음,compound,none,simplex,
+375,Vermittler,test,보통,3.63,dev,derivation,bad,prefix,
+376,Verschmutzung,test,보통,3.23,dev,derivation,bad,suffix,
+377,Ausstand,test,드묾,2.71,없음,compound,bad,prefix,
+378,Verbilligung,test,드묾,1.99,없음,derivation,bad,prefix,
+379,Lavendelöl,test,드묾,1.98,없음,compound,none,simplex,
+380,Hilfe,test,흔함,5.24,test,derivation,none,simplex,
+381,Offenbacher,test,드묾,2.94,없음,simple,bad,element,Offen + Bacher
+382,Niederländer,test,보통,3.79,없음,simple,bad,prefix,Nieder + Länder
+383,Grundwehrdienst,test,드묾,2.58,없음,derivation,ok,ok,Grund + Wehr + Dienst
+384,Umluft,test,드묾,2.47,없음,compound,bad,prefix,
+385,Duroplast,test,드묾,1.51,없음,simple,none,simplex,
+386,Wollust,test,드묾,2.66,없음,compound,none,simplex,
+387,Ausländerin,test,드묾,2.73,없음,simple,bad,prefix,
+388,Stellwagen,test,드묾,1.52,없음,compound,ok,ok,stell + Wagen
+389,Sprachkunst,test,드묾,2.09,없음,compound,ok,ok,Sprach + Kunst
+390,Illegalität,test,드묾,2.83,없음,derivation,bad,suffix,
+391,Rückruf,test,보통,3.32,없음,compound,ok,ok,Rück + Ruf
+392,Gesellschaftsvertrag,test,드묾,2.75,없음,compound,ok,ok,Gesellschaft + Vertrag
+393,Aufklärer,test,보통,3.06,없음,derivation,bad,suffix,
+394,Manie,test,드묾,2.76,없음,simple,none,simplex,
+395,Haarwild,test,드묾,1.51,없음,compound,ok,ok,Haar + wild
+396,Wertebereich,test,드묾,2.21,없음,compound,ok,ok,Wert + Bereich
+397,Wörtchen,test,보통,3.27,없음,derivation,none,derived,
+398,Sackgesicht,test,드묾,2.09,dev,compound,ok,ok,Sack + Gesicht
+399,Ermutigung,test,드묾,2.95,없음,derivation,bad,suffix,
+400,Anmaßung,test,드묾,2.81,test,derivation,bad,suffix,

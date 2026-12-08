@@ -5,13 +5,32 @@ import type { AnalyzeResponse } from "@/lib/schema";
 import { Intro } from "./game/Intro";
 import { Loading } from "./game/Loading";
 import { Result } from "./game/Result";
+import { callOf, loadVerdict, type VerdictLoad } from "./game/Verdict";
+import { VerdictOnly } from "./game/VerdictOnly";
 import { clearCollection, loadCollection, saveEntry, type Entry } from "./game/history";
 import { LANG_CODE } from "./game/grades";
 
 const EXAMPLES = ["Kugelschreiber", "Abfahrtszeit", "Krankenhaus", "Handschuh"];
-const MIN_LOADING_MS = 1800; // 로딩 연출이 보일 최소 시간
+const MIN_LOADING_MS = 1800; // 번역·점수 진단을 기다리는 동안 로딩 연출이 보일 최소 시간
+const WORD_RE = /^[A-Za-zÄÖÜäöüß-]{2,40}$/; // /api/verify, /api/analyze 와 같은 규칙
 
-type Stage = { name: "intro" } | { name: "loading"; word: string } | { name: "result"; data: AnalyzeResponse };
+/**
+ * 화면의 단계.
+ *  result  ‘합성어 맞음’으로 판정돼 번역·점수 진단까지 마쳤다
+ *  verdict 판정만 보여 준다: ‘합성어 맞음’이 아니거나, 맞음이지만 번역·점수 진단을 하지 못했다
+ */
+type Stage =
+  | { name: "intro" }
+  | { name: "loading"; word: string }
+  | { name: "result"; data: AnalyzeResponse; verdict: VerdictLoad }
+  | { name: "verdict"; word: string; verdict: VerdictLoad; note: string; failed: boolean };
+
+/** 번역·점수 진단을 하지 않은 까닭 (판정이 ‘합성어 맞음’이 아닐 때) */
+function skipNote(v: VerdictLoad): string {
+  if (v.status === "off") return "판정을 받지 못해서 번역·점수 진단도 하지 않았어요. run.bat 으로 실행했는지 확인해 주세요.";
+  if (callOf(v.data) === "loan") return "외래어라서 번역·점수 진단은 하지 않았어요. ‘합성어 맞음’인 낱말만 번역해요.";
+  return "합성어로 판정되지 않아서 번역·점수 진단은 하지 않았어요. ‘합성어 맞음’인 낱말만 번역해요.";
+}
 
 export default function Home() {
   const [stage, setStage] = useState<Stage>({ name: "intro" });
@@ -21,15 +40,47 @@ export default function Home() {
   const [collection, setCollection] = useState<Entry[]>([]);
   const busy = useRef(false);
 
-  const start = useCallback(async (raw: string) => {
-    const w = raw.trim();
+  // verdictOnly: 평가 패널의 ‘칸별 낱말’에서 연 점검용 링크(/?w=낱말&check=1). 판정만 보여 주고 번역·점수 진단은 건너뛴다
+  const start = useCallback(async (raw: string, verdictOnly = false) => {
+    const w = raw.trim().normalize("NFC");
     if (!w || busy.current) return;
     busy.current = true;
     setWord(w);
     setError(null);
+    if (!WORD_RE.test(w)) {
+      setError("독일어 단어 하나만 입력해 주세요. (알파벳·ä ö ü ß, 2~40자)");
+      setStage({ name: "intro" });
+      busy.current = false;
+      return;
+    }
     setStage({ name: "loading", word: w });
     window.scrollTo({ top: 0 });
+    let judged = null as VerdictLoad | null;
     try {
+      // 1) 판정을 먼저 받는다. ‘합성어 맞음’일 때만 번역해 점수를 낸다 (틀린 분해를 번역해 비교하면 의미가 없다)
+      judged = await loadVerdict(w); // 실패해도 던지지 않는다
+      history.replaceState(null, "", `/?w=${encodeURIComponent(w)}${verdictOnly ? "&check=1" : ""}`);
+      if (judged.status !== "ok" || judged.data.verdict !== "ok") {
+        setStage({ name: "verdict", word: w, verdict: judged, note: skipNote(judged), failed: false });
+        window.scrollTo({ top: 0 });
+        return;
+      }
+      if (verdictOnly) {
+        const note = "점검용 링크라서 번역·점수 진단은 건너뛰었어요.";
+        setStage({ name: "verdict", word: w, verdict: judged, note, failed: false });
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      if (judged.data.route === "scan") {
+        // 판정이 직접 찾은 분해(verify/scan.py)다. 번역·점수 진단용 분해기는 이 낱말을 나누지 못했으므로 번역 요청은 건너뛴다
+        const note = "합성어로 판정했지만, 번역·점수 진단용 분해기가 이 낱말을 나누지 못해서 판정만 보여 드려요.";
+        setStage({ name: "verdict", word: w, verdict: judged, note, failed: false });
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
+      // 2) 번역·점수 진단
       const started = Date.now();
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -37,12 +88,11 @@ export default function Home() {
         body: JSON.stringify({ word: w }),
       });
       const body = await res.json();
-      // 오류(예: 쪼갤 수 없는 단일 단어)는 로딩 연출을 기다리지 않고 바로 메인으로 돌아간다
       if (!res.ok) throw new Error(body.error ?? "알 수 없는 오류가 났어요.");
       const rest = MIN_LOADING_MS - (Date.now() - started);
       if (rest > 0) await new Promise((r) => setTimeout(r, rest));
       const data = body as AnalyzeResponse;
-      if (!data.analysis.isGermanWord) throw new Error(`‘${data.analysis.input}’은(는) 독일어 단어로 보기 어려워요. 다른 단어를 넣어 주세요!`);
+      if (!data.analysis.isGermanWord) throw new Error(`‘${data.analysis.input}’은(는) 독일어 단어로 보기 어려워요.`);
 
       // 도감에는 점수가 가장 높은 언어 하나를 담는다
       const best = data.analysis.targets
@@ -63,11 +113,18 @@ export default function Home() {
         );
       }
       history.replaceState(null, "", `/?w=${encodeURIComponent(data.analysis.de.word)}`);
-      setStage({ name: "result", data });
+      setStage({ name: "result", data, verdict: judged });
       window.scrollTo({ top: 0 });
     } catch (e) {
-      setError(e instanceof Error ? e.message : "서버에 연결하지 못했어요.");
-      setStage({ name: "intro" });
+      const message = e instanceof Error ? e.message : "서버에 연결하지 못했어요.";
+      if (judged) {
+        // 판정은 받았으니 판정 결과는 보여 준다. 번역·점수 진단만 못 한 것이다
+        setStage({ name: "verdict", word: w, verdict: judged, note: `번역·점수 진단을 하지 못했어요. ${message}`, failed: true });
+        window.scrollTo({ top: 0 });
+      } else {
+        setError(message);
+        setStage({ name: "intro" });
+      }
     } finally {
       busy.current = false;
     }
@@ -79,8 +136,15 @@ export default function Home() {
       .then((r) => r.json())
       .then((d: { demoMode: boolean }) => setDemoMode(d.demoMode))
       .catch(() => {});
-    const shared = new URLSearchParams(window.location.search).get("w");
-    if (shared) void start(shared);
+    const params = new URLSearchParams(window.location.search);
+    if (params.has("tree")) {
+      // 잠시 닫아 둔 단어 트리(/tree)에서 넘어왔다 (next.config.mjs 의 redirects)
+      history.replaceState(null, "", "/");
+      setError("단어 트리는 잠시 닫아 두었어요. 여기서 합성어를 진단해 보세요.");
+      return;
+    }
+    const shared = params.get("w");
+    if (shared) void start(shared, params.has("check"));
   }, [start]);
 
   function again() {
@@ -115,7 +179,8 @@ export default function Home() {
           />
         )}
         {stage.name === "loading" && <Loading word={stage.word} />}
-        {stage.name === "result" && <Result data={stage.data} onAgain={again} />}
+        {stage.name === "result" && <Result data={stage.data} verdict={stage.verdict} onAgain={again} />}
+        {stage.name === "verdict" && <VerdictOnly word={stage.word} verdict={stage.verdict} note={stage.note} failed={stage.failed} onAgain={again} />}
       </div>
     </main>
   );

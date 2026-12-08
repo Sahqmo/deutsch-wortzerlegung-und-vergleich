@@ -1,0 +1,3779 @@
+{
+ "generated": "2026-12-08",
+ "corrections": [
+  {
+   "word": "Koordinate",
+   "from": "o",
+   "to": "x"
+  },
+  {
+   "word": "Anmarsch",
+   "from": "빈칸",
+   "to": "x"
+  },
+  {
+   "word": "Widerspruch",
+   "from": "o",
+   "to": "x"
+  },
+  {
+   "word": "Weiterflug",
+   "from": "o",
+   "to": "x"
+  },
+  {
+   "word": "Fortentwicklung",
+   "from": "o",
+   "to": "x"
+  }
+ ],
+ "skipped": {
+  "test:?": 5
+ },
+ "test": {
+  "n": 295,
+  "tp": 77,
+  "fp": 7,
+  "fn": 34,
+  "tn": 177,
+  "precision": {
+   "value": 0.9166666666666666,
+   "lo": 0.8378409753848757,
+   "hi": 0.9590479701716714,
+   "k": 77,
+   "n": 84
+  },
+  "recall": {
+   "value": 0.6936936936936937,
+   "lo": 0.6026578744023888,
+   "hi": 0.7717709040193678,
+   "k": 77,
+   "n": 111
+  },
+  "specificity": {
+   "value": 0.9619565217391305,
+   "lo": 0.9235659531688607,
+   "hi": 0.9814518916535855,
+   "k": 177,
+   "n": 184
+  },
+  "calls": {
+   "o": {
+    "yes": 77,
+    "no": 34,
+    "unsure": 0
+   },
+   "x": {
+    "yes": 7,
+    "no": 177,
+    "unsure": 0
+   }
+  },
+  "strata": [
+   {
+    "name": "compound",
+    "n": 104,
+    "o": 74,
+    "o_ok": 55,
+    "x": 30,
+    "x_ok": 5
+   },
+   {
+    "name": "derivation",
+    "n": 96,
+    "o": 20,
+    "o_ok": 13,
+    "x": 76,
+    "x_ok": 2
+   },
+   {
+    "name": "simple",
+    "n": 95,
+    "o": 17,
+    "o_ok": 9,
+    "x": 78,
+    "x_ok": 0
+   }
+  ],
+  "weighted": {
+   "prec": {
+    "value": 0.9351310072941991,
+    "lo": 0.8546073834556027,
+    "hi": 0.9908372203984578
+   },
+   "rec": {
+    "value": 0.5969144789391209,
+    "lo": 0.4530656502231795,
+    "hi": 0.7388830609994383
+   },
+   "spec": {
+    "value": 0.9890377568569644,
+    "lo": 0.9755942151313155,
+    "hi": 0.99856007894929
+   }
+  },
+  "examples": {
+   "fp": [
+    {
+     "word": "Astronomie",
+     "split": "Astro + Nomie",
+     "stratum": "compound"
+    },
+    {
+     "word": "Mountainbiker",
+     "split": "Mountain + Biker",
+     "stratum": "derivation"
+    },
+    {
+     "word": "Gegenspielerin",
+     "split": "Gegen + Spielerin",
+     "stratum": "derivation"
+    },
+    {
+     "word": "Petrischale",
+     "split": "Petri + Schale",
+     "stratum": "compound"
+    },
+    {
+     "word": "Sinologie",
+     "split": "Sin + Logie",
+     "stratum": "compound"
+    },
+    {
+     "word": "Aberration",
+     "split": "Aber + Ration",
+     "stratum": "compound"
+    },
+    {
+     "word": "Beachvolleyball",
+     "split": "Beach + Volleyball",
+     "stratum": "compound"
+    }
+   ],
+   "fn": [
+    {
+     "word": "Nelkenöl",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Nießbrauch",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Nichtraucherin",
+     "call": "bad",
+     "reason": "suffix",
+     "split": "Nicht + Raucherin"
+    },
+    {
+     "word": "Denkungsart",
+     "call": "bad",
+     "reason": "syllable",
+     "split": "Denk + ungs + Art"
+    },
+    {
+     "word": "Schmieröl",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Eisprung",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Cyclohexan",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Astrophysikerin",
+     "call": "bad",
+     "reason": "suffix",
+     "split": ""
+    },
+    {
+     "word": "Geophysiker",
+     "call": "bad",
+     "reason": "suffix",
+     "split": ""
+    },
+    {
+     "word": "Ölfleck",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Handtäschchen",
+     "call": "none",
+     "reason": "derived",
+     "split": ""
+    },
+    {
+     "word": "Sämann",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Milliampere",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Barkasse",
+     "call": "bad",
+     "reason": "loan",
+     "split": "Bar + Kasse"
+    },
+    {
+     "word": "Ölwechsel",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Mandelöl",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Transrapid",
+     "call": "bad",
+     "reason": "proper",
+     "split": "Trans + Rapid"
+    },
+    {
+     "word": "Kategorisierung",
+     "call": "bad",
+     "reason": "suffix",
+     "split": ""
+    },
+    {
+     "word": "Ölkrise",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Drittklässler",
+     "call": "none",
+     "reason": "derived",
+     "split": ""
+    },
+    {
+     "word": "Briefchen",
+     "call": "bad",
+     "reason": "suffix",
+     "split": ""
+    },
+    {
+     "word": "Strippenzieher",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Schlafittchen",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Personalerin",
+     "call": "none",
+     "reason": "derived",
+     "split": ""
+    },
+    {
+     "word": "Rizinusöl",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Manichäismus",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Pastinake",
+     "call": "bad",
+     "reason": "loan",
+     "split": ""
+    },
+    {
+     "word": "Belgrader",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Julfest",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Selbstbehalt",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Ölschiefer",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Lavendelöl",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    },
+    {
+     "word": "Offenbacher",
+     "call": "bad",
+     "reason": "element",
+     "split": "Offen + Bacher"
+    },
+    {
+     "word": "Wollust",
+     "call": "none",
+     "reason": "simplex",
+     "split": ""
+    }
+   ]
+  },
+  "fn_reasons": [
+   {
+    "call": "none",
+    "reason": "simplex",
+    "n": 21
+   },
+   {
+    "call": "bad",
+    "reason": "suffix",
+    "n": 5
+   },
+   {
+    "call": "none",
+    "reason": "derived",
+    "n": 3
+   },
+   {
+    "call": "bad",
+    "reason": "loan",
+    "n": 2
+   },
+   {
+    "call": "bad",
+    "reason": "syllable",
+    "n": 1
+   },
+   {
+    "call": "bad",
+    "reason": "proper",
+    "n": 1
+   },
+   {
+    "call": "bad",
+    "reason": "element",
+    "n": 1
+   }
+  ]
+ },
+ "dev": {
+  "n": 100,
+  "tp": 26,
+  "fp": 1,
+  "fn": 11,
+  "tn": 62,
+  "precision": {
+   "value": 0.9629629629629629,
+   "lo": 0.8171614606584348,
+   "hi": 0.9934320234669025,
+   "k": 26,
+   "n": 27
+  },
+  "recall": {
+   "value": 0.7027027027027027,
+   "lo": 0.5421656082795643,
+   "hi": 0.825106976535918,
+   "k": 26,
+   "n": 37
+  },
+  "specificity": {
+   "value": 0.9841269841269841,
+   "lo": 0.9154127455383438,
+   "hi": 0.9971925780924489,
+   "k": 62,
+   "n": 63
+  },
+  "calls": {
+   "o": {
+    "yes": 26,
+    "no": 11,
+    "unsure": 0
+   },
+   "x": {
+    "yes": 1,
+    "no": 62,
+    "unsure": 0
+   }
+  },
+  "strata": [
+   {
+    "name": "compound",
+    "n": 35,
+    "o": 28,
+    "o_ok": 21,
+    "x": 7,
+    "x_ok": 0
+   },
+   {
+    "name": "derivation",
+    "n": 33,
+    "o": 6,
+    "o_ok": 3,
+    "x": 27,
+    "x_ok": 0
+   },
+   {
+    "name": "simple",
+    "n": 32,
+    "o": 3,
+    "o_ok": 2,
+    "x": 29,
+    "x_ok": 1
+   }
+  ]
+ },
+ "bridge": {
+  "n": 94,
+  "agree": 89,
+  "cells": {
+   "compound_o": 34,
+   "compound_x": 3,
+   "noncompound_o": 2,
+   "noncompound_x": 55
+  }
+ },
+ "pooled": {
+  "n": 12913,
+  "tp": 3899,
+  "fp": 153,
+  "fn": 934,
+  "tn": 7927,
+  "precision": {
+   "value": 0.9622408687068115,
+   "lo": 0.955920372584895,
+   "hi": 0.9676857169625863,
+   "k": 3899,
+   "n": 4052
+  },
+  "recall": {
+   "value": 0.8067452927788124,
+   "lo": 0.7953712209470186,
+   "hi": 0.817632107505995,
+   "k": 3899,
+   "n": 4833
+  },
+  "specificity": {
+   "value": 0.9810643564356436,
+   "lo": 0.9778557354848311,
+   "hi": 0.9838157549609988,
+   "k": 7927,
+   "n": 8080
+  },
+  "specificity_real": {
+   "value": 0.9735716083564058,
+   "lo": 0.9681077255165098,
+   "hi": 0.9781205577523033,
+   "k": 3868,
+   "n": 3973
+  },
+  "n_auto": 12658,
+  "n_pseudo": 4107,
+  "n_pseudo_fp": 48,
+  "n_extra": 255,
+  "n_overridden": 60,
+  "n_flipped": 4,
+  "n_sheet": 0,
+  "fn_reasons": [
+   {
+    "reason": "unknown",
+    "n": 473
+   },
+   {
+    "reason": "simplex",
+    "n": 191
+   },
+   {
+    "reason": "element",
+    "n": 66
+   },
+   {
+    "reason": "prefix",
+    "n": 58
+   },
+   {
+    "reason": "proper",
+    "n": 34
+   },
+   {
+    "reason": "derived",
+    "n": 32
+   },
+   {
+    "reason": "typo",
+    "n": 21
+   },
+   {
+    "reason": "short",
+    "n": 18
+   },
+   {
+    "reason": "head",
+    "n": 18
+   },
+   {
+    "reason": "suffix",
+    "n": 15
+   },
+   {
+    "reason": "loan",
+    "n": 5
+   },
+   {
+    "reason": "syllable",
+    "n": 3
+   }
+  ],
+  "words": {
+   "fp": {
+    "total": 153,
+    "items": [
+     {
+      "word": "Abbaoort",
+      "split": "Abba + Ort",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Aberration",
+      "split": "Aber + Ration",
+      "reason": "ok",
+      "src": "human"
+     },
+     {
+      "word": "Abgeordneten",
+      "split": "Abge + Ordneten",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Alkalimetall",
+      "split": "Alkali + Metall",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Alleinstellung",
+      "split": "All + Einstellung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Altware",
+      "split": "Alt + Ware",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Amtsdauer",
+      "split": "Amt + Dauer",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Astronomie",
+      "split": "Astro + Nomie",
+      "reason": "ok",
+      "src": "human"
+     },
+     {
+      "word": "Auegnbelastung",
+      "split": "Aueg + Belastung",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Autogramm",
+      "split": "Auto + Gramm",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bargeldbezug",
+      "split": "Bar + Geld + Bezug",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bauywolllaken",
+      "split": "Bauy + woll + Laken",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Beachvolleyball",
+      "split": "Beach + Volleyball",
+      "reason": "ok",
+      "src": "human"
+     },
+     {
+      "word": "Bedeutunbsverallgemeinerung",
+      "split": "Bedeut + unbs + Verallgemeinerung",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Bessarabien",
+      "split": "Bess + Arabien",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bibliothek",
+      "split": "Biblio + Thek",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bidenlebewesen",
+      "split": "Biden + Lebe + Wesen",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Biologie",
+      "split": "Bio + Logie",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bionenstachel",
+      "split": "Bionen + Stachel",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Buchstabe",
+      "split": "Buch + Stabe",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bundesleistung",
+      "split": "Bund + Leistung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Burschen",
+      "split": "Burs + Chen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Darlehen",
+      "split": "Dar + Lehen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Degeneration",
+      "split": "Degene + Ration",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Destillation",
+      "split": "Destill + Ation",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Doppellaut",
+      "split": "Doppel + laut",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Dorngsträuch",
+      "split": "Dorng + Sträuch",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Drahtseel",
+      "split": "Draht + Seel",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Drogendeauftragter",
+      "split": "Drog + ende + Auftragter",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Duchverbandsvorsitzender",
+      "split": "Duch + verbands + Vorsitzender",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Dümmhirn",
+      "split": "Dümm + Hirn",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Einzelverbindung",
+      "split": "Einzel + Verbindung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Eisenstein",
+      "split": "Eisen + Stein",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Enthärtung",
+      "split": "Ent + Härtung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Entwicklungsfakter",
+      "split": "Entwicklungs + Fakter",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Erdalkalimetall",
+      "split": "Erd + alkali + Metall",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Europrat",
+      "split": "Europ + Rat",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Falkland",
+      "split": "Falk + Land",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Fermdbestandteil",
+      "split": "Fer + mdbe + Standteil",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Fernübertragung",
+      "split": "Fern + Übertragung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Frauonvertreter",
+      "split": "Frauon + Vertreter",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Freisetzung",
+      "split": "Frei + Setzung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Fullebaum",
+      "split": "Full + Baum",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Fussball",
+      "split": "Fuss + Ball",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Fußscheme",
+      "split": "Fuß + Scheme",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Fünfstroland",
+      "split": "Fünfst + Roland",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Gammastrahlen",
+      "split": "Gamma + Strahlen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Gegenspielerin",
+      "split": "Gegen + Spielerin",
+      "reason": "ok",
+      "src": "human"
+     },
+     {
+      "word": "Gegenstand",
+      "split": "Gegen + Stand",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Gleichstellung",
+      "split": "Gleich + Stellung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Gleitkomma",
+      "split": "Gleit + Komma",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Grachtenrundfahrn",
+      "split": "Grachten + rund + Fahrn",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Grießklößchen",
+      "split": "Grieß + klöß + Chen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Halbgeviert",
+      "split": "Halb + Geviert",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Halbmonat",
+      "split": "Halb + Monat",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Hauptgruppe",
+      "split": "Haupt + Gruppe",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Hauptmann",
+      "split": "Haupt + Mann",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Hauptquartier",
+      "split": "Haupt + Quartier",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Hauptstadt",
+      "split": "Haupt + Stadt",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Hauseinführung",
+      "split": "Haus + Einführung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Hinrkoralle",
+      "split": "Hinr + Koralle",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Hyperoxid",
+      "split": "Hyper + Oxid",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Höhenrach",
+      "split": "Höhe + Rach",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Hüftgelenk",
+      "split": "Hüft + Gelenk",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Jahrzehnte",
+      "split": "Jahr + Zehnte",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Kastration",
+      "split": "Kast + Ration",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Kennzeichnung",
+      "split": "kenn + Zeichnung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Kernwaffemtechnik",
+      "split": "Kern + waffem + Technik",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Kipphebel",
+      "split": "kipp + Hebel",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Klippdachp",
+      "split": "Klipp + Dachp",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Kondensation",
+      "split": "Kondens + Ation",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Kontrast",
+      "split": "Kont + Rast",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Leberdeeneration",
+      "split": "Leb + erdeene + Ration",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Leichemschänder",
+      "split": "Leichem + Schänder",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Leitfähigkeit",
+      "split": "leit + Fähigkeit",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Leuchtspur",
+      "split": "Leucht + Spur",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Lewiformel",
+      "split": "Lewi + Formel",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Löcheleitung",
+      "split": "Löche + Leitung",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Malerbänd",
+      "split": "Maler + Bänd",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Malstift",
+      "split": "Mal + Stift",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Mangel",
+      "split": "Man + Gel",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Massenunterscheid",
+      "split": "Mass + Unterscheid",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Menschenseel",
+      "split": "Menschen + Seel",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Metallbosteck",
+      "split": "Metallb + ost + Eck",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Metathese",
+      "split": "Meta + These",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Mindesthaltbarkeit",
+      "split": "Mindest + Haltbarkeit",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Mindetsspeicherfrist",
+      "split": "Min + dets + Speicherfrist",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Mitternacht",
+      "split": "Mitter + Nacht",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Mooraruch",
+      "split": "Moora + Ruch",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Mountainbiker",
+      "split": "Mountain + Biker",
+      "reason": "ok",
+      "src": "human"
+     },
+     {
+      "word": "Murmeltier",
+      "split": "Murmel + Tier",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Mutterseele",
+      "split": "Mutter + Seele",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Mänerfuß",
+      "split": "Män + Fuß",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Nanoröhre",
+      "split": "Nano + Röhre",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Nanoschaum",
+      "split": "Nano + Schaum",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Nasemlaut",
+      "split": "Nasem + Laut",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Nasennebenhöhle",
+      "split": "Nasen + neben + Höhle",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Nichtmetall",
+      "split": "Nicht + Metall",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Niederlegung",
+      "split": "Nieder + Legung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Oberflächen",
+      "split": "Ober + Flächen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Oberlippe",
+      "split": "Ober + Lippe",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Ofenprot",
+      "split": "Ofenp + Rot",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Omnibus",
+      "split": "Omni + Bus",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Petrischale",
+      "split": "Petri + Schale",
+      "reason": "ok",
+      "src": "human"
+     },
+     {
+      "word": "Pfautabue",
+      "split": "Pfau + Tabue",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Pilzflechte",
+      "split": "Pilz + Flechte",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Quantor",
+      "split": "Quan + Tor",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Radiokohlenstoff",
+      "split": "Radio + Kohle + Stoff",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Rasterkraft",
+      "split": "Raster + Kraft",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Rechtschreiben",
+      "split": "Recht + Schreiben",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Reiniger",
+      "split": "Rein + Iger",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Republikflüchpling",
+      "split": "Republik + flüchp + Ling",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Ruhestfiter",
+      "split": "Ruhest + Fiter",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Rückerstattung",
+      "split": "Rück + Erstattung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Rücktritt",
+      "split": "Rück + Tritt",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Schiffbarkaitsgrenze",
+      "split": "Schiffbar + kait + Grenze",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Schwefelsäure",
+      "split": "Schwefel + Säure",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Seeziel",
+      "split": "See + Ziel",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Sesseleiste",
+      "split": "Sesse + Leiste",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Siebenschläfer",
+      "split": "Sieben + Schläfer",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Singulärwert",
+      "split": "Singulär + Wert",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Sinologie",
+      "split": "Sin + Logie",
+      "reason": "ok",
+      "src": "human"
+     },
+     {
+      "word": "Sitzredakter",
+      "split": "Sitz + red + Akter",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Sjammtischdimension",
+      "split": "Sjammtisch + Dimension",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Sonntag",
+      "split": "Son + Tag",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Sozialabba",
+      "split": "Sozial + Abba",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Spargel",
+      "split": "Spar + Gel",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Sprachapruf",
+      "split": "Sprach + Apruf",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Stegreif",
+      "split": "Steg + Reif",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Supraleiter",
+      "split": "Supra + Leiter",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Technologie",
+      "split": "Techno + Logie",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Teilnehmer",
+      "split": "Teil + Nehmer",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Telearbeit",
+      "split": "Tel + Arbeit",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Telegraphie",
+      "split": "Tele + Graphie",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Telephon",
+      "split": "Tele + Phon",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Theatreautor",
+      "split": "Theatre + Autor",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Transfusion",
+      "split": "Trans + Fusion",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Tuchware",
+      "split": "Tuch + Ware",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Vakuumröhren",
+      "split": "Vakuum + Röhren",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Visitation",
+      "split": "Visit + Ation",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Vorhersage",
+      "split": "Vorher + Sage",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Vorsitzende",
+      "split": "Vor + Sitzende",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Vorsitzender",
+      "split": "Vor + Sitzender",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Wehrkraft",
+      "split": "Wehr + Kraft",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Weichen",
+      "split": "Wei + Chen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Weihnacht",
+      "split": "Weih + Nacht",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Weihnachten",
+      "split": "Weih + Nachten",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Weizen",
+      "split": "Wei + Zen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Wessenfull",
+      "split": "Wessen + Full",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Wichteln",
+      "split": "Wich + Teln",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Worträtsel",
+      "split": "Wort + Rätsel",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Wörtsache",
+      "split": "Wört + Sache",
+      "reason": "ok",
+      "src": "pseudo"
+     },
+     {
+      "word": "Zwischen",
+      "split": "Zwis + Chen",
+      "reason": "ok",
+      "src": "auto"
+     }
+    ]
+   },
+   "fn_blocked": {
+    "total": 238,
+    "items": [
+     {
+      "word": "Abgott",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Ablass",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Ahnenpaß",
+      "split": "Ahnen + Paß",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Albertaner",
+      "split": "Alber + Taner",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Aschlauch",
+      "split": "Asch + Lauch",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Astrophysikerin",
+      "split": "",
+      "reason": "suffix",
+      "src": "human"
+     },
+     {
+      "word": "Auerbach",
+      "split": "Auer + Bach",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Aufputz",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Augenralle",
+      "split": "Augen + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Auslaut",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Auslinie",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Austronesisch",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Auszählung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Avantgardekunst",
+      "split": "Avant + Garde + Kunst",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Bananenbieger",
+      "split": "Banane + Bieger",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Barkasse",
+      "split": "Bar + Kasse",
+      "reason": "loan",
+      "src": "human"
+     },
+     {
+      "word": "Baumgartner",
+      "split": "Baum + Gartner",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Baumralle",
+      "split": "Baum + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Baßtuba",
+      "split": "Baß + Tuba",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Beiwagen",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Beiwort",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Bekanntmachung",
+      "split": "Bekannt + Machung",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Belagerer",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Bernstein",
+      "split": "Ber + Stein",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Betonmischer",
+      "split": "Beton + Mischer",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Bitterspat",
+      "split": "Bitter + Pat",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Blasslila",
+      "split": "Blass + Lila",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Bleistiftanspitzer",
+      "split": "Blei + Stift + Anspitzer",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Blumenthal",
+      "split": "Blum + Thal",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Braunerz",
+      "split": "Braun + Erz",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Braunralle",
+      "split": "Braun + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Bremerhaven",
+      "split": "Bremer + Haven",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Briefchen",
+      "split": "",
+      "reason": "suffix",
+      "src": "human"
+     },
+     {
+      "word": "Buchbinderei",
+      "split": "Buch + Binderei",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Bücherverschlinger",
+      "split": "Bücher + Verschlinger",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Bühnenreißer",
+      "split": "Bühne + Reißer",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Calciumablagerung",
+      "split": "Calcium + Ablage + Rung",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Chefterrorist",
+      "split": "Chef + Terror + Ist",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Darwinfinken",
+      "split": "Darwin + Finken",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Dasein",
+      "split": "Das + Ein",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Datenstream",
+      "split": "Daten + Stream",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Demonstrativpronomen",
+      "split": "Demonstrativ + Pro + Nomen",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Denkungsart",
+      "split": "Denk + ungs + Art",
+      "reason": "syllable",
+      "src": "human"
+     },
+     {
+      "word": "Deutschamerikaner",
+      "split": "Deutsch + Amerika + Ner",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Dornschließe",
+      "split": "Dorn + Schließe",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Dummerjan",
+      "split": "Dumm + Jan",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Durchbruch",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Durchmischung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Durchschlagsspannung",
+      "split": "Durch + schlag + Spannung",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Eberhard",
+      "split": "",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Eileiter",
+      "split": "Eil + Eiter",
+      "reason": "syllable",
+      "src": "auto"
+     },
+     {
+      "word": "Einkaufstourist",
+      "split": "Einkauf + Tour + Ist",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Einklang",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Einkorn",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Einkristall",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Einlautung",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Einsteinkonstante",
+      "split": "Einst + einkonstante",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Einwurf",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Elektrodenpotential",
+      "split": "Elektro + Den + Potential",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Elftel",
+      "split": "Elf + Tel",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Erdwolf",
+      "split": "Erd + Wolf",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Europarat",
+      "split": "Europa + Rat",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Feldspat",
+      "split": "Feld + Pat",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Fensterkitt",
+      "split": "Fenster + Kitt",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Fischtown",
+      "split": "Fisch + Town",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Fitnessteller",
+      "split": "Fit + Ness + Teller",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Fliegerass",
+      "split": "Flieger + Ass",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Flitzkacke",
+      "split": "Flitz + Kacke",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Fortbestand",
+      "split": "Fort + Bestand",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Frankreich",
+      "split": "Frank + Reich",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Freiberufler",
+      "split": "Frei + Berufler",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Freibeuter",
+      "split": "Frei + Beuter",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Friedmann",
+      "split": "Fried + Mann",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Futterreißer",
+      "split": "Futter + Reißer",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Futterzerreißer",
+      "split": "Futter + Zerreißer",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Färbmittel",
+      "split": "Färb + Mittel",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Fürsorge",
+      "split": "Für + Sorge",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Fürsprecher",
+      "split": "Für + Sprecher",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Gartenmelde",
+      "split": "Garten + Melde",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Gazastreifen",
+      "split": "Gaza + Streifen",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Gebefall",
+      "split": "Gebe + Fall",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Gehaltsverrechner",
+      "split": "Gehalt + Verrechner",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Genschere",
+      "split": "Gen + Schere",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Geophysiker",
+      "split": "",
+      "reason": "suffix",
+      "src": "human"
+     },
+     {
+      "word": "Gespenstschrecke",
+      "split": "Gespenst + Schrecke",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Gliederreißen",
+      "split": "glieder + Reißen",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Golftang",
+      "split": "Golf + Tang",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Gänseliesel",
+      "split": "Gänse + Liesel",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Habtachtstellung",
+      "split": "Habt + acht + Stellung",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Hannelore",
+      "split": "Hanne + Lore",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Hausbesetzerin",
+      "split": "Haus + Besetzerin",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Herzzehn",
+      "split": "Herz + Zehn",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Heulsuse",
+      "split": "Heul + Suse",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Hilfswilliger",
+      "split": "Hilfs + will + Iger",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Hinterkante",
+      "split": "Hinter + Kante",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Hinterkopf",
+      "split": "Hinter + Kopf",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Hinternvoll",
+      "split": "Hintern + voll",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Hinterstube",
+      "split": "Hinter + Stube",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Hochrhein",
+      "split": "Hoch + Rhein",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Holzkitt",
+      "split": "Holz + Kitt",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Infoscreen",
+      "split": "Info + Screen",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Kaiserslautern",
+      "split": "Kaiser + Lautern",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Karoass",
+      "split": "Karo + Ass",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Katastrophenmedizin",
+      "split": "Kata + Strophe + Medizin",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Kategorisierung",
+      "split": "",
+      "reason": "suffix",
+      "src": "human"
+     },
+     {
+      "word": "Klimaterrorist",
+      "split": "Klima + Terror + Ist",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Koboldmaki",
+      "split": "Kobold + Maki",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Kolumbienralle",
+      "split": "Kolumbien + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Korkenzieher",
+      "split": "Korken + Zieher",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Kragstein",
+      "split": "Krag + Stein",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Krankentrage",
+      "split": "krank + Trage",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Krankheit",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Kreuzass",
+      "split": "Kreuz + Ass",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Kriegsgewinnler",
+      "split": "Krieg + Gewinnler",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Kubaralle",
+      "split": "Kuba + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Kürschner",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Leadgitarre",
+      "split": "Lead + Gitarre",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Leadgitarrist",
+      "split": "Lead + Gitarrist",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Leitbake",
+      "split": "Leit + Bake",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Lettland",
+      "split": "",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Leuchterscheinung",
+      "split": "Leuchter + Scheinung",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Liederjan",
+      "split": "Lied + Jan",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Lokomotivführerin",
+      "split": "Lokomotiv + Führerin",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Ludwigshafen",
+      "split": "Ludwig + Hafen",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Malerkitt",
+      "split": "Mal + Kitt",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Medienhype",
+      "split": "Medien + Hype",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Mehlschwitze",
+      "split": "Mehl + Schwitze",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Mitbruder",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Mitlaut",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Mitleid",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Mitschuld",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Mundvoll",
+      "split": "Mund + voll",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Muschihaar",
+      "split": "Muschi + Haar",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Mönchengladbach",
+      "split": "Mönch + Gladbach",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Nachhinein",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Nachklang",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Nachprägung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Nachricht",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Nachschub",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Nachwort",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Neider",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Nichtraucherin",
+      "split": "Nicht + Raucherin",
+      "reason": "suffix",
+      "src": "human"
+     },
+     {
+      "word": "Niederland",
+      "split": "Nieder + Land",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Niederlande",
+      "split": "Nieder + Lande",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Niederrhein",
+      "split": "Nieder + Rhein",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Nitrogruppe",
+      "split": "Nitro + Gruppe",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Nitroverbindung",
+      "split": "Nitro + Verbindung",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Nordamerikaner",
+      "split": "Nord + Amerika + Ner",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Nuttenficker",
+      "split": "Nutte + Ficker",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Nuttenjäger",
+      "split": "Nutte + Jäger",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Offenbacher",
+      "split": "Offen + Bacher",
+      "reason": "element",
+      "src": "human"
+     },
+     {
+      "word": "Partnerschaft",
+      "split": "",
+      "reason": "suffix",
+      "src": "human"
+     },
+     {
+      "word": "Pastinake",
+      "split": "",
+      "reason": "loan",
+      "src": "human"
+     },
+     {
+      "word": "Pensionist",
+      "split": "Pension + Ist",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Pipimann",
+      "split": "Pipi + Mann",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Putinversteher",
+      "split": "Putin + Versteher",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Resettaste",
+      "split": "Reset + Taste",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Rheinland",
+      "split": "Rhein + Land",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Rohrabschneider",
+      "split": "Rohr + Abschneider",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Rosinenpicken",
+      "split": "Rosinen + Picken",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Rotkäppchen",
+      "split": "",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Ruhrgebiet",
+      "split": "Ruhr + Gebiet",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Saarland",
+      "split": "Saar + Land",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Salomonenralle",
+      "split": "Salomon + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Schafgarbe",
+      "split": "Schaf + Garbe",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Schandblatt",
+      "split": "Schand + Blatt",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Schleuderer",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Schneewittchen",
+      "split": "",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Schottland",
+      "split": "Schott + Land",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Schuhanzieher",
+      "split": "Schuh + Anzieher",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Schwarzkopf",
+      "split": "Schwarz + Kopf",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Schweinfurt",
+      "split": "Schwein + Furt",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Schwerstverbrechen",
+      "split": "Schwerst + Verbrechen",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Schwerstverletzter",
+      "split": "Schwers + tver + Letzter",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Siebtel",
+      "split": "Sieb + Tel",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Spagettieis",
+      "split": "Spagetti + Eis",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Stabhochspringerin",
+      "split": "Stab + Hoch + Springerin",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Steinbeißer",
+      "split": "Stein + Beißer",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Stimmfühlung",
+      "split": "Stimm + Fühlung",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Stotterer",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Strömungsabriss",
+      "split": "Strömung + Abriss",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Südasien",
+      "split": "Süd + Asien",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Süddeutschland",
+      "split": "Süd + Deutsch + Land",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Südfrankreich",
+      "split": "Süd + Frank + Reich",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Südkorea",
+      "split": "Süd + Korea",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Südtirol",
+      "split": "Süd + Tirol",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Tagestouristin",
+      "split": "Tages + Touristin",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Talweg",
+      "split": "Tal + Weg",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Teichmüller",
+      "split": "Teich + Müller",
+      "reason": "proper",
+      "src": "auto"
+     },
+     {
+      "word": "Tippfehlerdomain",
+      "split": "tipp + Fehler + Domain",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Transrapid",
+      "split": "Trans + Rapid",
+      "reason": "proper",
+      "src": "human"
+     },
+     {
+      "word": "Triefnase",
+      "split": "Trief + Nase",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Trommelralle",
+      "split": "Trommel + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Typin",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Uhrenbeweger",
+      "split": "Uhr + Beweger",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Umreißen",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Unterabsatz",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Unterabschnitt",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Untersterblichkeit",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Unterstrich",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Untertagbau",
+      "split": "Unter + tag + Bau",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Vielgötterei",
+      "split": "Viel + Götterei",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Viralsatz",
+      "split": "Viral + Satz",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Vorausdeutung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Vorbeiflug",
+      "split": "Vorbei + Flug",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Voressen",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Vormaterial",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Vorrede",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Wasserralle",
+      "split": "Wasser + Ralle",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Wassertreter",
+      "split": "Wasser + Treter",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Wegbegleiter",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Wegbereiter",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Weglänge",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Weltverbesserer",
+      "split": "Welt + verb + Esserer",
+      "reason": "syllable",
+      "src": "auto"
+     },
+     {
+      "word": "Wemfall",
+      "split": "Wem + Fall",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Wenfall",
+      "split": "Wen + Fall",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Wesfall",
+      "split": "Wes + Fall",
+      "reason": "typo",
+      "src": "auto"
+     },
+     {
+      "word": "Wiederannäherung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Wiederansteckung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Wiedereinführung",
+      "split": "Wiederein + Führung",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Wiedergeburt",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Wiedergewinnung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Wiederherstellung",
+      "split": "Wiederher + Stellung",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Willkürgerichtsbarkeit",
+      "split": "Will + Kür + Gerichtsbarkeit",
+      "reason": "short",
+      "src": "auto"
+     },
+     {
+      "word": "Windscherung",
+      "split": "Wind + Scherung",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Wärmeübertrager",
+      "split": "Wärme + Übertrager",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Zeitnormal",
+      "split": "Zeit + normal",
+      "reason": "head",
+      "src": "auto"
+     },
+     {
+      "word": "Zinsswap",
+      "split": "Zins + Swap",
+      "reason": "element",
+      "src": "auto"
+     },
+     {
+      "word": "Zurückgabe",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Zurückschreiben",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Zusammenspiel",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Überbau",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Überdosierung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Überdruck",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Überrest",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Übersicht",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Übersterblichkeit",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Überwurf",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     }
+    ]
+   },
+   "fn_nosplit": {
+    "total": 696,
+    "items": [
+     {
+      "word": "Aasfresser",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Ammoniummolybdophosphat",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Ammonshorn",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Amperewindung",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Berylliumacetat",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Berylliumhydrid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Bittsteller",
+      "split": "",
+      "reason": "derived",
+      "src": "auto"
+     },
+     {
+      "word": "Blutegel",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Bromidlösung",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Butzemann",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Crimpzange",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Disauerstoffdifluorid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Eisprung",
+      "split": "",
+      "reason": "simplex",
+      "src": "human"
+     },
+     {
+      "word": "Elbsegler",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Fachidiotismus",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Feldschwirl",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Fenriswolf",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Fiederblatt",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Fluorsalz",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Gladbach",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Griesgram",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Himmelsbläue",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Indiummetall",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Interrogativpronomen",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Jawort",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Kaliumchromat",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Kolloidchemie",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Laysanente",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Legasthenie",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Lipidmembrane",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Lithiumbromid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Lithiummetaborat",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Lymphbahn",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Monazitsand",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Mösenhaar",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Nelkenwurz",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Oxidhalogenid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Ozonidanion",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Quecksilbersulfid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Rizinusöl",
+      "split": "",
+      "reason": "simplex",
+      "src": "human"
+     },
+     {
+      "word": "Rohrkrepierer",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Scandiumoxid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Schmieröl",
+      "split": "",
+      "reason": "simplex",
+      "src": "human"
+     },
+     {
+      "word": "Selensulfid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Siebenflächner",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Siliciumnitrid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Steinquendel",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Technetiumoxid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Tuwort",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Unducht",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Uranhexafluorid",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Vulkanschlot",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Wasserstoffversprödung",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Ypecaharalle",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Zinksulfid",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Zirconiumnitrid",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Zirkoniumsalz",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Zunderbüchse",
+      "split": "",
+      "reason": "unknown",
+      "src": "auto"
+     },
+     {
+      "word": "Ölsaat",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Ölschiefer",
+      "split": "",
+      "reason": "simplex",
+      "src": "human"
+     }
+    ]
+   },
+   "tp": {
+    "total": 3899,
+    "items": [
+     {
+      "word": "Altkoreanisch",
+      "split": "Alt + Koreanisch",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bambusameisenwürger",
+      "split": "Bambus + ameisen + Würger",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Beinstellen",
+      "split": "Bein + Stellen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Bulimielernen",
+      "split": "Bulimie + Lernen",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Dachlinie",
+      "split": "Dach + Linie",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Dampfkochtopf",
+      "split": "Dampf + Koch + Topf",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Dreiklassenwahlrecht",
+      "split": "Drei + klassen + Wahlrecht",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Einfuhrumsatzsteuer",
+      "split": "Einfuhr + Umsatz + Steuer",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Ergebniskosmetik",
+      "split": "Ergebnis + Kosmetik",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Fellhandschuh",
+      "split": "Fell + Hand + Schuh",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Frostwinter",
+      "split": "Frost + Winter",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Gefahrenhinweis",
+      "split": "Gefahr + Hinweis",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Gemüsesoße",
+      "split": "Gemüse + Soße",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Habenichts",
+      "split": "Habe + Nichts",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Hochglanzfoto",
+      "split": "Hoch + Glanz + Foto",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Immunsuppressionsmittel",
+      "split": "Immunsuppressions + Mittel",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Johannistag",
+      "split": "Johannis + Tag",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Knabenschändung",
+      "split": "Knabe + Schändung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Kohlenstoffchemie",
+      "split": "Kohle + Stoff + Chemie",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Konspirationstheorie",
+      "split": "Konspirations + Theorie",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Landpfleger",
+      "split": "Land + Pfleger",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Langwaffe",
+      "split": "lang + Waffe",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Lieblingsfarbe",
+      "split": "Liebling + Farbe",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Magnetkies",
+      "split": "Magnet + Kies",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Nominalklammer",
+      "split": "Nominal + Klammer",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Nährmutter",
+      "split": "Nähr + Mutter",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Ostmitteldeutsch",
+      "split": "Ost + Mittel + Deutsch",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Produktionsanlage",
+      "split": "Produktion + Anlage",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Schlittschuh",
+      "split": "Schlitt + Schuh",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Schwinglaut",
+      "split": "Schwing + Laut",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Seelenverwandtschaft",
+      "split": "Seele + Verwandtschaft",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Selbstzerstörung",
+      "split": "Selbst + Zerstörung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Sichelmonat",
+      "split": "Sichel + Monat",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Signalleistung",
+      "split": "Signal + Leistung",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Silberstandard",
+      "split": "Silber + Standard",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Singlebörse",
+      "split": "Single + Börse",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Spielzeugverkäufer",
+      "split": "Spiel + Zeug + Verkäufer",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Tagesbruch",
+      "split": "Tag + Bruch",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Tropfenschliff",
+      "split": "Tropfen + Schliff",
+      "reason": "ok",
+      "src": "auto"
+     },
+     {
+      "word": "Wehmutter",
+      "split": "weh + Mutter",
+      "reason": "ok",
+      "src": "auto"
+     }
+    ]
+   },
+   "tn": {
+    "total": 3868,
+    "items": [
+     {
+      "word": "Abbau",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Adel",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Alibi",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Asche",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Ausstand",
+      "split": "",
+      "reason": "prefix",
+      "src": "human"
+     },
+     {
+      "word": "Beauftragte",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Besucher",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Biene",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Bohr",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Bowle",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Brennerei",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Ergebnis",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Etage",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Gedeck",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Gehölz",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Gondel",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Gräuel",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Informatik",
+      "split": "",
+      "reason": "derived",
+      "src": "auto"
+     },
+     {
+      "word": "Jungs",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Koordination",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Liquidität",
+      "split": "",
+      "reason": "suffix",
+      "src": "human"
+     },
+     {
+      "word": "Mais",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Missbrauch",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Nekrose",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Opium",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Page",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Pessimismus",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Repräsentant",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Rettung",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Sage",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Spieß",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Stich",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Swing",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Teilung",
+      "split": "",
+      "reason": "suffix",
+      "src": "auto"
+     },
+     {
+      "word": "Typus",
+      "split": "",
+      "reason": "loan",
+      "src": "auto"
+     },
+     {
+      "word": "Verbindung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Verkürzung",
+      "split": "",
+      "reason": "prefix",
+      "src": "auto"
+     },
+     {
+      "word": "Westen",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Wirt",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     },
+     {
+      "word": "Zentrale",
+      "split": "",
+      "reason": "simplex",
+      "src": "auto"
+     }
+    ]
+   }
+  }
+ }
+}
