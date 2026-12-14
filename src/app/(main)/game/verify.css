@@ -147,3 +147,4 @@
 .vf-aux > summary { cursor: pointer; padding: 10px 14px; font-weight: 700; font-size: 0.84rem; color: var(--muted); }
 .vf-aux > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 10px; }
 .vf-aux .vf-eval-body { padding: 4px 14px 14px; }
+.vf-credit { margin: 8px 2px 0; font-size: 0.74rem; color: var(--muted); line-height: 1.5; }

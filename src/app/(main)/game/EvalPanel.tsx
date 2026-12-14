@@ -224,24 +224,29 @@ export function EvalPanel({ verdict }: { verdict?: Verdict | null }) {
   const cell = cellOf(verdict); // 입력한 낱말의 칸: 접혀 있어도 보이게 제목 줄에 적는다
 
   return (
-    <details className="vf-eval" onToggle={(e) => e.currentTarget.open && void fetchOnce()}>
-      <summary>
-        판정 평가 결과 <span className="de-tag">Auswertung</span> · 이 판정은 얼마나 맞을까? (confusion matrix)
-        {cell && (
-          <span className="vf-cell" data-right={CELL_RIGHT[cell]}>
-            입력한 낱말: {CELL_RIGHT[cell] ? "✓" : "✕"} {cell}
-          </span>
+    <>
+      <details className="vf-eval" onToggle={(e) => e.currentTarget.open && void fetchOnce()}>
+        <summary>
+          판정 평가 결과 <span className="de-tag">Auswertung</span> · 이 판정은 얼마나 맞을까? (confusion matrix)
+          {cell && (
+            <span className="vf-cell" data-right={CELL_RIGHT[cell]}>
+              입력한 낱말: {CELL_RIGHT[cell] ? "✓" : "✕"} {cell}
+            </span>
+          )}
+        </summary>
+        {load.status === "ok" ? (
+          <Body data={load.data} verdict={verdict} />
+        ) : (
+          <div className="vf-eval-body">
+            <p className="vf-sub" role={load.status === "error" ? "alert" : "status"}>
+              {load.status === "error" ? load.message : "평가 결과를 불러오는 중이에요…"}
+            </p>
+          </div>
         )}
-      </summary>
-      {load.status === "ok" ? (
-        <Body data={load.data} verdict={verdict} />
-      ) : (
-        <div className="vf-eval-body">
-          <p className="vf-sub" role={load.status === "error" ? "alert" : "status"}>
-            {load.status === "error" ? load.message : "평가 결과를 불러오는 중이에요…"}
-          </p>
-        </div>
-      )}
-    </details>
+      </details>
+      <p className="vf-credit">
+        합성어 사전과 평가 정답은 Wiktionary(CC BY-SA 4.0) 등을 바탕으로 만들었어요. 자세한 출처는 저장소 README 의 ‘자료와 출처’에 있어요.
+      </p>
+    </>
   );
 }

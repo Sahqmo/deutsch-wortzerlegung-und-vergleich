@@ -11,7 +11,7 @@
 ### 다른 컴퓨터에서 처음 실행
 
 - **준비물:** Node.js 와 Python, 그리고 인터넷(처음 한 번 사전 약 150MB 내려받기, 번역기). 개발은 Node 22.20 · npm 10.9 · Python 3.13.9 · Windows 11 에서 했다. 다른 버전은 확인하지 않았다.
-- **받기:** 판정 화면은 기본 브랜치 `main` 이 아니라 `feature/word-tree` 에 있다. `git clone -b feature/word-tree https://github.com/Sahqmo/deutsch-wortzerlegung-und-vergleich`
+- **받기:** 판정 화면까지 들어 있는 최신판이 기본 브랜치 `main` 이다(2026-12-14 에 `feature/word-tree` 를 `main` 으로 합쳤다). 브랜치를 따로 고르지 않고 `git clone https://github.com/Sahqmo/deutsch-wortzerlegung-und-vergleich` 로 받으면 된다.
 - **실행:** `run.bat` 을 더블클릭하면 처음에 순서대로 `npm install` → `nlp/.venv` 만들고 `pip install -r nlp/requirements.txt` → pyarrow 설치 → **합성어 사전 만들기**(독일어·영어 Wiktionary 약 150MB 를 `nlp/data/` 에 받고 `nlp/lexicon.sqlite` 를 만든다) → 서버 3개 시작. 다음부터는 이미 있는 것을 건너뛴다. 사전 만들기가 실패하면(인터넷이 끊겼을 때 등) `nlp/data` 폴더를 지우고 다시 실행한다.
 - **git 에 없는 것(`.gitignore`)과 없을 때 일어나는 일:**
 
@@ -151,6 +151,21 @@ cd nlp
 
 ## 호출 제한
 `POST /api/analyze` 는 배포(production)에서만 IP별 시간당 60회로 제한한다(`RATE_LIMIT_PER_HOUR`로 조절). 개발 서버(`run.bat`, `npm run dev`)에서는 꺼져 있다. 개발 중에 켜 보려면 `RATE_LIMIT_PER_HOUR`를 지정하면 된다. 서버 메모리에 세는 방식이라 서버를 다시 시작하면 초기화되고, 형식이 맞는 요청은 성공·실패·캐시 여부와 상관없이 한 번씩 센다.
+
+## 자료와 출처
+이 저장소의 결과물(합성어 사전, 평가 낱말 목록과 정답, 평가 수치)은 아래 자료를 바탕으로 만들었다. 원본 자료는 저장소에 넣지 않는다(`.gitignore`). 이 저장소의 코드에는 아직 별도의 라이선스 파일을 두지 않았다.
+
+| 자료 | 쓰임 | 라이선스 |
+|---|---|---|
+| 독일어·영어판 Wiktionary (kaikki.org / wiktextract 가 가공, Hugging Face `yuanxin112/wiktionary-morph`) | 합성어 사전(`nlp/lexicon.sqlite`), 외래어·음절 검사, 평가 정답 | CC BY-SA 4.0 (출처 표기 + 동일 조건 공유) |
+| CompoundPiece `wiktionary` 묶음 (Minixhofer 외, 2023, Hugging Face `benjamin/compoundpiece`) | 평가 정답 | MIT (원자료 Wiktionary 는 CC BY-SA) |
+| Hunspell `de_DE_frami` (GitHub `LibreOffice/dictionaries`) 와 읽기 도구 `spylls` | 평가 정답, 비교 기준선 | GPL v2/v3 또는 OASIS 0.1, `spylls` 는 MPL-2.0 |
+| DErivBase v2.0 표제어 (슈투트가르트 대학 IMS) | 평가 정답 | CC BY-SA 3.0 |
+| MorphoLex-en (Sánchez-Gutiérrez 외, 2018) | 영어 트리(`/tree-en`, 지금은 닫아 둠) | CC BY-NC-SA 4.0 (비상업) |
+| 비공식 Google 번역 엔드포인트 | 독일어 낱말의 영어·한국어 대응어 | 약관상 개인 프로토타입용 (위 ‘알아둘 점 / 한계’) |
+
+분해와 분석에는 HanTa, CharSplit(`compound-split`), wordfreq, Kiwi(`kiwipiepy`), `hanja`, fugashi + UniDic 을 쓴다. 각 도구의 라이선스는 해당 프로젝트를 따른다. 자세한 출처와 평가 방법은 `verify/README.md`.
+화면 맨 아래에도 같은 취지의 출처 한 줄이 있다(`src/app/(main)/game/EvalPanel.tsx`).
 
 ## 알아둘 점 / 한계
 - 비공식 번역 엔드포인트는 약관상 개인 프로토타입용이다. 공개 배포 시 `Translator` 를 공식 Cloud Translation 구현이나 로컬 번역 모델로 교체할 것.
