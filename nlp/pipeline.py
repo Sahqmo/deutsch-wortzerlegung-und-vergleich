@@ -274,7 +274,10 @@ def analyze(word_in: str, tr: Translator) -> dict:
         }, senses
 
     def build(lang: str) -> tuple[dict, dict[int, list[str]]]:
-        main = (tr.lookup(word, "de", lang) or [""])[0]
+        # 낱말 전체 번역: Wiktionary 번역표를 먼저 보는 번역기(wikt_translator)면 영어·한국어는 사전부터, 없으면 번역기
+        lookup_main = getattr(tr, "lookup_main", None)
+        cands = lookup_main(word, lang) if lookup_main else tr.lookup(word, "de", lang)
+        main = (cands or [""])[0]
         if lang == "en" and main[:1].isupper() and main[1:] == main[1:].lower():
             main = main[:1].lower() + main[1:]
         found = bool(main) and main.lower() != word.lower()

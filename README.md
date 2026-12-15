@@ -58,6 +58,7 @@ cd nlp && .venv\Scripts\python -m unittest test_nlp   # 분해·정렬 테스트
 | 위치 | 역할 |
 |---|---|
 | `nlp/translator.py` | 번역기 어댑터(`Translator` 프로토콜) + SQLite 캐시. 기본은 키 없는 비공식 Google 엔드포인트 |
+| `nlp/wikt_translator.py` | 낱말 전체의 영어·한국어 번역을 독일어판 Wiktionary 번역표에서 먼저 찾고(`nlp/data/de.parquet` → `nlp/data/wikt_translations.sqlite`, 처음 한 번 만듦), 없는 언어만 번역기로 대신한다. 요소별 조회는 번역기 그대로 |
 | `nlp/german.py`, `nlp/targets.py` | 언어별 분해 |
 | `nlp/align.py`, `nlp/pipeline.py` | 정렬, 뜻풀이 선택, 결과 JSON 조립 |
 | `nlp/server.py` | FastAPI (`POST /analyze`) |
